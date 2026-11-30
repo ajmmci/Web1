@@ -128,6 +128,15 @@ window.AJM = (function () {
       group_e85_note: 'Plus le % est élevé, plus c\'est riche. 21 % : trop pauvre en Full E85 (plutôt pour un mélange E85 + essence). 29 % : trop riche s\'il reste de l\'essence dans le réservoir (plutôt Full E85). 25 % : intermédiaire.',
       cat_rpm: 'Régime & limiteur', cat_fuel: 'Carburant & moteur', cat_misc: 'Confort & divers', cat_depol: 'Dépollution (hors route)', cat_other: 'Divers',
       cat_pop: 'Pop & Bang (hors route)',
+      cat_mf: 'Multifuel : 3 cartes au régulateur (AJM)',
+      mf_enable: 'Activer le Multifuel', mf_enable_d: 'Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
+      mf_warn: '⚠ Patch du <b>programme</b> : il faut une lecture <b>complète</b> et écrire <b>programme + calibration</b>. Pas encore validé au banc. Sommes de contrôle recalculées par le serveur.',
+      mf_cards_d: 'Chaque carte part du fichier avec les modifications cochées plus haut. Avance 98 et E85 se règlent ici, carte par carte.',
+      mf_card: function (n) { return 'Carte ' + n; },
+      mf_c3_tables: 'Avance', mf_c3_d: 'La carte 3 reprend l\'avance de la carte 1 ou de la carte 2 ; son E85 est réglable.',
+      mf_c3_c1: 'Comme carte 1', mf_c3_c2: 'Comme carte 2',
+      mf_name: 'Multifuel 3 cartes', mf_base: 'origine', mf_adv_of: function (n) { return 'avance carte ' + n; },
+      mf_report: function (n, ck) { return '<b>Multifuel</b> : ' + n + ' octets posés, sommes de contrôle recalculées (' + ck + '). Écrire <b>programme + calibration</b>.'; },
       pop_enable: 'Activer le Pop & Bang', pop_enable_d: 'Pétarades à l\'échappement en levant le pied.',
       pop_warn: '⚠ Le Pop & Bang maintient du carburant imbrûlé et retarde l\'allumage à l\'échappement. À utiliser <b>impérativement sans catalyseur</b> : les pétarades l\'endommagent très rapidement. Il sollicite aussi les soupapes et les sondes, augmente la température d\'échappement et n\'est <b>pas homologué route</b>. Réservé à un usage hors route / compétition, à tes risques.',
       pop_agg: 'Calage de l\'avance à l\'allumage', pop_rpm: 'Pops jusqu\'à', pop_dur: 'Durée', pop_trig: 'Déclenchement',
@@ -248,6 +257,15 @@ window.AJM = (function () {
       group_e85_note: 'Higher % = richer. 21%: too lean on full E85 (rather for an E85 + petrol mix). 29%: too rich if petrol remains in the tank (rather full E85). 25%: in between.',
       cat_rpm: 'Rev limit & cut', cat_fuel: 'Fuel & engine', cat_misc: 'Comfort & misc', cat_depol: 'Emissions (off-road)', cat_other: 'Other',
       cat_pop: 'Pop & Bang (off-road)',
+      cat_mf: 'Multifuel: 3 maps on the cruise control (AJM)',
+      mf_enable: 'Enable Multifuel', mf_enable_d: 'Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
+      mf_warn: '⚠ <b>Program</b> patch: a <b>full</b> read is needed and <b>program + calibration</b> must be written. Not bench-validated yet. Checksums recomputed by the server.',
+      mf_cards_d: 'Each map starts from the file with the modifications ticked above. Advance 98 and E85 are set here, map by map.',
+      mf_card: function (n) { return 'Map ' + n; },
+      mf_c3_tables: 'Advance', mf_c3_d: 'Map 3 uses the advance of map 1 or map 2; its E85 level can be set.',
+      mf_c3_c1: 'Same as map 1', mf_c3_c2: 'Same as map 2',
+      mf_name: 'Multifuel 3 maps', mf_base: 'stock', mf_adv_of: function (n) { return 'advance map ' + n; },
+      mf_report: function (n, ck) { return '<b>Multifuel</b>: ' + n + ' bytes written, checksums recomputed (' + ck + '). Write <b>program + calibration</b>.'; },
       pop_enable: 'Enable Pop & Bang', pop_enable_d: 'Exhaust crackle when you lift off.',
       pop_warn: '⚠ Pop & Bang keeps unburnt fuel and retards ignition into the exhaust. Use it <b>only without a catalytic converter</b>: the crackle damages it very quickly. It also stresses the valves and sensors, raises exhaust temperature and is <b>not road-legal</b>. Off-road / motorsport use only, at your own risk.',
       pop_agg: 'Ignition timing', pop_rpm: 'Pops up to', pop_dur: 'Duration', pop_trig: 'Trigger',
@@ -564,11 +582,14 @@ let origin = null, originPromise = Promise.resolve(), originToken = 0;
 let engineDet = { status: 'missing', found: [] }, originText = 'non vérifiée', engines = ['B22', 'B25', 'B30'], popList = [];
 function defaultPopState() { return { on: false, agg: 3, rpm: 2, dur: 1, ac: 'all' }; }
 let popState = defaultPopState();
+function defaultMfState() { return { on: false, cards: [{}, {}, {}], card3Tables: 'c1' }; }
+let mfState = defaultMfState(), mfInfo = null;
 let catalogue = null;
 function getCatalogue() {
   catalogue ??= api('/api/catalogue').then((c) => {
     engines = c.engines;
     popList = c.pop.map((p) => ({ ...p, type: 'pop' }));
+    mfInfo = c.multifuel || null;
     return c.recipes;
   }).catch((e) => { catalogue = null; throw e; });
   return catalogue;
@@ -586,6 +607,7 @@ async function load(file) {
   bytes = new Uint8Array(await file.arrayBuffer());
   engineChoice = '';
   popState = defaultPopState();
+  mfState = defaultMfState();
   lastResult = null;
   $('reportCard').classList.add('hidden');
   $('applyMsg').textContent = '';
@@ -833,6 +855,58 @@ function buildPopRecipe(desc, engine, def) {
   return { id: 'pop_bang', type: 'pop', name, software: [def], engines: [engine], writes, tag,
     choice: { agg: popState.agg, rpm: popState.rpm, dur: popState.dur, ac: popState.ac } };
 }
+function mfLists(engine, def) {
+  if (!mfInfo || !sw || !mfInfo.software.includes(sw.software)) return null;
+  const ok = (keys) => { const k = new Set(keys); return allRecipes.filter((r) => k.has(r.key) && r.software.includes(def) && r.engines.includes(engine)); };
+  return { perCard: ok(mfInfo.perCard), card3: ok(mfInfo.card3) };
+}
+function mfSectionHtml(lists) {
+  const s = mfState;
+  const seg = (attr, opts) => `<div class="seg seg-group" ${attr}>` + opts.map(([v, lbl, on]) =>
+    `<button type="button" class="seg-opt${on ? ' on' : ''}" data-mv="${esc(v)}">${esc(lbl)}</button>`).join('') + `</div>`;
+  const row = (lbl, ctrl, desc) => `<div class="mod"><div class="mod-head"><span class="mod-name">${lbl}</span>${desc ? `<span class="mod-desc">${desc}</span>` : ''}</div>${ctrl}</div>`;
+  const cardRows = (i, list) => {
+    const groups = {}, singles = [];
+    list.forEach((r) => { if (r.group) (groups[r.group] = groups[r.group] || []).push(r); else singles.push(r); });
+    let h = '';
+    singles.forEach((r) => {
+      const cur = s.cards[i]['k:' + r.key] || '';
+      h += row(esc(recName(r)), seg(`data-mf="${i}|k:${esc(r.key)}"`, [['', T('seg_off'), !cur], [r.key, T('seg_on'), !!cur]]));
+    });
+    Object.entries(groups).forEach(([g, members]) => {
+      members.sort((a, b) => numIn(a.name) - numIn(b.name));
+      const cur = s.cards[i]['g:' + g] || '';
+      h += row(esc(T('group_' + g)), seg(`data-mf="${i}|g:${esc(g)}"`,
+        [['', T('seg_off'), !cur], ...members.map((r) => [r.key, optLabel(r), cur === r.key])]));
+    });
+    return h;
+  };
+  const head = (n, extra) => `<div class="mod-name" style="margin:14px 0 2px;color:var(--orange)">${T('mf_card', n)}${extra || ''}</div>`;
+  const opts = `<div id="mfOpts"${s.on ? '' : ' class="hidden"'}>
+      <div class="banner warn pop-warn">${T('mf_warn')}</div>
+      <div class="note" style="margin:6px 0 2px">${T('mf_cards_d')}</div>
+      ${head(1)}${cardRows(0, lists.perCard)}
+      ${head(2)}${cardRows(1, lists.perCard)}
+      ${head(3)}${row(T('mf_c3_tables'), seg('data-mf="t3"', [['c1', T('mf_c3_c1'), s.card3Tables === 'c1'], ['c2', T('mf_c3_c2'), s.card3Tables === 'c2']]), T('mf_c3_d'))}
+      ${cardRows(2, lists.card3)}
+    </div>`;
+  return `<section class="cat"><button type="button" class="cat-head"><span>${T('cat_mf')}</span><span class="chev">&#9662;</span></button>
+    <div class="cat-body">
+      ${row(T('mf_enable'), seg('data-mf="on"', [['0', T('seg_off'), !s.on], ['1', T('seg_on'), s.on]]), T('mf_enable_d'))}
+      ${opts}
+    </div></section>`;
+}
+function mfChoice() {
+  const byKey = (k) => allRecipes.find((x) => x.key === k);
+  const cards = mfState.cards.map((c) => Object.values(c).filter(Boolean));
+  const label = (keys) => keys.map((k) => { const r = byKey(k); return r ? recName(r) : k; }).join(' + ');
+  const tag = (keys) => keys.map((k) => tagOf(byKey(k) || { name: k })).join('-') || '98';
+  const c3 = mfState.card3Tables === 'c2' ? 2 : 1;
+  const parts = cards.map((keys, i) => `C${i + 1} : ${[i === 2 ? T('mf_adv_of', c3) : '', label(keys) || (i < 2 ? T('mf_base') : '')].filter(Boolean).join(' + ')}`);
+  return { cards, card3Tables: mfState.card3Tables,
+    name: `${T('mf_name')} (${parts.join(' ; ')})`,
+    tag: `MF3_C1-${tag(cards[0])}_C2-${tag(cards[1])}_C3-av${c3}-${tag(cards[2])}` };
+}
 function segSingle(i, on) {
   return `<div class="seg seg-onoff">
       <button type="button" class="seg-opt${on ? '' : ' on'}" data-on="0">${T('seg_off')}</button>
@@ -869,12 +943,15 @@ async function buildRecipes() {
     $('recipesCard').classList.remove('hidden');
     $('recipesInfo').innerHTML = badge(esc(e.message), 'err'); box.innerHTML = ''; $('apply').disabled = true; return;
   }
-  const was = new Set([...box.querySelectorAll('input:checked')].map((c) => c.value));
+  const wasKeys = new Set([...box.querySelectorAll('input:checked')].map((c) => shown[+c.value] && shown[+c.value].key));
   $('recipesCard').classList.remove('hidden');
   if (!engine) { $('recipesInfo').textContent = T('info_choose_engine'); box.innerHTML = ''; $('apply').disabled = true; return; }
-  shown = allRecipes.filter((r) => r.type !== 'pop' && r.software.includes(def) && r.engines.includes(engine));
+  const mfList = mfLists(engine, def);
+  const perCard = new Set(mfList && mfState.on ? mfList.perCard.map((r) => r.key) : []);
+  shown = allRecipes.filter((r) => r.type !== 'pop' && r.software.includes(def) && r.engines.includes(engine) && !perCard.has(r.key));
+  const was = new Set(shown.map((r, i) => (wasKeys.has(r.key) ? String(i) : null)).filter(Boolean));
   const popDesc = popDescOf(engine, def);
-  if (shown.length === 0 && !popDesc) { $('recipesInfo').textContent = T('info_none', engine, def); box.innerHTML = ''; $('apply').disabled = true; return; }
+  if (shown.length === 0 && !popDesc && !mfList) { $('recipesInfo').textContent = T('info_none', engine, def); box.innerHTML = ''; $('apply').disabled = true; return; }
   $('recipesInfo').textContent = T('info_ready', def, engine);
   $('apply').disabled = false;
   const items = shown.map((r, i) => ({ r, i }));
@@ -892,11 +969,21 @@ async function buildRecipes() {
     parts.push(`<section class="cat"><button type="button" class="cat-head"><span>${esc(T('cat_' + cat))}</span><span class="chev">&#9662;</span></button><div class="cat-body">${bodyHtml}</div></section>`);
   }
   if (popDesc) parts.push(popSectionHtml(popDesc));
+  if (mfList) parts.push(mfSectionHtml(mfList));
   box.innerHTML = parts.join('');
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 $('recipes').addEventListener('click', (e) => {
   const opt = e.target.closest('.seg-opt');
+  if (opt && opt.parentElement.hasAttribute('data-mf')) {
+    const seg = opt.parentElement, kind = seg.getAttribute('data-mf'), v = opt.getAttribute('data-mv');
+    seg.querySelectorAll('.seg-opt').forEach((o) => o.classList.remove('on'));
+    opt.classList.add('on');
+    if (kind === 'on') { mfState.on = v === '1'; buildRecipes(); }
+    else if (kind === 't3') mfState.card3Tables = v;
+    else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; }
+    return;
+  }
   if (opt && opt.parentElement.hasAttribute('data-pop')) {
     const seg = opt.parentElement, kind = seg.getAttribute('data-pop');
     seg.querySelectorAll('.seg-opt').forEach((o) => o.classList.remove('on'));
@@ -943,7 +1030,8 @@ $('apply').addEventListener('click', async () => {
   const chosen = [...document.querySelectorAll('#recipes input:checked')].map((c) => shown[+c.value]);
   const popDesc = popDescOf(engine, def);
   if (popState.on && popDesc) chosen.push(buildPopRecipe(popDesc, engine, def));
-  if (chosen.length === 0) { $('applyMsg').innerHTML = badge(T('need_one'), 'warn'); return; }
+  const mf = mfState.on && mfLists(engine, def) ? mfChoice() : null;
+  if (chosen.length === 0 && !mf) { $('applyMsg').innerHTML = badge(T('need_one'), 'warn'); return; }
   if (mode === 'client' && !$('disclaimerChk').checked) { $('applyMsg').innerHTML = badge(T('disclaimer_need'), 'warn'); return; }
   const clientEmail = mode === 'client' ? $('clientEmail').value.trim() : '';
   if (mode === 'client' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) { $('applyMsg').innerHTML = badge(T('email_need'), 'warn'); return; }
@@ -967,12 +1055,13 @@ $('apply').addEventListener('click', async () => {
   try {
     $('applyMsg').innerHTML = badge(T('applying'), 'warn');
     const pop = chosen.find((r) => r.type === 'pop');
-    const modsNames = chosen.map((r) => recName(r)).join(', ');
+    const modsNames = [...chosen.map((r) => recName(r)), ...(mf ? [mf.name] : [])].join(', ');
     // Mode client : on joint l'e-mail du client, les modifs et le résumé d'origine pour la notification serveur.
     const result = await api('/api/apply', uploadForm({
       engine,
       keys: JSON.stringify(chosen.filter((r) => r.type !== 'pop').map((r) => r.key)),
       pop: pop ? JSON.stringify(pop.choice) : '',
+      multifuel: mf ? JSON.stringify({ cards: mf.cards, card3Tables: mf.card3Tables }) : '',
       email: clientEmail,
       mods: modsNames,
       origin: originSummary() + (originForced ? ' — le client a confirmé vouloir continuer malgré l\'avertissement' : ''),
@@ -980,7 +1069,7 @@ $('apply').addEventListener('click', async () => {
     result.bytes = Uint8Array.from(atob(result.file), (c) => c.charCodeAt(0));
     lastOutput = result.bytes;
     lastResult = result; lastEngine = engine;
-    outName = buildOutName(fileName, chosen);
+    outName = buildOutName(fileName, mf ? [...chosen, { tag: mf.tag }] : chosen);
     showReport(result, engine);
     download(result.bytes);
     $('applyMsg').innerHTML = badge(mode === 'admin' ? T('applied_detail', result.total) : T('applied_ok'), 'ok');
@@ -1006,7 +1095,9 @@ function showReport(result, engine) {
     const rows = changes.slice(0, 50).map((c) =>
       `<div class="change"><span>${esc(c.map)}[${c.index}]</span><span>${fmt(c.before)} → ${fmt(c.after)} ${esc(c.units || '')}</span></div>`).join('');
     const more = result.total > 50 ? `<div class="note" style="margin-top:6px">${T('more', result.total - 50)}</div>` : '';
-    $('reportBody').innerHTML = `<p>${T('report_line', engine, result.total)}</p>${rounded}${rows}${more}`;
+    const mfLine = result.multifuel
+      ? `<div class="banner ok">${T('mf_report', result.multifuel.changes, esc(result.multifuel.checksums.join(', ') || '—'))}</div>` : '';
+    $('reportBody').innerHTML = `<p>${T('report_line', engine, result.total)}</p>${mfLine}${rounded}${rows}${more}`;
   } else {
     $('reportBody').innerHTML = `<p>${T('done_msg')}</p>`;
   }
