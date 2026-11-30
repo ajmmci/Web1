@@ -135,6 +135,8 @@ window.AJM = (function () {
       mf_card: function (n) { return 'Carte ' + n; },
       mf_c3_tables: 'Avance', mf_c3_d: 'La carte 3 reprend l\'avance de la carte 1 ou de la carte 2 ; son E85 est réglable.',
       mf_c3_c1: 'Comme carte 1', mf_c3_c2: 'Comme carte 2',
+      mf_def: 'Carte par défaut', mf_def_d: 'Carte utilisée au démarrage si le calculateur a perdu sa mémoire (batterie débranchée). Sinon, il garde la dernière carte choisie.',
+      mf_def_name: function (n) { return 'défaut carte ' + n; },
       mf_name: 'Multifuel 3 cartes', mf_base: 'origine', mf_adv_of: function (n) { return 'avance carte ' + n; },
       mf_report: function (n, ck) { return '<b>Multifuel</b> : ' + n + ' octets posés, sommes de contrôle recalculées (' + ck + '). Écrire <b>programme + calibration</b>.'; },
       pop_enable: 'Activer le Pop & Bang', pop_enable_d: 'Pétarades à l\'échappement en levant le pied.',
@@ -264,6 +266,8 @@ window.AJM = (function () {
       mf_card: function (n) { return 'Map ' + n; },
       mf_c3_tables: 'Advance', mf_c3_d: 'Map 3 uses the advance of map 1 or map 2; its E85 level can be set.',
       mf_c3_c1: 'Same as map 1', mf_c3_c2: 'Same as map 2',
+      mf_def: 'Default map', mf_def_d: 'Map used at start-up if the ECU has lost its memory (battery disconnected). Otherwise it keeps the last map selected.',
+      mf_def_name: function (n) { return 'default map ' + n; },
       mf_name: 'Multifuel 3 maps', mf_base: 'stock', mf_adv_of: function (n) { return 'advance map ' + n; },
       mf_report: function (n, ck) { return '<b>Multifuel</b>: ' + n + ' bytes written, checksums recomputed (' + ck + '). Write <b>program + calibration</b>.'; },
       pop_enable: 'Enable Pop & Bang', pop_enable_d: 'Exhaust crackle when you lift off.',
@@ -582,7 +586,7 @@ let origin = null, originPromise = Promise.resolve(), originToken = 0;
 let engineDet = { status: 'missing', found: [] }, originText = 'non vérifiée', engines = ['B22', 'B25', 'B30'], popList = [];
 function defaultPopState() { return { on: false, agg: 3, rpm: 2, dur: 1, ac: 'all' }; }
 let popState = defaultPopState();
-function defaultMfState() { return { on: false, cards: [{}, {}, {}], card3Tables: 'c1' }; }
+function defaultMfState() { return { on: false, cards: [{}, {}, {}], card3Tables: 'c1', defaultCard: 2 }; }
 let mfState = defaultMfState(), mfInfo = null;
 let catalogue = null;
 function getCatalogue() {
@@ -889,6 +893,7 @@ function mfSectionHtml(lists) {
       ${head(2)}${cardRows(1, lists.perCard)}
       ${head(3)}${row(T('mf_c3_tables'), seg('data-mf="t3"', [['c1', T('mf_c3_c1'), s.card3Tables === 'c1'], ['c2', T('mf_c3_c2'), s.card3Tables === 'c2']]), T('mf_c3_d'))}
       ${cardRows(2, lists.card3)}
+      <div style="margin-top:14px">${row(T('mf_def'), seg('data-mf="def"', [1, 2, 3].map((n) => [String(n), T('mf_card', n), s.defaultCard === n])), T('mf_def_d'))}</div>
     </div>`;
   return `<section class="cat"><button type="button" class="cat-head"><span>${T('cat_mf')}</span><span class="chev">&#9662;</span></button>
     <div class="cat-body">
@@ -903,9 +908,10 @@ function mfChoice() {
   const tag = (keys) => keys.map((k) => tagOf(byKey(k) || { name: k })).join('-') || '98';
   const c3 = mfState.card3Tables === 'c2' ? 2 : 1;
   const parts = cards.map((keys, i) => `C${i + 1} : ${[i === 2 ? T('mf_adv_of', c3) : '', label(keys) || (i < 2 ? T('mf_base') : '')].filter(Boolean).join(' + ')}`);
-  return { cards, card3Tables: mfState.card3Tables,
-    name: `${T('mf_name')} (${parts.join(' ; ')})`,
-    tag: `MF3_C1-${tag(cards[0])}_C2-${tag(cards[1])}_C3-av${c3}-${tag(cards[2])}` };
+  const d = mfState.defaultCard;
+  return { cards, card3Tables: mfState.card3Tables, defaultCard: d,
+    name: `${T('mf_name')} (${parts.join(' ; ')} ; ${T('mf_def_name', d)})`,
+    tag: `MF3_C1-${tag(cards[0])}_C2-${tag(cards[1])}_C3-av${c3}-${tag(cards[2])}_D${d}` };
 }
 function segSingle(i, on) {
   return `<div class="seg seg-onoff">
@@ -981,6 +987,7 @@ $('recipes').addEventListener('click', (e) => {
     opt.classList.add('on');
     if (kind === 'on') { mfState.on = v === '1'; buildRecipes(); }
     else if (kind === 't3') mfState.card3Tables = v;
+    else if (kind === 'def') mfState.defaultCard = +v;
     else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; }
     return;
   }
@@ -1061,7 +1068,7 @@ $('apply').addEventListener('click', async () => {
       engine,
       keys: JSON.stringify(chosen.filter((r) => r.type !== 'pop').map((r) => r.key)),
       pop: pop ? JSON.stringify(pop.choice) : '',
-      multifuel: mf ? JSON.stringify({ cards: mf.cards, card3Tables: mf.card3Tables }) : '',
+      multifuel: mf ? JSON.stringify({ cards: mf.cards, card3Tables: mf.card3Tables, defaultCard: mf.defaultCard }) : '',
       email: clientEmail,
       mods: modsNames,
       origin: originSummary() + (originForced ? ' — le client a confirmé vouloir continuer malgré l\'avertissement' : ''),
