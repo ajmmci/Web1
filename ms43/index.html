@@ -7,12 +7,12 @@
 <style>
   /* ===== Thème AJM Tune (identique au site ajmmci.fr) ===== */
   :root {
-    --bg: #0f1420; --bg2: #171e2e; --card: #182033; --ink: #ffffff; --muted: #8f98ad; --line: #232c40;
+    --bg: #2b2d32; --bg2: #33353b; --card: #383a41; --ink: #ffffff; --muted: #aeb1b9; --line: #4a4d55;
     --accent: #2f6bff; --accent-ink: #ffffff; --ok: #5fe0a0; --warn: #ffb35c; --err: #ff7a7a;
     --ok-bg: rgba(40,200,120,.12); --warn-bg: rgba(255,150,40,.12); --err-bg: rgba(255,80,80,.12); --shadow: 0 6px 24px rgba(0,0,0,.25);
-    --orange: #FF7500; --seg-bg: #0f1420;
+    --orange: #FF7500; --seg-bg: #2b2d32;
     --brand-grad: linear-gradient(135deg, #2f6bff, #FF7500);
-    --hdr: rgba(15,20,32,.92);
+    --hdr: rgba(43,45,50,.95);
   }
   * { box-sizing: border-box; }
   html, body { background: var(--bg); }
@@ -91,11 +91,11 @@
   .hidden { display: none !important; }
   #authGate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px;
     background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 16px, transparent 16px 40px), linear-gradient(120deg, #FF7500 0%, #d8452a 42%, #0033cc 100%); }
-  #authGate .box { background: rgba(15,20,32,.92); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 360px; box-shadow: var(--shadow); text-align: center; backdrop-filter: blur(8px); }
+  #authGate .box { background: rgba(15,20,32,.92); border: 1px solid #232c40; border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 360px; box-shadow: var(--shadow); text-align: center; backdrop-filter: blur(8px); }
   #authGate .box img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; margin: 0 auto 12px; display: block; }
   #authGate h1 { font-size: 1.3rem; margin: 0 0 6px; text-transform: uppercase; font-style: italic; font-weight: 900; }
   #authGate p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-  #authGate input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 10px; text-align: center; }
+  #authGate input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #232c40; background: #0f1420; color: var(--ink); font: inherit; margin-bottom: 10px; text-align: center; }
   #authGate input:focus { outline: 2px solid var(--orange); border-color: transparent; }
   #authGate button { width: 100%; }
   #authGate .err { color: var(--err); font-size: 13px; min-height: 18px; margin-top: 8px; }
