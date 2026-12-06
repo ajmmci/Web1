@@ -139,6 +139,55 @@
   }
 
   html[lang="fr"] [data-only="en"], html[lang="en"] [data-only="fr"] { display: none !important; }
+
+  /* ===== Code d'acces client ===== */
+  .codebox { margin-top: 16px; padding: 16px; border: 1px solid var(--orange); border-radius: 14px; background: rgba(255,117,0,.06); }
+  .codebox-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; margin-bottom: 4px; }
+  .codebox-buy { color: var(--orange); font-size: 13px; font-weight: 600; }
+  .codebox-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .codebox-row input, #vinInput { flex: 1; min-width: 200px; max-width: 300px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: 600 15px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .codebox-row input:focus, #vinInput:focus { outline: 2px solid var(--orange); border-color: transparent; }
+  .codebox-status { margin-top: 8px; font-size: 13px; min-height: 4px; }
+  .buybox { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  #payBanner .banner { margin-top: 12px; }
+  #payBanner code { font-size: 15px; font-weight: 800; letter-spacing: .06em; }
+  /* Multifuel a venir (grise) */
+  .mf-soon { opacity: .92; }
+  .mf-soon .cat-head { cursor: default; }
+  .mf-soon-body { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; padding: 4px 16px 16px; }
+  .mf-soon-text { flex: 1; min-width: 220px; color: var(--muted); font-size: 13px; }
+  .mf-soon-text ul { margin: 6px 0 0; padding-left: 18px; }
+  .mf-soon-maps { opacity: .5; pointer-events: none; margin-top: 10px; }
+  .mf-thumb { position: relative; width: 190px; flex: none; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; padding: 0; background: #000; }
+  .mf-thumb img { display: block; width: 100%; height: auto; }
+  .mf-thumb::after { content: "▶"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff; background: rgba(0,0,0,.3); }
+  .mf-thumb span { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; font-size: 11.5px; padding: 4px 8px; background: rgba(0,0,0,.6); color: #fff; }
+  #mfModal { position: fixed; inset: 0; z-index: 10002; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #mfModal video { max-width: min(960px, 100%); max-height: 85vh; border-radius: 12px; }
+  #mfModal button { position: absolute; top: 14px; right: 14px; border-radius: 99px; }
+
+  /* ===== Panneau admin : codes d'acces ===== */
+  .codes-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .codes-form .f { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+  .codes-form input { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+  .codes-form input:focus { outline: 2px solid var(--orange); border-color: transparent; }
+  .codes-form .f.grow { flex: 1; min-width: 160px; }
+  .codes-form .f.grow input { width: 100%; }
+  .codes-new { margin-top: 12px; }
+  .codes-new .code-pill { display: inline-flex; gap: 8px; align-items: center; margin: 4px 8px 0 0; padding: 6px 8px 6px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--orange); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: .04em; }
+  .codes-new .code-pill button { padding: 3px 9px; font-size: 12px; font-family: system-ui, sans-serif; letter-spacing: 0; }
+  .codes-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 18px 0 8px; }
+  .codes-bar input { flex: 1; min-width: 180px; max-width: 320px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+  .codes-stats { font-size: 12.5px; color: var(--muted); }
+  .code-row { display: grid; grid-template-columns: 1.1fr 1.6fr auto; gap: 6px 14px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .code-row .c { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13.5px; }
+  .code-row .sub { color: var(--muted); font-size: 12px; }
+  .code-row .acts { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+  .code-row .acts button { padding: 5px 11px; font-size: 12.5px; border-radius: 99px; }
+  .code-row.revoked { opacity: .55; }
+  .code-row .vin { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  @media (max-width: 640px) { .code-row { grid-template-columns: 1fr; } .code-row .acts { justify-content: flex-start; } }
 </style>
 <script>
 window.MS43_API = 'https://ms43-api.ajmmci.workers.dev';
@@ -167,7 +216,7 @@ window.AJM = (function () {
       group_limiter: 'Régime max',
       group_e85: 'E85 — enrichissement',
       group_e85_note: 'Plus le % est élevé, plus c\'est riche. 21 % : trop pauvre en Full E85 (plutôt pour un mélange E85 + essence). 29 % : trop riche s\'il reste de l\'essence dans le réservoir (plutôt Full E85). 25 % : intermédiaire.',
-      cat_rpm: 'Régime & limiteur', cat_fuel: 'Carburant & moteur', cat_misc: 'Confort & divers', cat_depol: 'Dépollution (hors route)', cat_other: 'Divers',
+      cat_rpm: 'Régime & limiteur', cat_fuel: 'Carburant & moteur', cat_misc: 'Confort & divers', cat_depol: 'Dépollution (usage non routier uniquement)', cat_other: 'Divers',
       cat_pop: 'Pop & Bang (hors route)',
       cat_mf: 'Multifuel : 3 cartes au régulateur (AJM)',
       mf_enable: 'Activer le Multifuel', mf_enable_d: 'Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
@@ -207,7 +256,9 @@ window.AJM = (function () {
       note_send: 'Ta lecture d\'origine est envoyée à AJM au moment de la demande, pour préparer ta cartographie.',
       note_1: 'Les sommes de contrôle ne sont pas recalculées ici&nbsp;: utilise un flasher qui les corrige à l\'écriture.',
       note_2: 'Les valeurs des modifications proviennent de fichiers de référence&nbsp;; elles doivent être validées sur banc ou sur un calculateur de test avant tout usage.',
-      note_3: 'L\'antidémarrage (EWS) n\'est pas proposé. Les fonctions de dépollution sont réservées à un usage hors route / compétition.',
+      note_3: 'Les fonctions de dépollution sont réservées aux véhicules exclusivement destinés à un usage non routier (compétition, circuit), sur attestation. L\'antidémarrage (EWS) n\'est pas proposé.',
+      offroad_text: 'J\'atteste que le véhicule équipé de ce calculateur est <b>exclusivement destiné à un usage non routier</b> (compétition, circuit) et ne circule pas sur la voie publique. Sur un véhicule routier, ces modifications sont interdites (art. L318-3 du Code de la route). Je les applique sous ma seule responsabilité.',
+      offroad_need: 'Les modifications de dépollution demandent l\'attestation d\'usage non routier : coche la case.',
       note_4: 'L\'original n\'est jamais modifié&nbsp;: le fichier téléchargé est une copie.',
       bytes: function (s) { return s + ' octets'; },
       bad_size_badge: 'taille invalide',
@@ -273,6 +324,36 @@ window.AJM = (function () {
       report_line: function (eng, n) { return 'Moteur <b>' + eng + '</b> — <b>' + n + '</b> cartographies modifiées. Le fichier a été téléchargé.'; },
       rounded: function (n) { return n + ' valeur(s) ajustée(s) au pas le plus proche de la cartographie.'; },
       more: function (n) { return '… et ' + n + ' autres.'; },
+      gate_ajm: 'Accès AJM', gate_cancel: 'Annuler',
+      k_vin: 'VIN', vin_none_badge: 'non lu dans le fichier',
+      code_title: 'Code d\'accès',
+      code_buy: 'Pas encore de code&nbsp;? Obtenir un code (20&nbsp;€)',
+      code_d: 'Un code est valable pour un calculateur&nbsp;: tu peux refaire tes choix et retélécharger autant de fois que tu veux pour cette voiture.',
+      code_ph: 'MS43-XXXX-XXXX', code_check: 'Vérifier', code_checking: 'vérification…',
+      code_free: function (t) { return 'Code ' + t + ' valide — il sera lié à ce calculateur au premier téléchargement.'; },
+      code_bound: function (t, v, s, e) { return 'Code ' + t + ' valide, lié au calculateur VIN ' + v + ' (SW ' + s + ', ' + e + ').'; },
+      code_revoked: 'Ce code a été désactivé. Contacte AJM.',
+      code_need: 'Entre ton code d\'accès pour télécharger le fichier.',
+      code_linked: function (v, s, e) { return 'Ton code est lié à ce calculateur (VIN ' + v + ', SW ' + s + ', ' + e + ') : tu peux revenir refaire tes choix avec le même code.'; },
+      vin_label: 'VIN du véhicule (17 caractères)',
+      vin_hint: 'Le VIN n\'a pas pu être lu dans ce fichier : saisis-le (carte grise, case E).',
+      vin_hint_partial: function (p) { return 'Le fichier contient seulement la fin du VIN (…' + p + ') : saisis le VIN complet (carte grise, case E).'; },
+      vin_need: 'Saisis le VIN complet du véhicule (17 caractères).',
+      mf_soon_title: 'Multifuel : 3 cartes au régulateur',
+      mf_soon_badge: 'En cours de développement',
+      mf_soon_d: 'Choisis ta carte depuis les boutons du régulateur de vitesse, sans brancher d\'outil. Trois cartes au choix, par exemple&nbsp;:',
+      mf_soon_l1: 'Éthanol hiver', mf_soon_l2: 'Éthanol été', mf_soon_l3: 'SP98',
+      mf_soon_note: 'Bientôt disponible avec un code Multifuel.',
+      mf_video: 'Voir la démo',
+      buy_title: 'Pas encore de code&nbsp;? Achète-le ici&nbsp;: il s\'affiche dès le paiement validé et t\'est envoyé par e-mail, avec ta facture.',
+      buy_waiver: 'J\'accepte les <a href="../#cgv" target="_blank" rel="noopener">CGV</a>. Je demande l\'accès immédiat au service et je renonce expressément à mon droit de rétractation (art. L221-28 du Code de la consommation).',
+      buy_btn: function (p) { return 'Acheter un code — ' + p + '&nbsp;€'; },
+      buy_need_waiver: 'Coche la case ci-dessus pour accéder au paiement.',
+      buy_redirect: 'Redirection vers le paiement sécurisé…',
+      paid_wait: 'Paiement reçu, récupération de ton code…',
+      paid_ok: function (c) { return 'Paiement validé, merci&nbsp;! Ton code d\'accès&nbsp;: <code>' + c + '</code> — il est déjà rempli plus bas et t\'est aussi envoyé par e-mail. Garde-le précieusement.'; },
+      paid_reload: 'Ré-importe ton fichier pour continuer.',
+      pay_cancel: 'Paiement annulé : aucun montant n\'a été débité.',
       locale: 'fr-FR'
     },
     en: {
@@ -298,7 +379,7 @@ window.AJM = (function () {
       group_limiter: 'Rev limit',
       group_e85: 'E85 — enrichment',
       group_e85_note: 'Higher % = richer. 21%: too lean on full E85 (rather for an E85 + petrol mix). 29%: too rich if petrol remains in the tank (rather full E85). 25%: in between.',
-      cat_rpm: 'Rev limit & cut', cat_fuel: 'Fuel & engine', cat_misc: 'Comfort & misc', cat_depol: 'Emissions (off-road)', cat_other: 'Other',
+      cat_rpm: 'Rev limit & cut', cat_fuel: 'Fuel & engine', cat_misc: 'Comfort & misc', cat_depol: 'Emissions (non-road use only)', cat_other: 'Other',
       cat_pop: 'Pop & Bang (off-road)',
       cat_mf: 'Multifuel: 3 maps on the cruise control (AJM)',
       mf_enable: 'Enable Multifuel', mf_enable_d: 'Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
@@ -338,7 +419,9 @@ window.AJM = (function () {
       note_send: 'Your original read is sent to AJM when you submit the request, to prepare your tune.',
       note_1: 'Checksums are not recalculated here&nbsp;: use a flasher that corrects them on write.',
       note_2: 'Modification values come from reference files&nbsp;; they must be validated on a bench or a test ECU before any use.',
-      note_3: 'The immobiliser (EWS) is not offered. Emissions functions are for off-road / motorsport use only.',
+      note_3: 'Emissions functions are reserved for vehicles used exclusively off public roads (motorsport, track), subject to a declaration. The immobiliser (EWS) is not offered.',
+      offroad_text: 'I declare that the vehicle fitted with this ECU is <b>used exclusively off public roads</b> (motorsport, track) and is not driven on public roads. On a road vehicle these modifications are prohibited (French Highway Code, art. L318-3). I apply them under my sole responsibility.',
+      offroad_need: 'Emissions modifications require the non-road use declaration: tick the box.',
       note_4: 'The original is never modified&nbsp;: the downloaded file is a copy.',
       bytes: function (s) { return s + ' bytes'; },
       bad_size_badge: 'invalid size',
@@ -404,6 +487,36 @@ window.AJM = (function () {
       report_line: function (eng, n) { return 'Engine <b>' + eng + '</b> — <b>' + n + '</b> maps modified. The file has been downloaded.'; },
       rounded: function (n) { return n + ' value(s) adjusted to the map\'s nearest step.'; },
       more: function (n) { return '… and ' + n + ' more.'; },
+      gate_ajm: 'AJM access', gate_cancel: 'Cancel',
+      k_vin: 'VIN', vin_none_badge: 'not found in the file',
+      code_title: 'Access code',
+      code_buy: 'No code yet? Get a code (€20)',
+      code_d: 'A code is valid for one ECU: you can change your choices and download again as many times as you like for this car.',
+      code_ph: 'MS43-XXXX-XXXX', code_check: 'Check', code_checking: 'checking…',
+      code_free: function (t) { return t + ' code valid — it will be linked to this ECU on the first download.'; },
+      code_bound: function (t, v, s, e) { return t + ' code valid, linked to ECU VIN ' + v + ' (SW ' + s + ', ' + e + ').'; },
+      code_revoked: 'This code has been disabled. Contact AJM.',
+      code_need: 'Enter your access code to download the file.',
+      code_linked: function (v, s, e) { return 'Your code is linked to this ECU (VIN ' + v + ', SW ' + s + ', ' + e + '): you can come back and change your choices with the same code.'; },
+      vin_label: 'Vehicle VIN (17 characters)',
+      vin_hint: 'The VIN could not be read from this file: enter it (registration document).',
+      vin_hint_partial: function (p) { return 'The file only contains the end of the VIN (…' + p + '): enter the full VIN (registration document).'; },
+      vin_need: 'Enter the full vehicle VIN (17 characters).',
+      mf_soon_title: 'Multifuel: 3 maps on the cruise control',
+      mf_soon_badge: 'In development',
+      mf_soon_d: 'Pick your map with the cruise control buttons, no tool needed. Three maps to choose from, for example:',
+      mf_soon_l1: 'Ethanol winter', mf_soon_l2: 'Ethanol summer', mf_soon_l3: 'Petrol 98',
+      mf_soon_note: 'Coming soon with a Multifuel code.',
+      mf_video: 'Watch the demo',
+      buy_title: 'No code yet? Buy it here: it shows up as soon as the payment is confirmed and is emailed to you with your invoice.',
+      buy_waiver: 'I accept the <a href="../#cgv" target="_blank" rel="noopener">T&amp;Cs</a>. I request immediate access to the service and expressly waive my right of withdrawal (French Consumer Code, art. L221-28).',
+      buy_btn: function (p) { return 'Buy a code — €' + p; },
+      buy_need_waiver: 'Tick the box above to go to payment.',
+      buy_redirect: 'Redirecting to secure payment…',
+      paid_wait: 'Payment received, fetching your code…',
+      paid_ok: function (c) { return 'Payment confirmed, thank you! Your access code: <code>' + c + '</code> — it is already filled in below and also emailed to you. Keep it safe.'; },
+      paid_reload: 'Import your file again to continue.',
+      pay_cancel: 'Payment cancelled: nothing was charged.',
       locale: 'en-GB'
     }
   };
@@ -431,6 +544,7 @@ window.AJM = (function () {
 <div class="topbar"><div class="in">
   <a class="brand" href="../"><img src="../logo.jpg" alt="AJM Tune"></a>
   <a class="back" href="../"><span data-only="fr">← Retour au site</span><span data-only="en">← Back to site</span></a>
+  <button type="button" id="ajmLogin" class="ghost hidden" style="padding:6px 12px;font-size:.8rem" data-i18n="gate_ajm">Accès AJM</button>
   <div class="lang">
     <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
     <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
@@ -443,14 +557,29 @@ window.AJM = (function () {
     <input id="authPass" type="password" autocomplete="current-password" data-i18n-ph="gate_ph" placeholder="Mot de passe" autofocus>
     <button class="primary" type="submit" data-i18n="gate_btn">Entrer</button>
     <div class="err" id="authErr"></div>
+    <button type="button" id="authCancel" class="ghost hidden" style="margin-top:4px" data-i18n="gate_cancel">Annuler</button>
     <a class="gback" href="../"><span data-only="fr">← Retour au site ajmmci.fr</span><span data-only="en">← Back to ajmmci.fr</span></a>
   </form>
 </div>
 <script>
 (function () {
   var gate = document.getElementById('authGate');
-  function unlock() { gate.remove(); }
+  function unlock() { gate.classList.add('hidden'); }
   function setMode(m) { window.__ms43mode = m; if (window.__applyMode) window.__applyMode(m); }
+  // Mode "code" (paiement) : l'outil est ouvert sans mot de passe ; seul AJM se connecte (lien "Accès AJM").
+  window.__ms43access = 'password';
+  fetch(window.MS43_API + '/').then(function (r) { return r.json(); }).then(function (d) {
+    if (d && d.access === 'code' && !window.__ms43token) {
+      window.__ms43access = 'code';
+      window.__ms43shop = d.shop || null; // paiement Stripe actif ?
+      document.getElementById('ajmLogin').classList.remove('hidden');
+      document.getElementById('authCancel').classList.remove('hidden');
+      unlock();
+      setMode('client');
+    }
+  }).catch(function () {});
+  document.getElementById('ajmLogin').addEventListener('click', function () { gate.classList.remove('hidden'); document.getElementById('authPass').focus(); });
+  document.getElementById('authCancel').addEventListener('click', unlock);
   document.getElementById('authForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var err = document.getElementById('authErr');
@@ -478,6 +607,34 @@ window.AJM = (function () {
     <p id="headerP">Détection automatique de la version logiciel et application des modifications.</p>
   </header>
 
+  <!-- Panneau AJM : codes d'acces (visible en mode admin uniquement) -->
+  <section id="codesCard" class="card hidden">
+    <h2><span class="step">€</span> Codes d'accès clients</h2>
+    <form class="codes-form" id="codesForm">
+      <label class="f">Type
+        <select id="codeType"><option value="standard">Standard (20 €)</option><option value="multifuel">Multifuel (90 €)</option></select>
+      </label>
+      <label class="f">Nombre
+        <input id="codeCount" type="number" min="1" max="20" value="1" style="width:76px">
+      </label>
+      <label class="f grow">Note (client, n° de facture…)
+        <input id="codeNote" type="text" maxlength="200" placeholder="ex. M. Dupont — MS43-2027-0001">
+      </label>
+      <label class="f grow">E-mail client (facultatif)
+        <input id="codeEmail" type="email" maxlength="120" placeholder="client@email.com">
+      </label>
+      <button class="primary" type="submit" id="codeGen">Générer</button>
+    </form>
+    <div id="codesNew" class="codes-new"></div>
+    <div id="codesMsg"></div>
+    <div class="codes-bar">
+      <input id="codesFilter" type="search" placeholder="Rechercher : code, VIN, note, e-mail…">
+      <span class="codes-stats" id="codesStats"></span>
+      <button class="ghost" type="button" id="codesReload">Actualiser</button>
+    </div>
+    <div id="codesList"></div>
+  </section>
+
   <section class="card">
     <h2><span class="step">1</span> <span data-i18n="s1">Importer le fichier</span></h2>
     <div id="drop" class="drop">
@@ -485,6 +642,7 @@ window.AJM = (function () {
       <div id="fname" class="fname"></div>
     </div>
     <input id="file" type="file" accept=".bin,application/octet-stream" class="hidden">
+    <div id="payBanner"></div>
     <div id="origNote" class="banner warn hidden" style="margin-top:12px" data-i18n="orig_note">Les modifications ne fonctionnent que sur une lecture d'origine.</div>
   </section>
 
@@ -499,6 +657,7 @@ window.AJM = (function () {
         <select id="engineSel" class="hidden"></select>
       </div>
       <div class="k" data-i18n="k_origin">Origine</div><div class="v" id="vOrig"></div>
+      <div class="k" data-i18n="k_vin">VIN</div><div class="v" id="vVin">—</div>
     </div>
     <div id="origBanner" style="margin-top:12px"></div>
     <div id="detectBanner"></div>
@@ -508,10 +667,42 @@ window.AJM = (function () {
     <h2><span class="step">3</span> <span data-i18n="s3">Modifications</span></h2>
     <div id="recipesInfo" class="note" style="margin-bottom:12px"></div>
     <div id="recipes"></div>
+    <div id="codeBox" class="codebox hidden">
+      <div class="codebox-head">
+        <strong data-i18n="code_title">Code d'accès</strong>
+        <a href="../#devis" class="codebox-buy" data-i18n="code_buy">Pas encore de code&nbsp;? Obtenir un code (20&nbsp;€)</a>
+      </div>
+      <div class="note" data-i18n="code_d">Un code est valable pour un calculateur&nbsp;: tu peux refaire tes choix et retélécharger autant de fois que tu veux pour cette voiture.</div>
+      <div class="codebox-row">
+        <input id="codeInput" type="text" autocomplete="off" spellcheck="false" maxlength="20" data-i18n-ph="code_ph" placeholder="MS43-XXXX-XXXX">
+        <button type="button" id="codeCheck" class="ghost" data-i18n="code_check">Vérifier</button>
+      </div>
+      <div id="codeStatus" class="codebox-status"></div>
+      <div id="buyBox" class="buybox hidden">
+        <div class="note" data-i18n="buy_title">Pas encore de code&nbsp;? Achète-le ici, il s'affiche dès le paiement validé (et t'est envoyé par e-mail avec ta facture).</div>
+        <label class="disclaimer" style="margin-top:8px">
+          <input type="checkbox" id="waiverChk">
+          <span data-i18n="buy_waiver">Je demande l'accès immédiat au service et je renonce expressément à mon droit de rétractation (art. L221-28 du Code de la consommation).</span>
+        </label>
+        <div class="actions" style="margin-top:10px">
+          <button type="button" id="buyBtn" class="primary">Acheter un code</button>
+          <span id="buyMsg"></span>
+        </div>
+      </div>
+      <div id="vinField" class="field hidden">
+        <label for="vinInput" data-i18n="vin_label">VIN du véhicule (17 caractères)</label>
+        <input id="vinInput" type="text" autocomplete="off" spellcheck="false" maxlength="17" placeholder="WBA…">
+        <div class="note" id="vinHint" style="margin-top:4px"></div>
+      </div>
+    </div>
     <div id="emailField" class="field hidden">
       <label for="clientEmail" data-i18n="email_label">Ton adresse e-mail (pour te contacter en cas de souci)</label>
       <input id="clientEmail" type="email" autocomplete="email" data-i18n-ph="email_ph" placeholder="ton@email.com">
     </div>
+    <label id="offroadBox" class="disclaimer hidden">
+      <input type="checkbox" id="offroadChk">
+      <span data-i18n="offroad_text">J'atteste que le véhicule est exclusivement destiné à un usage non routier.</span>
+    </label>
     <label id="disclaimer" class="disclaimer hidden">
       <input type="checkbox" id="disclaimerChk">
       <span data-i18n="disclaimer_text">Je déclare agir en qualité de professionnel, ou en pleine connaissance des risques.</span>
@@ -545,7 +736,7 @@ window.AJM = (function () {
       <li id="noteSend" data-i18n="note_send">Ta lecture d'origine est envoyée à AJM au moment de la demande, pour préparer ta cartographie.</li>
       <li data-i18n="note_1">Les sommes de contrôle ne sont pas recalculées ici&nbsp;: utilise un flasher qui les corrige à l'écriture.</li>
       <li data-i18n="note_2">Les valeurs des modifications proviennent de fichiers de référence&nbsp;; elles doivent être validées sur banc ou sur un calculateur de test avant tout usage.</li>
-      <li data-i18n="note_3">Les fonctions de dépollution et l'antidémarrage (EWS) ne sont pas proposés.</li>
+      <li data-i18n="note_3">Les fonctions de dépollution sont réservées aux véhicules exclusivement destinés à un usage non routier (compétition, circuit), sur attestation. L'antidémarrage (EWS) n'est pas proposé.</li>
       <li data-i18n="note_4">L'original n'est jamais modifié&nbsp;: le fichier téléchargé est une copie.</li>
     </ul>
   </section>
@@ -554,7 +745,8 @@ window.AJM = (function () {
 
 <script type="module">
 async function api(path, body) {
-  const opts = { headers: { Authorization: 'Bearer ' + (window.__ms43token || '') } };
+  // Mode code : pas de session pour le client (aucun en-tete Authorization).
+  const opts = { headers: window.__ms43token ? { Authorization: 'Bearer ' + window.__ms43token } : {} };
   if (body) { opts.method = 'POST'; opts.body = body; }
   let r;
   try { r = await fetch(window.MS43_API + path, opts); } catch { throw new Error(T('gate_net')); }
@@ -574,7 +766,14 @@ const $ = (id) => document.getElementById(id);
 const T = (...a) => window.AJM.t(...a);
 const nf = (n) => n.toLocaleString(T('locale'));
 let mode = window.__ms43mode || 'client';
-window.__applyMode = (m) => { window.__ms43mode = m; mode = m; renderMode(); };
+window.__applyMode = (m) => {
+  const changed = m !== mode;
+  window.__ms43mode = m; mode = m;
+  if (changed) { catalogue = null; mfInfo = null; } // le catalogue depend du mode (client / AJM)
+  renderMode();
+  if (changed && bytes && sw && sw.status === 'known') showDetection();
+};
+const codeAccess = () => mode === 'client' && window.__ms43access === 'code';
 function renderMode() {
   $('headerP').innerHTML = T(mode === 'admin' ? 'header_admin' : 'header_client');
   $('apply').textContent = T(mode === 'admin' ? 'apply_admin' : 'apply');
@@ -584,6 +783,10 @@ function renderMode() {
   $('emailField').classList.toggle('hidden', mode !== 'client');
   if (mode === 'client' && !$('clientEmail').value) { try { $('clientEmail').value = localStorage.getItem('ms43_client_email') || ''; } catch {} }
   $('origNote').classList.toggle('hidden', mode !== 'client');
+  $('codeBox').classList.toggle('hidden', !codeAccess());
+  renderVin();
+  renderBuy();
+  if (window.__codesPanel) window.__codesPanel(mode);
   renderOrigin();
   renderHistory();
 }
@@ -667,6 +870,9 @@ async function load(file) {
   origin = null;
   originText = 'non vérifiée';
   sw = null;
+  fileVin = null;
+  $('vVin').textContent = '—';
+  $('vinField').classList.add('hidden');
   $('detectCard').classList.remove('hidden');
   $('vSize').textContent = T('bytes', nf(bytes.length));
   $('vSw').innerHTML = badge(T('analyzing'), 'warn');
@@ -695,8 +901,137 @@ async function runAnalyze() {
   engineDet = res.engine;
   origin = res.origin;
   originText = res.summary;
+  fileVin = res.vin || null;
   showDetection();
 }
+
+// ---------- Code d'acces (mode code) ----------
+let fileVin = null;
+const MF_SW = ['430055', '430056', '430066', '430069']; // SW prevus pour le Multifuel
+function renderVin() {
+  const known = sw && sw.status === 'known';
+  $('vVin').innerHTML = !fileVin ? '—' : (fileVin.vin ? `<code>${esc(fileVin.vin)}</code>` : badge(T('vin_none_badge'), 'warn'));
+  const need = codeAccess() && known && fileVin && !fileVin.vin;
+  $('vinField').classList.toggle('hidden', !need);
+  if (need) $('vinHint').innerHTML = fileVin.partial ? T('vin_hint_partial', esc(fileVin.partial)) : T('vin_hint');
+}
+const cleanCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+const cleanVin = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+try { $('codeInput').value = localStorage.getItem('ms43_code') || ''; } catch {}
+async function checkCode() {
+  const code = cleanCode($('codeInput').value);
+  const st = $('codeStatus');
+  if (!code) { st.innerHTML = ''; return; }
+  st.innerHTML = badge(T('code_checking'), 'warn');
+  try {
+    const r = await fetch(window.MS43_API + '/api/code/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { st.innerHTML = badge(esc(d.error || ('HTTP ' + r.status)), 'err'); return; }
+    if (d.revoked) { st.innerHTML = badge(T('code_revoked'), 'err'); return; }
+    st.innerHTML = badge(d.bound ? T('code_bound', esc(d.typeLabel), esc(d.bound.vin), esc(d.bound.sw), esc(d.bound.engine)) : T('code_free', esc(d.typeLabel)), 'ok');
+    try { localStorage.setItem('ms43_code', d.code); } catch {}
+    $('codeInput').value = d.code;
+  } catch { st.innerHTML = badge(T('gate_net'), 'err'); }
+}
+$('codeCheck').addEventListener('click', checkCode);
+$('codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkCode(); } });
+$('codeInput').addEventListener('change', checkCode);
+
+// Multifuel a venir : bloc grise + video de demo (mode client).
+function mfSoonHtml() {
+  return `<section class="cat mf-soon"><div class="cat-head"><span>${T('mf_soon_title')}</span>${badge(T('mf_soon_badge'), 'warn')}</div>
+    <div class="mf-soon-body">
+      <div class="mf-soon-text">${T('mf_soon_d')}
+        <ul><li>${T('mf_soon_l1')}</li><li>${T('mf_soon_l2')}</li><li>${T('mf_soon_l3')}</li></ul>
+        <div class="seg mf-soon-maps"><span class="seg-opt on">${T('mf_card', 1)}</span><span class="seg-opt">${T('mf_card', 2)}</span><span class="seg-opt">${T('mf_card', 3)}</span></div>
+        <div style="margin-top:8px"><i>${T('mf_soon_note')}</i></div>
+      </div>
+      <button type="button" class="mf-thumb" id="mfThumb"><img src="../videos/demo-multifuel.jpg" alt=""><span>${T('mf_video')}</span></button>
+    </div></section>`;
+}
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#mfThumb')) {
+    const m = document.createElement('div');
+    m.id = 'mfModal';
+    m.innerHTML = '<button type="button">✕</button><video src="../videos/demo-multifuel.mp4" controls autoplay playsinline></video>';
+    m.addEventListener('click', (ev) => { if (ev.target === m || ev.target.tagName === 'BUTTON') m.remove(); });
+    document.body.appendChild(m);
+  }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.getElementById('mfModal')?.remove(); });
+
+// ---------- Achat d'un code (Stripe) ----------
+// Sans paiement en ligne (shop null) : lien vers la page devis. Sinon : achat direct.
+function renderBuy() {
+  const shop = window.__ms43shop;
+  $('buyBox').classList.toggle('hidden', !shop);
+  document.querySelector('.codebox-buy').classList.toggle('hidden', !!shop);
+  if (shop) $('buyBtn').innerHTML = T('buy_btn', shop.standard);
+}
+const PKEY = 'ms43_pending_file'; // fichier garde pendant le passage par la page de paiement
+function stashFile() {
+  try {
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    sessionStorage.setItem(PKEY, JSON.stringify({ name: fileName, data: btoa(s), engine: $('engineSel').value }));
+  } catch {}
+}
+async function restoreFile() {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(PKEY) || 'null'); sessionStorage.removeItem(PKEY); } catch {}
+  if (!saved) return false;
+  const data = Uint8Array.from(atob(saved.data), (c) => c.charCodeAt(0));
+  await load(new File([data], saved.name));
+  if (saved.engine && sw && sw.status === 'known') { engineChoice = saved.engine; $('engineSel').value = saved.engine; buildRecipes(); }
+  return true;
+}
+$('buyBtn').addEventListener('click', async () => {
+  const msg = $('buyMsg');
+  if (!$('waiverChk').checked) { msg.innerHTML = badge(T('buy_need_waiver'), 'warn'); return; }
+  const btn = $('buyBtn');
+  btn.disabled = true;
+  msg.innerHTML = badge(T('buy_redirect'), 'warn');
+  try {
+    const r = await fetch(window.MS43_API + '/api/checkout', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        waiver: true, lang: window.AJM.lang, email: $('clientEmail').value.trim(),
+        vin: (fileVin && fileVin.vin) || cleanVin($('vinInput').value),
+        sw: sw && sw.software, engine: $('engineSel').value,
+      }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.url) throw new Error(d.error || ('HTTP ' + r.status));
+    if (bytes) stashFile();
+    location.href = d.url;
+  } catch (e) { msg.innerHTML = badge(esc(e.message === 'Failed to fetch' ? T('gate_net') : e.message), 'err'); btn.disabled = false; }
+});
+// Retour de la page de paiement : ?paid=cs_... ou ?cancel=1
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const paid = q.get('paid'), cancel = q.get('cancel');
+  if (!paid && !cancel) return;
+  history.replaceState(null, '', location.pathname);
+  const box = $('payBanner');
+  if (cancel) { box.innerHTML = `<div class="banner warn">${T('pay_cancel')}</div>`; await restoreFile(); return; }
+  box.innerHTML = `<div class="banner warn">${T('paid_wait')}</div>`;
+  let d = null, err = '';
+  for (let i = 0; i < 5 && !d; i++) { // le paiement peut mettre quelques secondes a etre confirme
+    try {
+      const r = await fetch(window.MS43_API + '/api/checkout/result?session_id=' + encodeURIComponent(paid));
+      const j = await r.json().catch(() => ({}));
+      if (r.ok) d = j; else { err = j.error || ('HTTP ' + r.status); if (r.status !== 402) break; }
+    } catch { err = T('gate_net'); }
+    if (!d) await new Promise((res) => setTimeout(res, 2000));
+  }
+  if (!d) { box.innerHTML = `<div class="banner err">${esc(err)}</div>`; return; }
+  const code = d.code.code;
+  try { localStorage.setItem('ms43_code', code); } catch {}
+  $('codeInput').value = code;
+  const restored = await restoreFile();
+  box.innerHTML = `<div class="banner ok">${T('paid_ok', esc(code))}${restored ? '' : ' ' + T('paid_reload')}</div>`;
+  checkCode();
+})();
 function originPatches(o) {
   return [...(o.signatures || []), ...(o.recipePatches || []).map(recName)];
 }
@@ -790,6 +1125,7 @@ function showDetection() {
   const banner = $('detectBanner');
   banner.innerHTML = '';
   renderOrigin();
+  renderVin();
   if (sw.status === 'bad_size') {
     $('vSw').innerHTML = badge(T('bad_size_badge'), 'err');
     $('vEngine').textContent = '—';
@@ -835,7 +1171,7 @@ const CAT_OF = {
   aa_98: 'fuel', e85_coldstart_idle: 'fuel', maf_load: 'fuel', vanos_ae: 'fuel',
   e85_21: 'fuel', e85_25: 'fuel', e85_29: 'fuel', coldstart: 'fuel', richesse: 'fuel',
   idle_haut: 'misc', pedale_lineaire: 'misc', thermostat_90: 'misc',
-  o2_rear_off: 'depol', cat_heating_off: 'depol',
+  o2_rear_off: 'depol', o2_rear_off_56: 'depol', cat_heating_off: 'depol',
 };
 const CAT_ORDER = ['rpm', 'fuel', 'misc', 'depol', 'other'];
 const catOf = (r) => CAT_OF[r.id] || 'other';
@@ -846,7 +1182,7 @@ const TAG_OF = {
   aa_98: 'AA98', vanos_ae: 'VANOS', idle_haut: 'RalentiHaut', pedale_lineaire: 'PedaleLin',
   coldstart: 'Coldstart', richesse: 'RichessePC', e85_21: 'E85-21', e85_25: 'E85-25', e85_29: 'E85-29',
   thermostat_90: 'Thermo90', ignition_cut: 'IgnCut', maf_load: 'MAFload',
-  o2_rear_off: 'O2off', cat_heating_off: 'CatHeatOff',
+  o2_rear_off: 'O2off', o2_rear_off_56: 'O2off', cat_heating_off: 'CatHeatOff',
 };
 function tagOf(r) {
   if (r.tag) return r.tag;
@@ -1024,7 +1360,9 @@ async function buildRecipes() {
   }
   if (popDesc) parts.push(popSectionHtml(popDesc));
   if (mfList) parts.push(mfSectionHtml(mfList));
+  else if (mode === 'client' && MF_SW.includes(sw.software)) parts.push(mfSoonHtml());
   box.innerHTML = parts.join('');
+  renderOffroad();
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 $('recipes').addEventListener('click', (e) => {
@@ -1065,6 +1403,14 @@ $('recipes').addEventListener('click', (e) => {
   const head = e.target.closest('.cat-head');
   if (head) head.parentElement.classList.toggle('closed');
 });
+// Depollution cochee (mode client) : attestation d'usage non routier obligatoire.
+const offroadChosen = () => [...document.querySelectorAll('#recipes input:checked')].some((c) => shown[+c.value] && shown[+c.value].offroad);
+function renderOffroad() {
+  const need = mode === 'client' && offroadChosen();
+  $('offroadBox').classList.toggle('hidden', !need);
+  if (!need) $('offroadChk').checked = false;
+}
+$('recipes').addEventListener('click', () => setTimeout(renderOffroad, 0));
 $('reset').onclick = () => location.reload();
 // L'envoi de la lecture d'origine à AJM est désormais fait par le serveur (Worker : archive R2 + e-mail),
 // à l'application des modifications. Le navigateur n'envoie plus rien à un service tiers.
@@ -1087,10 +1433,17 @@ $('apply').addEventListener('click', async () => {
   if (popState.on && popDesc) chosen.push(buildPopRecipe(popDesc, engine, def));
   const mf = mfState.on && mfLists(engine, def) ? mfChoice() : null;
   if (chosen.length === 0 && !mf) { $('applyMsg').innerHTML = badge(T('need_one'), 'warn'); return; }
+  const offroad = mode === 'client' && chosen.some((r) => r.offroad);
+  if (offroad && !$('offroadChk').checked) { $('applyMsg').innerHTML = badge(T('offroad_need'), 'warn'); return; }
   if (mode === 'client' && !$('disclaimerChk').checked) { $('applyMsg').innerHTML = badge(T('disclaimer_need'), 'warn'); return; }
   const clientEmail = mode === 'client' ? $('clientEmail').value.trim() : '';
   if (mode === 'client' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) { $('applyMsg').innerHTML = badge(T('email_need'), 'warn'); return; }
   if (clientEmail) { try { localStorage.setItem('ms43_client_email', clientEmail); } catch {} }
+  // Mode code : code obligatoire, VIN saisi si le fichier n'en contient pas.
+  const accessCode = codeAccess() ? cleanCode($('codeInput').value) : '';
+  const typedVin = codeAccess() && fileVin && !fileVin.vin ? cleanVin($('vinInput').value) : '';
+  if (codeAccess() && !accessCode) { $('applyMsg').innerHTML = badge(T('code_need'), 'warn'); $('codeInput').focus(); return; }
+  if (codeAccess() && fileVin && !fileVin.vin && typedVin.length !== 17) { $('applyMsg').innerHTML = badge(T('vin_need'), 'warn'); $('vinInput').focus(); return; }
   let originForced = false;
   if (mode === 'client') {
     await originPromise;
@@ -1118,6 +1471,9 @@ $('apply').addEventListener('click', async () => {
       pop: pop ? JSON.stringify(pop.choice) : '',
       multifuel: mf ? JSON.stringify({ cards: mf.cards, card3Tables: mf.card3Tables, defaultCard: mf.defaultCard }) : '',
       email: clientEmail,
+      ...(accessCode ? { code: accessCode } : {}),
+      ...(offroad ? { offroad: 'true' } : {}),
+      ...(typedVin ? { vin: typedVin } : {}),
       mods: modsNames,
       origin: originSummary() + (originForced ? ' — le client a confirmé vouloir continuer malgré l\'avertissement' : ''),
     }));
@@ -1154,7 +1510,10 @@ function showReport(result, engine) {
       ? `<div class="banner ok">${T('mf_report', result.multifuel.changes, esc(result.multifuel.checksums.join(', ') || '—'))}</div>` : '';
     $('reportBody').innerHTML = `<p>${T('report_line', engine, result.total)}</p>${mfLine}${rounded}${rows}${more}`;
   } else {
-    $('reportBody').innerHTML = `<p>${T('done_msg')}</p>`;
+    const b = result.code && result.code.bound;
+    if (result.code) { try { localStorage.setItem('ms43_code', result.code.code); } catch {} }
+    $('reportBody').innerHTML = `<p>${T('done_msg')}</p>`
+      + (b ? `<div class="banner ok">${T('code_linked', esc(b.vin), esc(b.sw), esc(b.engine))}</div>` : '');
   }
 }
 function download(data) {
@@ -1173,6 +1532,129 @@ window.AJM.onChange(() => {
 });
 window.AJM.applyStatic();
 renderMode();
+</script>
+<script>
+// ===== Panneau AJM : codes d'acces (mode admin) =====
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var codes = [], loaded = false;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fmt = function (iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  };
+  var banner = function (text, kind) { $('codesMsg').innerHTML = text ? '<div class="banner ' + kind + '" style="margin-top:12px">' + text + '</div>' : ''; };
+
+  async function adminApi(path, body) {
+    var opts = { headers: { Authorization: 'Bearer ' + (window.__ms43token || '') } };
+    if (body) { opts.method = 'POST'; opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+    var r;
+    try { r = await fetch(window.MS43_API + path, opts); } catch (e) { throw new Error('Serveur injoignable. Réessaie dans un instant.'); }
+    var data = await r.json().catch(function () { return {}; });
+    if (r.status === 401) throw new Error('Session expirée : recharge la page pour te reconnecter.');
+    if (r.status === 404 && path === '/api/admin/codes') throw new Error('Le serveur ne gère pas encore les codes : déploie la v22 du Worker.');
+    if (!r.ok) throw new Error(/stockage des codes absent/.test(data.error || '')
+      ? 'Stockage des codes pas encore créé : crée le KV « ms43-codes » dans Cloudflare et ajoute-le à wrangler.toml (voir NOTICE_A_LIRE.txt).'
+      : (data.error || 'Erreur ' + r.status));
+    return data;
+  }
+
+  function state(c) {
+    if (c.revoked) return '<span class="tag err">bloqué</span>';
+    if (c.binding) return '<span class="tag ok">utilisé</span>';
+    return '<span class="tag warn">libre</span>';
+  }
+  function row(c) {
+    var b = c.binding;
+    var typeLabel = c.type === 'multifuel' ? 'Multifuel' : 'Standard';
+    var left = '<div><div class="c">' + esc(c.code) + '</div><div class="sub">' + typeLabel + ' · ' + state(c)
+      + (c.source === 'stripe' ? ' · Stripe' : '') + '<br>créé le ' + fmt(c.created) + '</div></div>';
+    var mid = '<div>' + (b
+      ? '<div><span class="vin">' + esc(b.vin) + '</span></div><div class="sub">SW ' + esc(b.sw) + ' · ' + esc(b.engine)
+        + ' · VIN ' + (b.source === 'saisi' ? 'saisi par le client' : 'lu dans le fichier') + '<br>'
+        + (c.uses || 0) + ' téléchargement(s), dernier le ' + fmt(c.lastUse) + '</div>'
+      : '<div class="sub">Pas encore lié à un calculateur'
+        + (c.uses ? ' (délié — ' + c.uses + ' téléchargement(s) avant, dernier le ' + fmt(c.lastUse) + ')' : '') + '</div>')
+      + (c.note || c.email ? '<div class="sub">' + esc(c.note) + (c.note && c.email ? ' · ' : '') + esc(c.email) + '</div>' : '')
+      + '</div>';
+    var acts = '<div class="acts">'
+      + '<button type="button" class="ghost" data-act="copy" data-code="' + esc(c.code) + '">Copier</button>'
+      + (b ? '<button type="button" class="ghost" data-act="unbind" data-code="' + esc(c.code) + '">Délier</button>' : '')
+      + '<button type="button" class="ghost" data-act="' + (c.revoked ? 'unrevoke' : 'revoke') + '" data-code="' + esc(c.code) + '">' + (c.revoked ? 'Débloquer' : 'Bloquer') + '</button>'
+      + '</div>';
+    return '<div class="code-row' + (c.revoked ? ' revoked' : '') + '">' + left + mid + acts + '</div>';
+  }
+  function render() {
+    var q = $('codesFilter').value.trim().toUpperCase();
+    var list = codes.filter(function (c) {
+      if (!q) return true;
+      return [c.code, c.note, c.email, c.binding && c.binding.vin, c.binding && c.binding.sw].join(' ').toUpperCase().indexOf(q) >= 0;
+    });
+    var used = codes.filter(function (c) { return c.binding && !c.revoked; }).length;
+    var free = codes.filter(function (c) { return !c.binding && !c.revoked; }).length;
+    $('codesStats').textContent = codes.length + ' code(s) · ' + free + ' libre(s) · ' + used + ' utilisé(s)';
+    $('codesList').innerHTML = list.length ? list.map(row).join('')
+      : '<div class="note" style="padding:10px 0">' + (codes.length ? 'Aucun code ne correspond à la recherche.' : 'Aucun code pour le moment.') + '</div>';
+  }
+  async function load() {
+    try { codes = (await adminApi('/api/admin/codes')).codes || []; loaded = true; render(); }
+    catch (e) { banner(esc(e.message), 'err'); }
+  }
+  function copy(text, btn) {
+    var done = function () { if (btn) { var t = btn.textContent; btn.textContent = 'Copié ✓'; setTimeout(function () { btn.textContent = t; }, 1400); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copie le code :', text); });
+    else window.prompt('Copie le code :', text);
+  }
+
+  $('codesForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    banner('');
+    var btn = $('codeGen');
+    btn.disabled = true;
+    try {
+      var data = await adminApi('/api/admin/codes', {
+        type: $('codeType').value, count: parseInt($('codeCount').value, 10) || 1,
+        note: $('codeNote').value, email: $('codeEmail').value,
+      });
+      $('codesNew').innerHTML = '<div class="note">Nouveau(x) code(s) — à transmettre au client :</div>'
+        + data.codes.map(function (c) { return '<span class="code-pill">' + esc(c.code) + ' <button type="button" class="ghost" data-act="copy" data-code="' + esc(c.code) + '">Copier</button></span>'; }).join('');
+      $('codeNote').value = ''; $('codeEmail').value = ''; $('codeCount').value = 1;
+      await load();
+    } catch (ex) { banner(esc(ex.message), 'err'); }
+    btn.disabled = false;
+  });
+
+  $('codesCard').addEventListener('click', async function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var code = btn.getAttribute('data-code'), act = btn.getAttribute('data-act');
+    if (act === 'copy') return copy(code, btn);
+    var c = codes.filter(function (x) { return x.code === code; })[0] || {};
+    var ask = {
+      unbind: 'Délier ' + code + ' du calculateur ' + (c.binding ? c.binding.vin + ' (SW ' + c.binding.sw + ', ' + c.binding.engine + ')' : '') + ' ?\n\nLe prochain fichier envoyé avec ce code le liera à son calculateur.',
+      revoke: 'Bloquer ' + code + ' ?\n\nLe client ne pourra plus télécharger avec ce code (déblocage possible ensuite).',
+      unrevoke: 'Débloquer ' + code + ' ?',
+    }[act];
+    if (!window.confirm(ask)) return;
+    banner('');
+    btn.disabled = true;
+    try {
+      if (act === 'unbind') await adminApi('/api/admin/codes/unbind', { code: code });
+      else await adminApi('/api/admin/codes/revoke', { code: code, revoked: act === 'revoke' });
+      await load();
+    } catch (ex) { banner(esc(ex.message), 'err'); btn.disabled = false; }
+  });
+  $('codesFilter').addEventListener('input', render);
+  $('codesReload').addEventListener('click', function () { banner(''); load(); });
+
+  window.__codesPanel = function (mode) {
+    var admin = mode === 'admin';
+    $('codesCard').classList.toggle('hidden', !admin);
+    if (admin && !loaded) load();
+  };
+  window.__codesPanel(window.__ms43mode || 'client');
+})();
 </script>
 </body>
 </html>
