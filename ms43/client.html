@@ -4,29 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Service MS43</title>
-<style>  :root {
-    --bg: #f4f4f4; --card: #ffffff; --ink: #1a1a1a; --muted: #5f6672; --line: #e3e3e3;
-    --accent: #007BFF; --accent-ink: #ffffff; --ok: #1a7d33; --warn: #9a5b08; --err: #c22323;
-    --ok-bg: #e7f4ec; --warn-bg: #fbeede; --err-bg: #fbe6e6; --shadow: 0 2px 10px rgba(20,30,50,.07);
-    --orange: #FF7500; --seg-bg: #eef1f5;
-    --brand-grad: linear-gradient(135deg, #007BFF, #FF7500);
+<style>
+  /* ===== Thème AJM Tune (identique au site ajmmci.fr) ===== */
+  :root {
+    --bg: #0f1420; --bg2: #171e2e; --card: #182033; --ink: #ffffff; --muted: #8f98ad; --line: #232c40;
+    --accent: #2f6bff; --accent-ink: #ffffff; --ok: #5fe0a0; --warn: #ffb35c; --err: #ff7a7a;
+    --ok-bg: rgba(40,200,120,.12); --warn-bg: rgba(255,150,40,.12); --err-bg: rgba(255,80,80,.12); --shadow: 0 6px 24px rgba(0,0,0,.25);
+    --orange: #FF7500; --seg-bg: #0f1420;
+    --brand-grad: linear-gradient(135deg, #2f6bff, #FF7500);
+    --hdr: rgba(15,20,32,.92);
   }
   * { box-sizing: border-box; }
   html, body { background: var(--bg); }
-  body { margin: 0; color: var(--ink); font: 15px/1.6 Arial, "Helvetica Neue", Helvetica, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 72px; }
+  body { margin: 0; color: var(--ink); font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  a { color: inherit; }
+
+  /* Barre du haut (comme le site) */
+  .topbar { position: sticky; top: 0; z-index: 10001; background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .in { max-width: 1180px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.02rem; text-decoration: none; }
+  .brand img { height: 42px; width: 42px; object-fit: cover; border-radius: 10px; }
+  .brand small { display: block; font-weight: 500; font-size: .72rem; color: var(--muted); }
+  .back { margin-left: auto; font-size: .88rem; font-weight: 600; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 10px; }
+  .back:hover { color: var(--ink); background: var(--bg2); }
+  .lang { display: flex; flex-shrink: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang button { border: 0; border-radius: 0; padding: 5px 11px; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .lang button.on { background: var(--orange); color: #fff; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 26px 16px 72px; }
   header { margin-bottom: 18px; }
-  .hero { background: var(--brand-grad); border-radius: 16px; padding: 26px 22px; text-align: center; box-shadow: var(--shadow); }
-  header h1 { color: #fff; font-size: 24px; margin: 0 0 6px; letter-spacing: -.01em; }
-  header p { color: #fff; opacity: .92; margin: 0 auto; max-width: 560px; font-size: 13.5px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
-  .card h2 { font-size: 15px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
-  .step { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-grad); color: #fff; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; }
-  .drop { border: 2px dashed var(--line); border-radius: 12px; padding: 34px 16px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color .15s, background .15s; }
-  .drop:hover, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, transparent); color: var(--ink); }
-  .drop b { color: var(--ink); }
-  .fname { margin-top: 8px; font-size: 13px; color: var(--muted); word-break: break-all; }
-  .grid { display: grid; grid-template-columns: 160px 1fr; gap: 10px 14px; align-items: center; }
+  .hero { position: relative; overflow: hidden; border-radius: 20px; padding: 34px 26px; text-align: left; box-shadow: var(--shadow);
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,.08) 0 16px, transparent 16px 40px), linear-gradient(120deg, #FF7500 0%, #d8452a 42%, #0033cc 100%); }
+  .hero .kicker { display: block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #fff; opacity: .85; margin-bottom: 6px; }
+  header h1 { color: #fff; font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.05; margin: 0 0 10px; text-transform: uppercase; font-style: italic; font-weight: 900; letter-spacing: -.02em; }
+  header p { color: #fff; opacity: .95; margin: 0; max-width: 600px; font-size: .95rem; }
+  .pcnote { display: inline-flex; gap: 6px; align-items: center; margin-top: 14px; font-size: .8rem; color: #fff; background: rgba(0,0,0,.25); padding: 5px 10px; border-radius: 99px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .card h2 { font-size: 1.05rem; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .step { display: inline-flex; width: 28px; height: 28px; border-radius: 9px; background: var(--orange); color: #fff; font-size: 13px; font-weight: 800; align-items: center; justify-content: center; font-style: italic; }
+  .drop { border: 2px dashed #34405c; border-radius: 14px; padding: 38px 16px; text-align: center; color: var(--muted); cursor: pointer; transition: border-color .15s, background .15s; background: var(--bg); }
+  .drop::before { content: "📂"; display: block; font-size: 30px; margin-bottom: 6px; }
+  .drop:hover, .drop.over { border-color: var(--orange); background: rgba(255,117,0,.06); color: var(--ink); }
+  .drop b { color: var(--orange); }
+  .fname { margin-top: 8px; font-size: 13px; color: var(--ink); word-break: break-all; }
+  .grid { display: grid; grid-template-columns: 170px 1fr; gap: 10px 14px; align-items: center; }
   .grid .k { color: var(--muted); font-size: 13px; }
   .grid .v { font-weight: 600; }
   @media (max-width: 440px) { .grid { grid-template-columns: 1fr; gap: 4px 0; } .grid .v { margin-bottom: 8px; } }
@@ -34,14 +56,15 @@
   .tag.ok { background: var(--ok-bg); color: var(--ok); }
   .tag.warn { background: var(--warn-bg); color: var(--warn); }
   .tag.err { background: var(--err-bg); color: var(--err); }
-  select, button { font: inherit; border-radius: 9px; border: 1px solid var(--line); padding: 9px 13px; background: var(--card); color: var(--ink); }
-  select { max-width: 220px; }
+  select, button { font: inherit; border-radius: 10px; border: 1px solid var(--line); padding: 9px 14px; background: var(--bg2); color: var(--ink); }
+  select { max-width: 240px; }
   button { cursor: pointer; }
-  button.primary { background: var(--brand-grad); color: #fff; border-color: transparent; font-weight: 700; }
-  button.primary:hover { opacity: .92; transform: scale(1.01); }
-  button.ghost { background: transparent; }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  .banner { border-radius: 10px; padding: 11px 14px; font-size: 13.5px; margin-top: 4px; }
+  button.primary { background: var(--orange); color: #fff; border-color: transparent; font-weight: 800; border-radius: 99px; padding: 11px 22px; }
+  button.primary:hover { opacity: .92; transform: translateY(-1px); }
+  button.ghost { background: transparent; border-radius: 99px; }
+  button.ghost:hover { background: var(--bg2); }
+  button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .banner { border-radius: 12px; padding: 11px 14px; font-size: 13.5px; margin-top: 4px; }
   .banner.err { background: var(--err-bg); color: var(--err); }
   .banner.warn { background: var(--warn-bg); color: var(--warn); }
   .banner.ok { background: var(--ok-bg); color: var(--ok); }
@@ -49,34 +72,38 @@
   .banner code { font-size: 12px; }
   label.rec { display: flex; gap: 11px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
   label.rec:first-of-type { border-top: 0; }
-  label.rec input { margin-top: 3px; width: 16px; height: 16px; flex: none; }
+  label.rec input { margin-top: 3px; width: 16px; height: 16px; flex: none; accent-color: var(--orange); }
   label.rec .t { font-weight: 600; }
   label.rec .d { color: var(--muted); font-size: 13px; }
   label.rec .m { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
   .sel-tools { display: flex; gap: 14px; font-size: 13px; margin-bottom: 6px; }
-  .sel-tools a { color: var(--accent); cursor: pointer; }
+  .sel-tools a { color: var(--orange); cursor: pointer; }
   .change { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line); }
   .change span:first-child { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: nowrap; }
   .change span:last-child { text-align: right; }
   .note { font-size: 12.5px; color: var(--muted); }
+  .note strong { color: var(--ink); }
   .note ul { margin: 8px 0 0; padding-left: 18px; }
   .note li { margin: 3px 0; }
   .hist-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
   .hist-head h2 { margin: 0; }
   .hidden { display: none !important; }
-  .lang { position: fixed; top: 12px; right: 12px; z-index: 10001; display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); box-shadow: var(--shadow); }
-  .lang button { border: 0; border-radius: 0; padding: 6px 13px; background: transparent; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .lang button.on { background: var(--brand-grad); color: #fff; }
-  #authGate { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 16px; }
-  #authGate .box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px 24px; width: 100%; max-width: 340px; box-shadow: var(--shadow); text-align: center; }
-  #authGate h1 { font-size: 18px; margin: 0 0 6px; }
+  #authGate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 16px, transparent 16px 40px), linear-gradient(120deg, #FF7500 0%, #d8452a 42%, #0033cc 100%); }
+  #authGate .box { background: rgba(15,20,32,.92); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 360px; box-shadow: var(--shadow); text-align: center; backdrop-filter: blur(8px); }
+  #authGate .box img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; margin: 0 auto 12px; display: block; }
+  #authGate h1 { font-size: 1.3rem; margin: 0 0 6px; text-transform: uppercase; font-style: italic; font-weight: 900; }
   #authGate p { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-  #authGate input { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; margin-bottom: 10px; text-align: center; }
+  #authGate input { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 10px; text-align: center; }
+  #authGate input:focus { outline: 2px solid var(--orange); border-color: transparent; }
   #authGate button { width: 100%; }
   #authGate .err { color: var(--err); font-size: 13px; min-height: 18px; margin-top: 8px; }
-  .cat { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; background: var(--card); overflow: hidden; }
-  .cat-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 16px; background: transparent; border: 0; border-radius: 0; font: inherit; font-weight: 700; font-size: 14px; color: var(--ink); cursor: pointer; }
+  #authGate .gback { display: inline-block; margin-top: 10px; font-size: 12.5px; color: var(--muted); text-decoration: none; }
+  #authGate .gback:hover { color: var(--orange); }
+  .cat { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; background: var(--bg2); overflow: hidden; }
+  .cat-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; background: transparent; border: 0; border-radius: 0; font: inherit; font-weight: 700; font-size: 14.5px; color: var(--ink); cursor: pointer; }
+  .cat-head:hover { background: rgba(255,255,255,.03); }
   .cat-head .chev { color: var(--orange); font-size: 12px; transition: transform .2s; }
   .cat.closed .cat-head .chev { transform: rotate(-90deg); }
   .cat.closed .cat-body { display: none; }
@@ -92,12 +119,26 @@
   .seg-opt { border: 0; background: transparent; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
   .seg-opt:hover { color: var(--ink); }
   .seg-opt.on { background: var(--orange); color: #fff; }
-  .disclaimer { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--warn); border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 13px; margin-top: 6px; cursor: pointer; }
+  .disclaimer { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid rgba(255,179,92,.5); border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 13px; margin-top: 6px; cursor: pointer; }
   .disclaimer input { margin-top: 2px; width: 16px; height: 16px; flex: none; accent-color: var(--orange); }
   .pop-warn { cursor: default; margin: 6px 0 10px; }
   .field { margin-top: 12px; }
   .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-  .field input { width: 100%; max-width: 340px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; }
+  .field input { width: 100%; max-width: 360px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+  .field input:focus, select:focus { outline: 2px solid var(--orange); border-color: transparent; }
+  footer.ms-foot { max-width: 860px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: .82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer.ms-foot a { text-decoration: none; }
+  footer.ms-foot a:hover { color: var(--orange); }
+  @media (max-width: 600px) {
+    .topbar .in { height: 58px; gap: 10px; }
+    .brand img { height: 36px; width: 36px; }
+    .brand small { display: none; }
+    .back { font-size: .8rem; padding: 6px 8px; }
+    .hero { padding: 26px 18px; }
+    .card { padding: 18px 16px; }
+  }
+
+  html[lang="fr"] [data-only="en"], html[lang="en"] [data-only="fr"] { display: none !important; }
 </style>
 <script>
 window.MS43_API = 'https://ms43-api.ajmmci.workers.dev';
@@ -187,7 +228,7 @@ window.AJM = (function () {
       maps_count: function (n) { return n + ' cartographie(s)'; },
       patch_count: function (n) { return n + ' octet(s) (patch programme)'; },
       need_one: 'coche au moins une modification',
-      disclaimer_text: 'Je comprends que ces modifications sont appliquées sous ma seule responsabilité, à mes risques, et qu\'AJM ne peut être tenu responsable d\'éventuels dommages.',
+      disclaimer_text: 'Je déclare agir en qualité de professionnel, ou en pleine connaissance des risques liés à la modification d\'un calculateur moteur. J\'applique ces modifications sous ma seule responsabilité : AJM ne pourra être tenu responsable d\'aucun dommage matériel (moteur, calculateur, véhicule…) ni de ses conséquences.',
       disclaimer_need: 'Coche la case de responsabilité pour continuer.',
       email_label: 'Ton adresse e-mail (pour te contacter en cas de souci)',
       email_ph: 'ton@email.com',
@@ -318,7 +359,7 @@ window.AJM = (function () {
       maps_count: function (n) { return n + ' map(s)'; },
       patch_count: function (n) { return n + ' byte(s) (program patch)'; },
       need_one: 'tick at least one modification',
-      disclaimer_text: 'I understand these modifications are applied under my sole responsibility, at my own risk, and that AJM cannot be held liable for any damage.',
+      disclaimer_text: 'I declare that I am acting as a professional, or with full knowledge of the risks of modifying an engine ECU. I apply these modifications under my sole responsibility: AJM cannot be held liable for any material damage (engine, ECU, vehicle…) or its consequences.',
       disclaimer_need: 'Tick the liability box to continue.',
       email_label: 'Your email address (so we can reach you if there\'s an issue)',
       email_ph: 'you@email.com',
@@ -387,10 +428,14 @@ window.AJM = (function () {
 </script>
 </head>
 <body>
-<div class="lang">
-  <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
-  <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
-</div>
+<div class="topbar"><div class="in">
+  <a class="brand" href="../"><img src="../logo.jpg" alt="AJM Tune"></a>
+  <a class="back" href="../"><span data-only="fr">← Retour au site</span><span data-only="en">← Back to site</span></a>
+  <div class="lang">
+    <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
+    <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
+  </div>
+</div></div>
 <div id="authGate">
   <form class="box" id="authForm">
     <h1 data-i18n="gate_h1">Accès MS43</h1>
@@ -398,6 +443,7 @@ window.AJM = (function () {
     <input id="authPass" type="password" autocomplete="current-password" data-i18n-ph="gate_ph" placeholder="Mot de passe" autofocus>
     <button class="primary" type="submit" data-i18n="gate_btn">Entrer</button>
     <div class="err" id="authErr"></div>
+    <a class="gback" href="../"><span data-only="fr">← Retour au site ajmmci.fr</span><span data-only="en">← Back to ajmmci.fr</span></a>
   </form>
 </div>
 <script>
@@ -427,6 +473,7 @@ window.AJM = (function () {
 <iframe id="fsSink" name="fs_sink" class="hidden"></iframe>
 <main>
   <header class="hero">
+    <span class="kicker"><span data-only="fr">Espace client · AJM Tune</span><span data-only="en">Client area · AJM Tune</span></span>
     <h1>Service MS43</h1>
     <p id="headerP">Détection automatique de la version logiciel et application des modifications.</p>
   </header>
@@ -467,7 +514,7 @@ window.AJM = (function () {
     </div>
     <label id="disclaimer" class="disclaimer hidden">
       <input type="checkbox" id="disclaimerChk">
-      <span data-i18n="disclaimer_text">Je comprends que ces modifications sont appliquées sous ma seule responsabilité.</span>
+      <span data-i18n="disclaimer_text">Je déclare agir en qualité de professionnel, ou en pleine connaissance des risques.</span>
     </label>
     <div class="actions">
       <button id="apply" class="primary">Appliquer et télécharger</button>
@@ -503,6 +550,7 @@ window.AJM = (function () {
     </ul>
   </section>
 </main>
+<footer class="ms-foot"><span>© 2026 AJM Service</span><span><a href="../">ajmmci.fr</a> · <a href="../#devis"><span data-only="fr">Devis</span><span data-only="en">Quote</span></a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a></span></footer>
 
 <script type="module">
 async function api(path, body) {
