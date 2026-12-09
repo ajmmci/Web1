@@ -193,6 +193,23 @@
   .help-box { flex-basis: 100%; margin: 4px 0 2px; padding: 10px 12px; border-radius: 10px; background: var(--seg-bg); color: var(--ink); font-size: 12.5px; line-height: 1.5; }
   .help-box .hw { display: block; margin-top: 6px; color: var(--warn); }
   .help-box.hidden { display: none; }
+  /* Option "programme" verrouillee (lecture partielle) */
+  .mod.locked { opacity: .55; }
+  .mod.locked .seg-opt { cursor: not-allowed; }
+  .lock-note { flex-basis: 100%; margin: 6px 0 2px; font-size: 12px; color: var(--warn); }
+  .lock-note b { color: var(--warn); }
+  /* Fenetre recap avant telechargement */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(0,0,0,.55); }
+  .modal-backdrop.hidden { display: none; }
+  .modal { width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 20px 22px; }
+  .modal h3 { margin: 0 0 12px; }
+  .recap-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; margin-bottom: 4px; }
+  .recap-grid .rk { color: var(--muted); font-size: 13px; }
+  .recap-grid .rv { font-size: 14px; }
+  .recap-mods { margin: 8px 0 2px; padding-left: 18px; }
+  .recap-mods li { margin: 2px 0; }
+  .recap-warn { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 13px; }
+  .recap-warn div + div { margin-top: 5px; }
 </style>
 <script>
 window.MS43_API = 'https://ms43-api.ajmmci.workers.dev';
@@ -310,6 +327,25 @@ window.AJM = (function () {
       orig_cancelled: 'demande annulée',
       est_title: function (s) { return 'Estimation (tables d\'avance, d\'injection et injecteurs comparées aux lectures d\'usine ' + s + ')&nbsp;:'; },
       orig_partial: 'Lecture partielle&nbsp;: le programme n\'a pas été lu, seule la calibration est comparée.',
+      orig_partial_client: 'Lecture partielle&nbsp;: seule la calibration a été lue, pas le programme du calculateur. Les options « programme » (ci-dessous, grisées) demandent une lecture complète (ex. lecture totale type MS4x). L\'E85, l\'avance, la dépollution, etc. restent disponibles.',
+      k_read: 'Lecture',
+      read_full: 'complète',
+      read_partial: 'partielle',
+      read_full_d: 'Programme + calibration lus.',
+      read_partial_d: 'Programme non lu — options « programme » indisponibles.',
+      locked_partial: 'Nécessite une lecture complète (programme)&nbsp;: indisponible sur une lecture partielle.',
+      recap_title: 'Vérifie ta demande',
+      recap_file: 'Fichier',
+      recap_sw: 'Calculateur',
+      recap_read: 'Lecture',
+      recap_origin: 'Origine',
+      recap_mods: 'Modifications demandées',
+      recap_none: 'aucune',
+      recap_warn_offroad: '⚠ Tu as attesté un usage exclusivement non routier (dépollution).',
+      recap_warn_origin: '⚠ Ce fichier n\'est pas une lecture d\'origine confirmée&nbsp;: tu continues quand même, le résultat n\'est pas garanti.',
+      recap_warn_partial: '⚠ Lecture partielle&nbsp;: seule la calibration sera modifiée.',
+      recap_confirm: 'Confirmer et télécharger',
+      recap_cancel: 'Revenir',
       orig_prog_unknown: function (s) { return 'Programme non répertorié pour le SW ' + s + ' (autre variante d\'usine possible)&nbsp;: non vérifié.'; },
       est_likely_stock_badge: 'semble d\'origine',
       est_likely_modified_badge: 'semble modifié',
@@ -473,6 +509,25 @@ window.AJM = (function () {
       orig_cancelled: 'request cancelled',
       est_title: function (s) { return 'Estimate (ignition, injection and injector tables compared with ' + s + ' factory reads)&nbsp;:'; },
       orig_partial: 'Partial read&nbsp;: the program was not read, only the calibration is compared.',
+      orig_partial_client: 'Partial read&nbsp;: only the calibration was read, not the ECU program. The « program » options (greyed out below) require a full read (e.g. a full MS4x read). E85, ignition, de-pollution, etc. remain available.',
+      k_read: 'Read',
+      read_full: 'full',
+      read_partial: 'partial',
+      read_full_d: 'Program + calibration read.',
+      read_partial_d: 'Program not read — « program » options unavailable.',
+      locked_partial: 'Requires a full read (program)&nbsp;: unavailable on a partial read.',
+      recap_title: 'Check your request',
+      recap_file: 'File',
+      recap_sw: 'ECU',
+      recap_read: 'Read',
+      recap_origin: 'Origin',
+      recap_mods: 'Requested modifications',
+      recap_none: 'none',
+      recap_warn_offroad: '⚠ You certified off-road use only (de-pollution).',
+      recap_warn_origin: '⚠ This file is not a confirmed stock read&nbsp;: you are continuing anyway, the result is not guaranteed.',
+      recap_warn_partial: '⚠ Partial read&nbsp;: only the calibration will be modified.',
+      recap_confirm: 'Confirm and download',
+      recap_cancel: 'Back',
       orig_prog_unknown: function (s) { return 'Program not listed for SW ' + s + ' (possibly another factory variant)&nbsp;: not checked.'; },
       est_likely_stock_badge: 'looks stock',
       est_likely_modified_badge: 'looks modified',
@@ -662,6 +717,7 @@ window.AJM = (function () {
         <select id="engineSel" class="hidden"></select>
       </div>
       <div class="k" data-i18n="k_origin">Origine</div><div class="v" id="vOrig"></div>
+      <div class="k" data-i18n="k_read">Lecture</div><div class="v" id="vRead">—</div>
       <div class="k" data-i18n="k_vin">VIN</div><div class="v" id="vVin">—</div>
     </div>
     <div id="origBanner" style="margin-top:12px"></div>
@@ -719,6 +775,17 @@ window.AJM = (function () {
       <span id="sendMsg"></span>
     </div>
   </section>
+
+  <div id="recapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="recapTitle">
+    <div class="modal">
+      <h3 id="recapTitle" data-i18n="recap_title">Vérifie ta demande</h3>
+      <div id="recapBody"></div>
+      <div class="actions" style="margin-top:16px">
+        <button type="button" id="recapConfirm" class="primary" data-i18n="recap_confirm">Confirmer et télécharger</button>
+        <button type="button" id="recapCancel" class="ghost" data-i18n="recap_cancel">Revenir</button>
+      </div>
+    </div>
+  </div>
 
   <section id="reportCard" class="card hidden">
     <h2 id="reportTitle">Rapport</h2>
@@ -1119,6 +1186,7 @@ function originPatches(o) {
 }
 function renderOrigin() {
   const v = $('vOrig'), box = $('origBanner');
+  $('vRead').textContent = '—';
   if (!sw || sw.status !== 'known') { v.textContent = '—'; box.innerHTML = ''; return; }
   if (!origin) { v.innerHTML = badge(T('orig_checking'), 'warn'); box.innerHTML = ''; return; }
   const o = origin, admin = mode === 'admin', lines = [];
@@ -1197,6 +1265,10 @@ function renderOrigin() {
       }
     }
   }
+  // Ligne "Lecture" (complète vs partielle) + note client expliquant le grisage des options programme.
+  const vRead = $('vRead');
+  if (o.partial) { vRead.innerHTML = badge(T('read_partial'), 'warn'); if (!admin) lines.push(T('orig_partial_client')); }
+  else { vRead.innerHTML = badge(T('read_full'), 'ok'); }
   box.innerHTML = `<div class="banner ${kind}">${lines.map((l) => `<div>${l}</div>`).join('')}</div>`;
 }
 function originSummary() { return originText; }
@@ -1346,8 +1418,9 @@ function mfSectionHtml(lists) {
     Object.entries(groups).forEach(([g, members]) => {
       members.sort((a, b) => numIn(a.name) - numIn(b.name));
       const cur = s.cards[i]['g:' + g] || '';
-      h += row(esc(T('group_' + g)), seg(`data-mf="${i}|g:${esc(g)}"`,
-        [['', T('seg_off'), !cur], ...members.map((r) => [r.key, optLabel(r), cur === r.key])]));
+      const ctrl = seg(`data-mf="${i}|g:${esc(g)}"`, [['', T('seg_off'), !cur], ...members.map((r) => [r.key, optLabel(r), cur === r.key])]);
+      // Groupe (ex. E85) dans une carte MF : nom + bouton "i" + aide, comme dans la liste principale.
+      h += `<div class="mod"><div class="mod-head"><span class="mod-name">${esc(T('group_' + g))}${infoBtn('group:' + g)}</span></div>${ctrl}${helpBox('group:' + g)}</div>`;
     });
     return h;
   };
@@ -1385,10 +1458,27 @@ function segSingle(i, on) {
       <button type="button" class="seg-opt${on ? ' on' : ''}" data-on="1">${T('seg_on')}</button>
     </div><input type="checkbox" class="hidden" value="${i}"${on ? ' checked' : ''}>`;
 }
+// Option "programme" (patch) sur lecture partielle : visible mais verrouillee (programme non lu).
+function segSingleLocked(i) {
+  return `<div class="seg seg-onoff seg-locked">
+      <button type="button" class="seg-opt on" disabled data-on="0">${T('seg_off')}</button>
+      <button type="button" class="seg-opt" disabled data-on="1">${T('seg_on')}</button>
+    </div><input type="checkbox" class="hidden" value="${i}">`;
+}
 function singleHtml(r, i, was) {
   const meta = r.kind === 'patch' ? T('patch_count', r.count) : T('maps_count', r.count);
+  const locked = !!(origin && origin.partial && r.kind === 'patch');
+  const head = `<div class="mod-head"><span class="mod-name">${esc(recName(r))}${infoBtn(r.id)}</span><span class="mod-desc">${esc(recDesc(r))}</span><span class="mod-meta">${meta}</span></div>`;
+  if (locked) {
+    return `<div class="mod locked" data-rid="${esc(r.id)}">
+      ${head}
+      ${segSingleLocked(i)}
+      <div class="lock-note">🔒 ${T('locked_partial')}</div>
+      ${helpBox(r.id)}
+    </div>`;
+  }
   return `<div class="mod" data-rid="${esc(r.id)}">
-      <div class="mod-head"><span class="mod-name">${esc(recName(r))}${infoBtn(r.id)}</span><span class="mod-desc">${esc(recDesc(r))}</span><span class="mod-meta">${meta}</span></div>
+      ${head}
       ${segSingle(i, was.has(String(i)))}
       ${helpBox(r.id)}
     </div>`;
@@ -1467,6 +1557,7 @@ $('recipes').addEventListener('click', (e) => {
     return;
   }
   const opt = e.target.closest('.seg-opt');
+  if (opt && opt.closest('.mod.locked')) return; // option programme verrouillée (lecture partielle)
   if (opt && opt.parentElement.hasAttribute('data-mf')) {
     const seg = opt.parentElement, kind = seg.getAttribute('data-mf'), v = opt.getAttribute('data-mv');
     seg.querySelectorAll('.seg-opt').forEach((o) => o.classList.remove('on'));
@@ -1474,7 +1565,7 @@ $('recipes').addEventListener('click', (e) => {
     if (kind === 'on') { mfState.on = v === '1'; buildRecipes(); }
     else if (kind === 't3') mfState.card3Tables = v;
     else if (kind === 'def') mfState.defaultCard = +v;
-    else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; }
+    else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; if (slot === 'g:e85' && v) setSingle('coldstart', true); }
     return;
   }
   if (opt && opt.parentElement.hasAttribute('data-pop')) {
@@ -1527,45 +1618,66 @@ function renderHistory() {
     : `<div class="note">${T('hist_empty')}</div>`;
 }
 $('histClear').onclick = () => { if (confirm(T('hist_confirm'))) { try { localStorage.removeItem(HKEY); } catch {} renderHistory(); } };
-$('apply').addEventListener('click', async () => {
+// Phase 2 : on valide d'abord, puis on montre un récap (modal) ; le téléchargement se fait sur confirmation.
+let pendingApply = null;
+async function gatherApply() {
   const engine = $('engineSel').value;
   const def = sw.variants[0];
   const chosen = [...document.querySelectorAll('#recipes input:checked')].map((c) => shown[+c.value]);
   const popDesc = popDescOf(engine, def);
   if (popState.on && popDesc) chosen.push(buildPopRecipe(popDesc, engine, def));
   const mf = mfState.on && mfLists(engine, def) ? mfChoice() : null;
-  if (chosen.length === 0 && !mf) { $('applyMsg').innerHTML = badge(T('need_one'), 'warn'); return; }
+  if (chosen.length === 0 && !mf) return { ok: false, msg: 'need_one' };
   const offroad = mode === 'client' && chosen.some((r) => r.offroad);
-  if (offroad && !$('offroadChk').checked) { $('applyMsg').innerHTML = badge(T('offroad_need'), 'warn'); return; }
-  if (mode === 'client' && !$('disclaimerChk').checked) { $('applyMsg').innerHTML = badge(T('disclaimer_need'), 'warn'); return; }
+  if (offroad && !$('offroadChk').checked) return { ok: false, msg: 'offroad_need' };
+  if (mode === 'client' && !$('disclaimerChk').checked) return { ok: false, msg: 'disclaimer_need' };
   const clientEmail = mode === 'client' ? $('clientEmail').value.trim() : '';
-  if (mode === 'client' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) { $('applyMsg').innerHTML = badge(T('email_need'), 'warn'); return; }
+  if (mode === 'client' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clientEmail)) return { ok: false, msg: 'email_need' };
   if (clientEmail) { try { localStorage.setItem('ms43_client_email', clientEmail); } catch {} }
   // Mode code : code obligatoire, VIN saisi si le fichier n'en contient pas.
   const accessCode = codeAccess() ? cleanCode($('codeInput').value) : '';
   const typedVin = codeAccess() && fileVin && !fileVin.vin ? cleanVin($('vinInput').value) : '';
-  if (codeAccess() && !accessCode) { $('applyMsg').innerHTML = badge(T('code_need'), 'warn'); $('codeInput').focus(); return; }
-  if (codeAccess() && fileVin && !fileVin.vin && typedVin.length !== 17) { $('applyMsg').innerHTML = badge(T('vin_need'), 'warn'); $('vinInput').focus(); return; }
-  let originForced = false;
+  if (codeAccess() && !accessCode) return { ok: false, msg: 'code_need', focus: 'codeInput' };
+  if (codeAccess() && fileVin && !fileVin.vin && typedVin.length !== 17) return { ok: false, msg: 'vin_need', focus: 'vinInput' };
+  let originWarn = false;
   if (mode === 'client') {
     await originPromise;
     const est = origin && origin.estimate;
     const estModified = est && est.verdict === 'likely_modified';
     const calAsk = origin && origin.status === 'cal_unknown' && !(est && est.verdict === 'likely_stock');
     const noRefAsk = origin && origin.status === 'no_ref' && estModified;
-    if (origin && (origin.status === 'modified' || calAsk || noRefAsk)) {
-      const msg = origin.status === 'modified' ? 'orig_confirm_modified' : (estModified ? 'orig_confirm_est' : 'orig_confirm_cal');
-      if (!confirm(T(msg))) {
-        $('applyMsg').innerHTML = badge(T('orig_cancelled'), 'warn');
-        return;
-      }
-      originForced = true;
-    }
+    if (origin && (origin.status === 'modified' || calAsk || noRefAsk)) originWarn = true;
   }
+  const modsNames = [...chosen.map((r) => recName(r)), ...(mf ? [mf.name] : [])].join(', ');
+  return { ok: true, engine, chosen, mf, clientEmail, accessCode, typedVin, offroad, originWarn,
+    partial: !!(origin && origin.partial), modsNames };
+}
+function openRecap(ctx) {
+  pendingApply = ctx;
+  const modNames = [...ctx.chosen.map((r) => recName(r)), ...(ctx.mf ? [ctx.mf.name] : [])];
+  const warns = [];
+  if (ctx.partial) warns.push(T('recap_warn_partial'));
+  if (ctx.originWarn) warns.push(T('recap_warn_origin'));
+  if (ctx.offroad) warns.push(T('recap_warn_offroad'));
+  const rows = [
+    [T('recap_file'), esc(fileName)],
+    [T('recap_sw'), esc(sw.software) + ' — ' + esc(ctx.engine)],
+    [T('recap_read'), esc(ctx.partial ? T('read_partial') : T('read_full'))],
+    [T('recap_origin'), esc(originSummary())],
+  ];
+  $('recapBody').innerHTML =
+    `<div class="recap-grid">${rows.map(([k, v]) => `<div class="rk">${k}</div><div class="rv">${v}</div>`).join('')}</div>`
+    + `<div class="rk" style="color:var(--muted);font-size:13px;margin-top:10px">${T('recap_mods')}</div>`
+    + (modNames.length ? `<ul class="recap-mods">${modNames.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : `<div class="rv">${T('recap_none')}</div>`)
+    + (warns.length ? `<div class="recap-warn">${warns.map((w) => `<div>${w}</div>`).join('')}</div>` : '');
+  $('recapModal').classList.remove('hidden');
+}
+function closeRecap() { $('recapModal').classList.add('hidden'); }
+async function doApply(ctx) {
+  const { engine, chosen, mf, clientEmail, accessCode, typedVin, offroad, originWarn, modsNames } = ctx;
   try {
     $('applyMsg').innerHTML = badge(T('applying'), 'warn');
     const pop = chosen.find((r) => r.type === 'pop');
-    const modsNames = [...chosen.map((r) => recName(r)), ...(mf ? [mf.name] : [])].join(', ');
     // Mode client : on joint l'e-mail du client, les modifs et le résumé d'origine pour la notification serveur.
     const result = await api('/api/apply', uploadForm({
       engine,
@@ -1577,7 +1689,7 @@ $('apply').addEventListener('click', async () => {
       ...(offroad ? { offroad: 'true' } : {}),
       ...(typedVin ? { vin: typedVin } : {}),
       mods: modsNames,
-      origin: originSummary() + (originForced ? ' — le client a confirmé vouloir continuer malgré l\'avertissement' : ''),
+      origin: originSummary() + (originWarn ? ' — le client a confirmé vouloir continuer malgré l\'avertissement' : ''),
     }));
     result.bytes = Uint8Array.from(atob(result.file), (c) => c.charCodeAt(0));
     lastOutput = result.bytes;
@@ -1596,7 +1708,17 @@ $('apply').addEventListener('click', async () => {
     $('reportCard').classList.add('hidden');
     $('applyMsg').innerHTML = badge(e.message, 'err');
   }
+}
+$('apply').addEventListener('click', async () => {
+  $('applyMsg').textContent = '';
+  const ctx = await gatherApply();
+  if (!ctx.ok) { if (ctx.msg) $('applyMsg').innerHTML = badge(T(ctx.msg), 'warn'); if (ctx.focus) $(ctx.focus).focus(); return; }
+  if (mode === 'admin') return doApply(ctx); // AJM : pas de récap, application directe.
+  openRecap(ctx);
 });
+$('recapCancel').onclick = closeRecap;
+$('recapModal').addEventListener('click', (e) => { if (e.target === $('recapModal')) closeRecap(); });
+$('recapConfirm').onclick = () => { const ctx = pendingApply; closeRecap(); if (ctx) doApply(ctx); };
 function showReport(result, engine) {
   $('reportCard').classList.remove('hidden');
   $('reportTitle').textContent = T(mode === 'admin' ? 'report_detail' : 'report');
