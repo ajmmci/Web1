@@ -1346,8 +1346,9 @@ function mfSectionHtml(lists) {
     Object.entries(groups).forEach(([g, members]) => {
       members.sort((a, b) => numIn(a.name) - numIn(b.name));
       const cur = s.cards[i]['g:' + g] || '';
-      h += row(esc(T('group_' + g)), seg(`data-mf="${i}|g:${esc(g)}"`,
-        [['', T('seg_off'), !cur], ...members.map((r) => [r.key, optLabel(r), cur === r.key])]));
+      const ctrl = seg(`data-mf="${i}|g:${esc(g)}"`, [['', T('seg_off'), !cur], ...members.map((r) => [r.key, optLabel(r), cur === r.key])]);
+      // Groupe (ex. E85) dans une carte MF : nom + bouton "i" + aide, comme dans la liste principale.
+      h += `<div class="mod"><div class="mod-head"><span class="mod-name">${esc(T('group_' + g))}${infoBtn('group:' + g)}</span></div>${ctrl}${helpBox('group:' + g)}</div>`;
     });
     return h;
   };
@@ -1474,7 +1475,7 @@ $('recipes').addEventListener('click', (e) => {
     if (kind === 'on') { mfState.on = v === '1'; buildRecipes(); }
     else if (kind === 't3') mfState.card3Tables = v;
     else if (kind === 'def') mfState.defaultCard = +v;
-    else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; }
+    else { const [i, slot] = kind.split('|'); mfState.cards[+i][slot] = v; if (slot === 'g:e85' && v) setSingle('coldstart', true); }
     return;
   }
   if (opt && opt.parentElement.hasAttribute('data-pop')) {
