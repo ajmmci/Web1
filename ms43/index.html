@@ -188,6 +188,11 @@
   .code-row.revoked { opacity: .55; }
   .code-row .vin { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   @media (max-width: 640px) { .code-row { grid-template-columns: 1fr; } .code-row .acts { justify-content: flex-start; } }
+  .info-i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--accent); background: transparent; color: var(--accent); font: italic 700 11px/1 Georgia, "Times New Roman", serif; cursor: pointer; padding: 0; margin-left: 7px; vertical-align: middle; }
+  .info-i:hover { background: var(--accent); color: #fff; }
+  .help-box { flex-basis: 100%; margin: 4px 0 2px; padding: 10px 12px; border-radius: 10px; background: var(--seg-bg); color: var(--ink); font-size: 12.5px; line-height: 1.5; }
+  .help-box .hw { display: block; margin-top: 6px; color: var(--warn); }
+  .help-box.hidden { display: none; }
 </style>
 <script>
 window.MS43_API = 'https://ms43-api.ajmmci.workers.dev';
@@ -829,8 +834,85 @@ const RDESC_EN = {
   'Desactive les sondes lambda arriere (controle catalyseur). Usage hors route / competition.': 'Disables the rear lambda sensors (catalyst monitoring). Off-road / motorsport use.',
   'Desactive la chauffe du catalyseur au demarrage. Usage hors route / competition.': 'Disables catalyst heating at start-up. Off-road / motorsport use.',
 };
-const recName = (r) => (window.AJM.lang === 'en' && RNAME_EN[r.name]) || r.name;
+// Noms d'affichage client surchargés par id (sans modifier les recettes/worker).
+const RLABEL = {
+  aa_98: { fr: 'Avance allumage — carburant haut indice (98 / E85)', en: 'Ignition advance — high-octane fuel (98 / E85)' },
+};
+const recName = (r) => (RLABEL[r.id] && (RLABEL[r.id][window.AJM.lang] || RLABEL[r.id].fr)) || (window.AJM.lang === 'en' && RNAME_EN[r.name]) || r.name;
 const recDesc = (r) => (window.AJM.lang === 'en' && RDESC_EN[r.description]) || r.description || '';
+// Aide contextuelle "i" par option (contenu dans la page, pas dans les recettes).
+const HELP = {
+  'group:e85': {
+    fr: { info: 'Enrichit l\'injection pour rouler à l\'<b>éthanol (E85)</b>. Choisis le % selon le mélange dans ton réservoir (voir les descriptions). Le <b>Coldstart</b> est coché automatiquement quand tu sélectionnes un niveau.',
+          warn: 'L\'E85 demande plus de débit : vérifie l\'état de ta <b>pompe à essence</b> et de tes injecteurs. Ce calculateur n\'est pas vraiment flexfuel (sonde lambda à bande étroite) : pas d\'adaptation auto essence/E85, adapte le % au carburant réellement dans le réservoir.' },
+    en: { info: 'Enriches injection to run on <b>ethanol (E85)</b>. Pick the % based on the blend in your tank (see descriptions). <b>Coldstart</b> is ticked automatically when you select a level.',
+          warn: 'E85 needs more flow: check your <b>fuel pump</b> and injectors. This ECU is not truly flex-fuel (narrow-band lambda): no automatic petrol/E85 adaptation, match the % to the fuel actually in the tank.' },
+  },
+  coldstart: {
+    fr: { info: 'Adapte le <b>démarrage à froid</b> et le ralenti pour l\'E85 (sans ça, le moteur démarre mal à froid à l\'éthanol).', warn: 'Indispensable dès que tu roules à l\'E85.' },
+    en: { info: 'Adapts <b>cold start</b> and idle for E85 (without it the engine starts poorly cold on ethanol).', warn: 'Required as soon as you run on E85.' },
+  },
+  richesse: {
+    fr: { info: 'Enrichit l\'injection à <b>pleine charge</b> pour sécuriser le mélange (AFR) en préparation.' },
+    en: { info: 'Enriches injection at <b>full load</b> to keep a safe mixture (AFR) when tuning.' },
+  },
+  aa_98: {
+    fr: { info: 'Courbe d\'<b>avance à l\'allumage</b> optimisée pour un carburant à haut indice d\'octane (SP98 <b>ou E85</b>) : plus de couple.', warn: 'À utiliser avec du 98 ou de l\'E85 — jamais du 95 (risque de cliquetis).' },
+    en: { info: '<b>Ignition advance</b> curve optimised for high-octane fuel (98 <b>or E85</b>): more torque.', warn: 'Use with 98 or E85 — never 95 (knock risk).' },
+  },
+  'group:limiter': {
+    fr: { info: 'Relève le <b>régime maxi</b> (rupteur). Choisis le gain en tr/min.', warn: 'Reste dans les limites mécaniques de ton moteur.' },
+    en: { info: 'Raises the <b>rev limit</b>. Pick the gain in rpm.', warn: 'Stay within your engine\'s mechanical limits.' },
+  },
+  fuel_hardcut: {
+    fr: { info: 'Coupe sèche de l\'injection au rupteur (sensation plus brutale au limiteur).' },
+    en: { info: 'Hard fuel cut at the limiter (sharper feel at the rev limit).' },
+  },
+  hard_cut: {
+    fr: { info: 'Coupe dure au limiteur, issue d\'un fichier de test.', warn: 'À valider sur banc / calculateur de test.' },
+    en: { info: 'Hard cut at the limiter, from a test file.', warn: 'To be validated on a bench / test ECU.' },
+  },
+  ignition_cut: {
+    fr: { info: 'Patch de <b>coupure d\'allumage</b> au limiteur (léger effet bang). SW 430069.' },
+    en: { info: '<b>Ignition-cut</b> patch at the limiter (slight bang effect). SW 430069.' },
+  },
+  maf_load: {
+    fr: { info: 'Enrichissement à pleine charge via le <b>débitmètre (MAF)</b>. B30 / SW 430069.' },
+    en: { info: 'Full-load enrichment via the <b>MAF</b>. B30 / SW 430069.' },
+  },
+  vanos_ae: {
+    fr: { info: 'Recale les <b>arbres à cames (VANOS</b> admission/échappement) pour le couple et la réponse.' },
+    en: { info: 'Re-times the <b>camshafts (VANOS</b> intake/exhaust) for torque and response.' },
+  },
+  idle_haut: {
+    fr: { info: 'Augmente le <b>régime de ralenti</b> (utile avec arbres / prépa qui font osciller le ralenti).' },
+    en: { info: 'Raises the <b>idle speed</b> (useful with cams / tuning that make the idle hunt).' },
+  },
+  pedale_lineaire: {
+    fr: { info: 'Réponse <b>linéaire de la pédale</b> : supprime l\'effet « mou » d\'origine en début de course.' },
+    en: { info: '<b>Linear throttle</b> response: removes the stock soft feel at the start of travel.' },
+  },
+  thermostat_90: {
+    fr: { info: 'Abaisse la consigne du thermostat électrique à <b>90 °C</b> (moteur un peu plus froid).' },
+    en: { info: 'Lowers the electric thermostat target to <b>90 °C</b> (slightly cooler engine).' },
+  },
+  o2_rear_off: {
+    fr: { info: 'Désactive les <b>sondes lambda arrière</b> (contrôle catalyseur).', warn: 'Usage hors route / compétition uniquement, non homologué route.' },
+    en: { info: 'Disables the <b>rear lambda sensors</b> (catalyst monitoring).', warn: 'Off-road / motorsport use only, not road-legal.' },
+  },
+  cat_heating_off: {
+    fr: { info: 'Désactive la <b>chauffe catalyseur</b> au démarrage.', warn: 'Usage hors route / compétition uniquement.' },
+    en: { info: 'Disables <b>catalyst heating</b> at start-up.', warn: 'Off-road / motorsport use only.' },
+  },
+};
+const helpOf = (key) => { const h = HELP[key]; return h ? (h[window.AJM.lang] || h.fr) : null; };
+const infoBtn = (key) => helpOf(key) ? ` <button type="button" class="info-i" data-help="${esc(key)}" aria-label="info">i</button>` : '';
+function helpBox(key) {
+  const h = helpOf(key);
+  if (!h) return '';
+  const warn = h.warn ? `<span class="hw">⚠ ${h.warn}</span>` : '';
+  return `<div class="help-box hidden" data-helpbox>${h.info}${warn}</div>`;
+}
 let bytes = null, fileName = '', originalFile = null, sw = null, allRecipes = [], shown = [], lastOutput = null;
 let engineChoice = '', lastResult = null, lastEngine = '', outName = '';
 let origin = null, originPromise = Promise.resolve(), originToken = 0;
@@ -1305,9 +1387,10 @@ function segSingle(i, on) {
 }
 function singleHtml(r, i, was) {
   const meta = r.kind === 'patch' ? T('patch_count', r.count) : T('maps_count', r.count);
-  return `<div class="mod">
-      <div class="mod-head"><span class="mod-name">${esc(recName(r))}</span><span class="mod-desc">${esc(recDesc(r))}</span><span class="mod-meta">${meta}</span></div>
+  return `<div class="mod" data-rid="${esc(r.id)}">
+      <div class="mod-head"><span class="mod-name">${esc(recName(r))}${infoBtn(r.id)}</span><span class="mod-desc">${esc(recDesc(r))}</span><span class="mod-meta">${meta}</span></div>
       ${segSingle(i, was.has(String(i)))}
+      ${helpBox(r.id)}
     </div>`;
 }
 function groupHtml(gid, members, was) {
@@ -1317,9 +1400,10 @@ function groupHtml(gid, members, was) {
     + members.map((m) => `<button type="button" class="seg-opt${was.has(String(m.i)) ? ' on' : ''}" data-idx="${m.i}" data-desc="${esc(recDesc(m.r))}">${esc(optLabel(m.r))}</button>`).join('');
   const boxes = members.map((m) => `<input type="checkbox" class="hidden" value="${m.i}"${was.has(String(m.i)) ? ' checked' : ''}>`).join('');
   const sel = members.find((m) => was.has(String(m.i))); // description du niveau choisi (maj au clic)
-  return `<div class="mod">
-      <div class="mod-head"><span class="mod-name">${esc(T('group_' + gid))}</span><span class="mod-desc" data-gdesc>${esc(sel ? recDesc(sel.r) : '')}</span></div>
+  return `<div class="mod" data-group="${esc(gid)}">
+      <div class="mod-head"><span class="mod-name">${esc(T('group_' + gid))}${infoBtn('group:' + gid)}</span><span class="mod-desc" data-gdesc>${esc(sel ? recDesc(sel.r) : '')}</span></div>
       <div class="seg seg-group">${opts}</div>${boxes}
+      ${helpBox('group:' + gid)}
     </div>`;
 }
 async function buildRecipes() {
@@ -1365,7 +1449,23 @@ async function buildRecipes() {
   renderOffroad();
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Coche/décoche une option "single" par id de recette (ex. E85 => coldstart).
+function setSingle(id, on) {
+  const i = shown.findIndex((r) => r.id === id);
+  if (i < 0) return;
+  const cb = document.querySelector(`#recipes input[type=checkbox][value="${i}"]`);
+  if (!cb) return;
+  cb.checked = on;
+  const seg = cb.closest('.mod') && cb.closest('.mod').querySelector('.seg-onoff');
+  if (seg) seg.querySelectorAll('.seg-opt').forEach((o) => o.classList.toggle('on', o.getAttribute('data-on') === (on ? '1' : '0')));
+}
 $('recipes').addEventListener('click', (e) => {
+  const info = e.target.closest('.info-i');
+  if (info) {
+    const box = info.closest('.mod') && info.closest('.mod').querySelector('[data-helpbox]');
+    if (box) box.classList.toggle('hidden');
+    return;
+  }
   const opt = e.target.closest('.seg-opt');
   if (opt && opt.parentElement.hasAttribute('data-mf')) {
     const seg = opt.parentElement, kind = seg.getAttribute('data-mf'), v = opt.getAttribute('data-mv');
@@ -1395,6 +1495,8 @@ $('recipes').addEventListener('click', (e) => {
       mod.querySelectorAll('input[type=checkbox]').forEach((c) => { c.checked = (c.value === idx); });
       const gd = mod.querySelector('[data-gdesc]'); // affiche la description du niveau choisi
       if (gd) gd.textContent = opt.getAttribute('data-desc') || '';
+      // E85 sélectionné => coldstart coché par défaut (fichier éthanol complet).
+      if (mod.getAttribute('data-group') === 'e85' && idx !== '') setSingle('coldstart', true);
     } else {
       mod.querySelector('input[type=checkbox]').checked = opt.getAttribute('data-on') === '1';
     }
