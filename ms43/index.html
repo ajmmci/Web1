@@ -333,7 +333,7 @@ window.AJM = (function () {
       read_partial: 'partielle',
       read_full_d: 'Programme + calibration lus.',
       read_partial_d: 'Programme non lu — options « programme » indisponibles.',
-      locked_partial: 'Nécessite une lecture complète (programme)&nbsp;: indisponible sur une lecture partielle.',
+      locked_partial: 'Disponible uniquement avec une lecture complète (ex. lecture totale type MS4x).',
       recap_title: 'Vérifie ta demande',
       recap_file: 'Fichier',
       recap_sw: 'Calculateur',
@@ -515,7 +515,7 @@ window.AJM = (function () {
       read_partial: 'partial',
       read_full_d: 'Program + calibration read.',
       read_partial_d: 'Program not read — « program » options unavailable.',
-      locked_partial: 'Requires a full read (program)&nbsp;: unavailable on a partial read.',
+      locked_partial: 'Available only with a full read (e.g. a full MS4x read).',
       recap_title: 'Check your request',
       recap_file: 'File',
       recap_sw: 'ECU',
@@ -1404,6 +1404,16 @@ function mfLists(engine, def) {
 }
 function mfSectionHtml(lists) {
   const s = mfState;
+  // Lecture partielle : le multifuel exige une lecture complète (programme) -> section grisée, non activable.
+  if (origin && origin.partial) {
+    return `<section class="cat"><button type="button" class="cat-head"><span>${T('cat_mf')}</span><span class="chev">&#9662;</span></button>
+      <div class="cat-body">
+        <div class="mod locked"><div class="mod-head"><span class="mod-name">${T('mf_enable')}</span></div>
+          <div class="seg seg-onoff seg-locked"><button type="button" class="seg-opt on" disabled>${T('seg_off')}</button><button type="button" class="seg-opt" disabled>${T('seg_on')}</button></div>
+          <div class="lock-note">🔒 ${T('locked_partial')}</div>
+        </div>
+      </div></section>`;
+  }
   const seg = (attr, opts) => `<div class="seg seg-group" ${attr}>` + opts.map(([v, lbl, on]) =>
     `<button type="button" class="seg-opt${on ? ' on' : ''}" data-mv="${esc(v)}">${esc(lbl)}</button>`).join('') + `</div>`;
   const row = (lbl, ctrl, desc) => `<div class="mod"><div class="mod-head"><span class="mod-name">${lbl}</span>${desc ? `<span class="mod-desc">${desc}</span>` : ''}</div>${ctrl}</div>`;
@@ -1626,7 +1636,7 @@ async function gatherApply() {
   const chosen = [...document.querySelectorAll('#recipes input:checked')].map((c) => shown[+c.value]);
   const popDesc = popDescOf(engine, def);
   if (popState.on && popDesc) chosen.push(buildPopRecipe(popDesc, engine, def));
-  const mf = mfState.on && mfLists(engine, def) ? mfChoice() : null;
+  const mf = !(origin && origin.partial) && mfState.on && mfLists(engine, def) ? mfChoice() : null;
   if (chosen.length === 0 && !mf) return { ok: false, msg: 'need_one' };
   const offroad = mode === 'client' && chosen.some((r) => r.offroad);
   if (offroad && !$('offroadChk').checked) return { ok: false, msg: 'offroad_need' };
