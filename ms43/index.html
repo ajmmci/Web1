@@ -242,7 +242,7 @@ window.AJM = (function () {
       cat_pop: 'Pop & Bang (hors route)',
       cat_mf: 'Multifuel : 3 cartes au régulateur (AJM)',
       mf_enable: 'Activer le Multifuel', mf_enable_d: 'Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
-      mf_intro: 'Roule avec jusqu\'à <b>3 cartographies</b> dans le calculateur et passe de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du régulateur de vitesse — par exemple une carte essence, une E85, une 98.',
+      mf_intro: 'Roule avec jusqu\'à <b>3 cartographies</b> dans le calculateur et passe de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du régulateur de vitesse — par exemple une <b>E85 hiver</b>, une <b>E85 été</b> et une <b>sans plomb 98</b>.',
       mf_warn: '⚠ Patch du <b>programme</b> : il faut une lecture <b>complète</b> et écrire <b>programme + calibration</b>. Sommes de contrôle recalculées par le serveur.',
       mf_cards_d: 'Chaque carte part du fichier avec les modifications cochées plus haut. Avance 98 et E85 se règlent ici, carte par carte.',
       mf_card: function (n) { return 'Carte ' + n; },
@@ -425,7 +425,7 @@ window.AJM = (function () {
       cat_pop: 'Pop & Bang (off-road)',
       cat_mf: 'Multifuel: 3 maps on the cruise control (AJM)',
       mf_enable: 'Enable Multifuel', mf_enable_d: 'Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
-      mf_intro: 'Run up to <b>3 maps</b> in the ECU and switch between them <b>without plugging any tool</b>, using the cruise-control buttons — for example one petrol map, one E85, one 98.',
+      mf_intro: 'Run up to <b>3 maps</b> in the ECU and switch between them <b>without plugging any tool</b>, using the cruise-control buttons — for example an <b>E85 winter</b> map, an <b>E85 summer</b> map and a <b>98 unleaded</b> map.',
       mf_warn: '⚠ <b>Program</b> patch: a <b>full</b> read is needed and <b>program + calibration</b> must be written. Checksums recomputed by the server.',
       mf_cards_d: 'Each map starts from the file with the modifications ticked above. Advance 98 and E85 are set here, map by map.',
       mf_card: function (n) { return 'Map ' + n; },
@@ -912,9 +912,9 @@ const recDesc = (r) => (window.AJM.lang === 'en' && RDESC_EN[r.description]) || 
 // Aide contextuelle "i" par option (contenu dans la page, pas dans les recettes).
 const HELP = {
   mf_enable: {
-    fr: { info: 'Le <b>Multifuel</b> embarque jusqu\'à <b>3 cartographies</b> dans le calculateur. Tu passes de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du <b>régulateur de vitesse</b> (contact mis, moteur arrêté) ; la carte active s\'affiche au compte-tours. Chaque carte part du fichier avec les modifications cochées plus haut ; l\'avance et l\'E85 se règlent carte par carte.',
+    fr: { info: 'Le <b>Multifuel</b> embarque jusqu\'à <b>3 cartographies</b> dans le calculateur. Tu passes de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du <b>régulateur de vitesse</b> (contact mis, moteur arrêté) ; la carte active s\'affiche au compte-tours. Chaque carte part du fichier avec les modifications cochées plus haut ; l\'avance et l\'E85 se règlent carte par carte. Exemple : une <b>E85 hiver</b> et une <b>E85 été</b> — le taux d\'éthanol du E85 varie selon la saison — plus une carte <b>sans plomb 98</b>.',
           warn: 'Patch du <b>programme</b> : lecture <b>complète</b> obligatoire, et il faut réécrire <b>programme + calibration</b>. Au démarrage après une coupure batterie, c\'est la « carte par défaut » qui est chargée.' },
-    en: { info: 'The <b>Multifuel</b> stores up to <b>3 maps</b> in the ECU. You switch between them <b>without plugging any tool</b>, using the <b>cruise-control</b> buttons (ignition on, engine off); the active map shows on the rev counter. Each map starts from the file with the modifications ticked above; ignition and E85 are set per map.',
+    en: { info: 'The <b>Multifuel</b> stores up to <b>3 maps</b> in the ECU. You switch between them <b>without plugging any tool</b>, using the <b>cruise-control</b> buttons (ignition on, engine off); the active map shows on the rev counter. Each map starts from the file with the modifications ticked above; ignition and E85 are set per map. Example: an <b>E85 winter</b> map and an <b>E85 summer</b> map — the ethanol content of E85 changes with the season — plus a <b>98 unleaded</b> map.',
           warn: '<b>Program</b> patch: a <b>full</b> read is required, and <b>program + calibration</b> must be re-written. After a battery disconnect the "default map" is loaded at start-up.' },
   },
   'group:e85': {
