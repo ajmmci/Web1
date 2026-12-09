@@ -242,7 +242,8 @@ window.AJM = (function () {
       cat_pop: 'Pop & Bang (hors route)',
       cat_mf: 'Multifuel : 3 cartes au régulateur (AJM)',
       mf_enable: 'Activer le Multifuel', mf_enable_d: 'Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
-      mf_warn: '⚠ Patch du <b>programme</b> : il faut une lecture <b>complète</b> et écrire <b>programme + calibration</b>. Pas encore validé au banc. Sommes de contrôle recalculées par le serveur.',
+      mf_intro: 'Roule avec jusqu\'à <b>3 cartographies</b> dans le calculateur et passe de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du régulateur de vitesse — par exemple une carte essence, une E85, une 98.',
+      mf_warn: '⚠ Patch du <b>programme</b> : il faut une lecture <b>complète</b> et écrire <b>programme + calibration</b>. Sommes de contrôle recalculées par le serveur.',
       mf_cards_d: 'Chaque carte part du fichier avec les modifications cochées plus haut. Avance 98 et E85 se règlent ici, carte par carte.',
       mf_card: function (n) { return 'Carte ' + n; },
       mf_c3_tables: 'Avance', mf_c3_d: 'La carte 3 reprend l\'avance de la carte 1 ou de la carte 2 ; son E85 est réglable.',
@@ -381,7 +382,7 @@ window.AJM = (function () {
       vin_hint_partial: function (p) { return 'Le fichier contient seulement la fin du VIN (…' + p + ') : saisis le VIN complet (carte grise, case E).'; },
       vin_need: 'Saisis le VIN complet du véhicule (17 caractères).',
       mf_soon_title: 'Multifuel : 3 cartes au régulateur',
-      mf_soon_badge: 'En cours de développement',
+      mf_soon_badge: 'Prochainement',
       mf_soon_d: 'Choisis ta carte depuis les boutons du régulateur de vitesse, sans brancher d\'outil. Trois cartes au choix, par exemple&nbsp;:',
       mf_soon_l1: 'Éthanol hiver', mf_soon_l2: 'Éthanol été', mf_soon_l3: 'SP98',
       mf_soon_note: 'Bientôt disponible avec un code Multifuel.',
@@ -424,7 +425,8 @@ window.AJM = (function () {
       cat_pop: 'Pop & Bang (off-road)',
       cat_mf: 'Multifuel: 3 maps on the cruise control (AJM)',
       mf_enable: 'Enable Multifuel', mf_enable_d: 'Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
-      mf_warn: '⚠ <b>Program</b> patch: a <b>full</b> read is needed and <b>program + calibration</b> must be written. Not bench-validated yet. Checksums recomputed by the server.',
+      mf_intro: 'Run up to <b>3 maps</b> in the ECU and switch between them <b>without plugging any tool</b>, using the cruise-control buttons — for example one petrol map, one E85, one 98.',
+      mf_warn: '⚠ <b>Program</b> patch: a <b>full</b> read is needed and <b>program + calibration</b> must be written. Checksums recomputed by the server.',
       mf_cards_d: 'Each map starts from the file with the modifications ticked above. Advance 98 and E85 are set here, map by map.',
       mf_card: function (n) { return 'Map ' + n; },
       mf_c3_tables: 'Advance', mf_c3_d: 'Map 3 uses the advance of map 1 or map 2; its E85 level can be set.',
@@ -563,7 +565,7 @@ window.AJM = (function () {
       vin_hint_partial: function (p) { return 'The file only contains the end of the VIN (…' + p + '): enter the full VIN (registration document).'; },
       vin_need: 'Enter the full vehicle VIN (17 characters).',
       mf_soon_title: 'Multifuel: 3 maps on the cruise control',
-      mf_soon_badge: 'In development',
+      mf_soon_badge: 'Coming soon',
       mf_soon_d: 'Pick your map with the cruise control buttons, no tool needed. Three maps to choose from, for example:',
       mf_soon_l1: 'Ethanol winter', mf_soon_l2: 'Ethanol summer', mf_soon_l3: 'Petrol 98',
       mf_soon_note: 'Coming soon with a Multifuel code.',
@@ -909,6 +911,12 @@ const recName = (r) => (RLABEL[r.id] && (RLABEL[r.id][window.AJM.lang] || RLABEL
 const recDesc = (r) => (window.AJM.lang === 'en' && RDESC_EN[r.description]) || r.description || '';
 // Aide contextuelle "i" par option (contenu dans la page, pas dans les recettes).
 const HELP = {
+  mf_enable: {
+    fr: { info: 'Le <b>Multifuel</b> embarque jusqu\'à <b>3 cartographies</b> dans le calculateur. Tu passes de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du <b>régulateur de vitesse</b> (contact mis, moteur arrêté) ; la carte active s\'affiche au compte-tours. Chaque carte part du fichier avec les modifications cochées plus haut ; l\'avance et l\'E85 se règlent carte par carte.',
+          warn: 'Patch du <b>programme</b> : lecture <b>complète</b> obligatoire, et il faut réécrire <b>programme + calibration</b>. Au démarrage après une coupure batterie, c\'est la « carte par défaut » qui est chargée.' },
+    en: { info: 'The <b>Multifuel</b> stores up to <b>3 maps</b> in the ECU. You switch between them <b>without plugging any tool</b>, using the <b>cruise-control</b> buttons (ignition on, engine off); the active map shows on the rev counter. Each map starts from the file with the modifications ticked above; ignition and E85 are set per map.',
+          warn: '<b>Program</b> patch: a <b>full</b> read is required, and <b>program + calibration</b> must be re-written. After a battery disconnect the "default map" is loaded at start-up.' },
+  },
   'group:e85': {
     fr: { info: 'Enrichit l\'injection pour rouler à l\'<b>éthanol (E85)</b>. Choisis le % selon le mélange dans ton réservoir (voir les descriptions). Le <b>Coldstart</b> est coché automatiquement quand tu sélectionnes un niveau.',
           warn: 'L\'E85 demande plus de débit : vérifie l\'état de ta <b>pompe à essence</b> et de tes injecteurs. Ce calculateur n\'est pas vraiment flexfuel (sonde lambda à bande étroite) : pas d\'adaptation auto essence/E85, adapte le % au carburant réellement dans le réservoir.' },
@@ -1446,7 +1454,8 @@ function mfSectionHtml(lists) {
     </div>`;
   return `<section class="cat"><button type="button" class="cat-head"><span>${T('cat_mf')}</span><span class="chev">&#9662;</span></button>
     <div class="cat-body">
-      ${row(T('mf_enable'), seg('data-mf="on"', [['0', T('seg_off'), !s.on], ['1', T('seg_on'), s.on]]), T('mf_enable_d'))}
+      <div class="note" style="margin:0 0 10px">${T('mf_intro')}</div>
+      <div class="mod"><div class="mod-head"><span class="mod-name">${T('mf_enable')}${infoBtn('mf_enable')}</span><span class="mod-desc">${T('mf_enable_d')}</span></div>${seg('data-mf="on"', [['0', T('seg_off'), !s.on], ['1', T('seg_on'), s.on]])}${helpBox('mf_enable')}</div>
       ${opts}
     </div></section>`;
 }
