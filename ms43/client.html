@@ -395,6 +395,11 @@ window.AJM = (function () {
       buy_title: 'Pas encore de code&nbsp;? Achète-le ici&nbsp;: il s\'affiche dès le paiement validé et t\'est envoyé par e-mail, avec ta facture.',
       buy_waiver: 'J\'accepte les <a href="../#cgv" target="_blank" rel="noopener">CGV</a>. Je demande l\'accès immédiat au service et je renonce expressément à mon droit de rétractation (art. L221-28 du Code de la consommation).',
       buy_btn: function (p) { return 'Acheter un code — ' + p + '&nbsp;€'; },
+      buy_btn_mf: function (p) { return 'Acheter un code Multifuel — ' + p + '&nbsp;€'; },
+      buy_up: function (c, p) { return 'Passer mon code ' + c + ' en Multifuel — ' + p + '&nbsp;€'; },
+      buy_mf_note: function (p, u) { return 'Le Multifuel demande un code <b>Multifuel</b> (' + p + '&nbsp;€). Tu as déjà un code Standard pour cette voiture&nbsp;? Saisis-le plus haut et clique sur «&nbsp;Vérifier&nbsp;»&nbsp;: tu pourras le passer en Multifuel en payant seulement la différence (' + u + '&nbsp;€), même code, même calculateur.'; },
+      buy_mf_has: 'Ton code est déjà un code Multifuel&nbsp;: tu peux télécharger avec le Multifuel.',
+      buy_mf_none: 'Le Multifuel n\'est pas encore en vente en ligne&nbsp;: contacte AJM.',
       buy_need_waiver: 'Coche la case ci-dessus pour accéder au paiement.',
       buy_redirect: 'Redirection vers le paiement sécurisé…',
       paid_wait: 'Paiement reçu, récupération de ton code…',
@@ -579,6 +584,11 @@ window.AJM = (function () {
       buy_title: 'No code yet? Buy it here: it shows up as soon as the payment is confirmed and is emailed to you with your invoice.',
       buy_waiver: 'I accept the <a href="../#cgv" target="_blank" rel="noopener">T&amp;Cs</a>. I request immediate access to the service and expressly waive my right of withdrawal (French Consumer Code, art. L221-28).',
       buy_btn: function (p) { return 'Buy a code — €' + p; },
+      buy_btn_mf: function (p) { return 'Buy a Multifuel code — €' + p; },
+      buy_up: function (c, p) { return 'Upgrade my code ' + c + ' to Multifuel — €' + p; },
+      buy_mf_note: function (p, u) { return 'Multifuel needs a <b>Multifuel</b> code (€' + p + '). Already have a Standard code for this car? Enter it above and click "Check": you can upgrade it to Multifuel by paying only the difference (€' + u + '), same code, same ECU.'; },
+      buy_mf_has: 'Your code is already a Multifuel code: you can download with Multifuel.',
+      buy_mf_none: 'Multifuel is not sold online yet: please contact AJM.',
       buy_need_waiver: 'Tick the box above to go to payment.',
       buy_redirect: 'Redirecting to secure payment…',
       paid_wait: 'Payment received, fetching your code…',
@@ -753,8 +763,10 @@ window.AJM = (function () {
           <input type="checkbox" id="waiverChk">
           <span data-i18n="buy_waiver">Je demande l'accès immédiat au service et je renonce expressément à mon droit de rétractation (art. L221-28 du Code de la consommation).</span>
         </label>
+        <div id="buyMfNote" class="note" style="margin-top:8px"></div>
         <div class="actions" style="margin-top:10px">
           <button type="button" id="buyBtn" class="primary">Acheter un code</button>
+          <button type="button" id="upBtn" class="primary hidden"></button>
           <span id="buyMsg"></span>
         </div>
       </div>
@@ -1090,7 +1102,8 @@ try { $('codeInput').value = localStorage.getItem('ms43_code') || ''; } catch {}
 async function checkCode() {
   const code = cleanCode($('codeInput').value);
   const st = $('codeStatus');
-  if (!code) { st.innerHTML = ''; return; }
+  codeInfo = null;
+  if (!code) { st.innerHTML = ''; renderBuy(); return; }
   st.innerHTML = badge(T('code_checking'), 'warn');
   try {
     const r = await fetch(window.MS43_API + '/api/code/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
@@ -1100,7 +1113,9 @@ async function checkCode() {
     st.innerHTML = badge(d.bound ? T('code_bound', esc(d.typeLabel), esc(d.bound.vin), esc(d.bound.sw), esc(d.bound.engine)) : T('code_free', esc(d.typeLabel)), 'ok');
     try { localStorage.setItem('ms43_code', d.code); } catch {}
     $('codeInput').value = d.code;
+    codeInfo = d;
   } catch { st.innerHTML = badge(T('gate_net'), 'err'); }
+  finally { renderBuy(); }
 }
 $('codeCheck').addEventListener('click', checkCode);
 $('codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkCode(); } });
@@ -1131,18 +1146,34 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.g
 
 // ---------- Achat d'un code (Stripe) ----------
 // Sans paiement en ligne (shop null) : lien vers la page devis. Sinon : achat direct.
+// Prix selon le choix : Multifuel active => code Multifuel (90 EUR), ou mise a niveau du code
+// Standard verifie (difference, 70 EUR). Sinon code Standard (20 EUR).
+var codeInfo = null; // dernier code verifie (/api/code/check)
+var mfAutoChecked = false;
+function wantsMf() {
+  try { return !!(mfState && mfState.on && sw && sw.status === 'known' && !(origin && origin.partial)); } catch { return false; }
+}
 function renderBuy() {
   const shop = window.__ms43shop;
   $('buyBox').classList.toggle('hidden', !shop);
   document.querySelector('.codebox-buy').classList.toggle('hidden', !!shop);
-  if (shop) $('buyBtn').innerHTML = T('buy_btn', shop.standard);
+  if (!shop) return;
+  const mf = wantsMf(), canMf = mf && !!shop.multifuel;
+  // Multifuel active avec un code deja saisi mais pas encore verifie : on le verifie une fois (mise a niveau possible ?)
+  if (canMf && !codeInfo && !mfAutoChecked && cleanCode($('codeInput').value)) { mfAutoChecked = true; checkCode(); }
+  const hasMf = !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'multifuel');
+  const canUp = canMf && !!shop.upgrade && !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'standard');
+  $('buyBtn').innerHTML = canMf ? T('buy_btn_mf', shop.multifuel) : T('buy_btn', shop.standard);
+  $('upBtn').classList.toggle('hidden', !canUp);
+  if (canUp) $('upBtn').innerHTML = T('buy_up', esc(codeInfo.code), shop.upgrade);
+  $('buyMfNote').innerHTML = !mf ? '' : !canMf ? T('buy_mf_none') : hasMf ? T('buy_mf_has') : canUp ? '' : T('buy_mf_note', shop.multifuel, shop.upgrade);
 }
 const PKEY = 'ms43_pending_file'; // fichier garde pendant le passage par la page de paiement
 function stashFile() {
   try {
     let s = '';
     for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    sessionStorage.setItem(PKEY, JSON.stringify({ name: fileName, data: btoa(s), engine: $('engineSel').value }));
+    sessionStorage.setItem(PKEY, JSON.stringify({ name: fileName, data: btoa(s), engine: $('engineSel').value, mf: mfState && mfState.on ? mfState : null }));
   } catch {}
 }
 async function restoreFile() {
@@ -1152,12 +1183,13 @@ async function restoreFile() {
   const data = Uint8Array.from(atob(saved.data), (c) => c.charCodeAt(0));
   await load(new File([data], saved.name));
   if (saved.engine && sw && sw.status === 'known') { engineChoice = saved.engine; $('engineSel').value = saved.engine; buildRecipes(); }
+  if (saved.mf && sw && sw.status === 'known') { mfState = saved.mf; buildRecipes(); } // Multifuel et cartes choisies avant le paiement
   return true;
 }
-$('buyBtn').addEventListener('click', async () => {
+async function startCheckout(btn, upgrade) {
   const msg = $('buyMsg');
   if (!$('waiverChk').checked) { msg.innerHTML = badge(T('buy_need_waiver'), 'warn'); return; }
-  const btn = $('buyBtn');
+  const shop = window.__ms43shop || {};
   btn.disabled = true;
   msg.innerHTML = badge(T('buy_redirect'), 'warn');
   try {
@@ -1165,6 +1197,8 @@ $('buyBtn').addEventListener('click', async () => {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         waiver: true, lang: window.AJM.lang, email: $('clientEmail').value.trim(),
+        type: wantsMf() && shop.multifuel ? 'multifuel' : 'standard',
+        upgrade: upgrade || undefined,
         vin: (fileVin && fileVin.vin) || cleanVin($('vinInput').value),
         sw: sw && sw.software, engine: $('engineSel').value,
       }),
@@ -1174,7 +1208,9 @@ $('buyBtn').addEventListener('click', async () => {
     if (bytes) stashFile();
     location.href = d.url;
   } catch (e) { msg.innerHTML = badge(esc(e.message === 'Failed to fetch' ? T('gate_net') : e.message), 'err'); btn.disabled = false; }
-});
+}
+$('buyBtn').addEventListener('click', () => startCheckout($('buyBtn'), null));
+$('upBtn').addEventListener('click', () => startCheckout($('upBtn'), codeInfo && codeInfo.code));
 // Retour de la page de paiement : ?paid=cs_... ou ?cancel=1
 (async () => {
   const q = new URLSearchParams(location.search);
@@ -1573,6 +1609,7 @@ async function buildRecipes() {
   else if (mode === 'client' && MF_SW.includes(sw.software)) parts.push(mfSoonHtml());
   box.innerHTML = parts.join('');
   renderOffroad();
+  renderBuy(); // prix : Standard ou Multifuel selon le choix
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // Coche/décoche une option "single" par id de recette (ex. E85 => coldstart).
