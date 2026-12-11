@@ -5,8 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AJM Tune — Calibration moteur · Valence (26)</title>
   <meta name="description" content="AJM Tune : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance. Valence (26)." />
+  <link rel="canonical" href="https://www.ajmmci.fr/" />
   <meta name="theme-color" content="#0f1420" />
   <link rel="icon" href="logo.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="AJM Tune — Calibration moteur · Valence (26)" />
+  <meta property="og:description" content="Gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance." />
+  <meta property="og:url" content="https://www.ajmmci.fr/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/bmw-1.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "@id": "https://www.ajmmci.fr/#business",
+    "name": "AJM Tune",
+    "legalName": "Mathé Axel EI",
+    "url": "https://www.ajmmci.fr/",
+    "logo": "https://www.ajmmci.fr/logo.jpg",
+    "image": ["https://www.ajmmci.fr/photos/bmw-1.webp", "https://www.ajmmci.fr/photos/bmw-2.webp"],
+    "description": "Calibration moteur : gestions ouvertes, calculateurs Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Savasse",
+      "postalCode": "26740",
+      "addressRegion": "Auvergne-Rhône-Alpes",
+      "addressCountry": "FR"
+    },
+    "areaServed": ["Valence", "Drôme", "Auvergne-Rhône-Alpes", "France"],
+    "sameAs": ["https://www.instagram.com/ajm_tune"],
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Calibration de gestion moteur ouverte" }, "price": "300", "priceCurrency": "EUR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Calculateur MS42/MS43/MS45 ImmoOff" }, "price": "200", "priceCurrency": "EUR" },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnostic moteur" }, "price": "150", "priceCurrency": "EUR" },
+      { "@type": "Offer", "itemOffered": { "@id": "https://www.ajmmci.fr/reprogrammation-ms43/#service" }, "price": "20", "priceCurrency": "EUR" }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css" />
   <script src="lang.js"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
@@ -65,7 +104,7 @@
         <li data-i18n="ms_s2">Choisissez vos modifications</li>
         <li data-i18n="ms_s3">Téléchargez le fichier prêt à flasher</li>
       </ol>
-      <a class="cta blue" href="ms43/client.html" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+      <a class="cta blue" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
       <div class="pc" data-i18n="ms_pc">💻 Conçu pour être utilisé sur ordinateur</div>
     </aside>
   </div>
@@ -123,7 +162,7 @@
         <div class="ic">💻</div><h3 data-i18n="ms43_t">Tuning Tool MS43</h3>
         <p data-i18n="ms43_p">Préparez vous-même votre fichier en ligne : hardcut, E85, avance, VANOS, limiteur.</p>
         <span class="price" data-i18n="ms43_price">en ligne</span>
-        <a class="cardlink" href="#ms43" data-i18n="ms43_link">Découvrir l'outil →</a>
+        <a class="cardlink" href="reprogrammation-ms43/" data-i18n="ms43_link">Découvrir l'outil →</a>
       </div>
 
       <div class="card">
@@ -156,7 +195,8 @@
         <span class="tag tag-light" data-i18n="ms_tag">Tuning Tool</span>
         <h2 data-i18n="ms_h">Outil MS43 en ligne</h2>
         <p data-i18n="band_p">Importez la lecture d'origine de votre MS43, cochez les modifications voulues et récupérez votre fichier. AJM reçoit votre demande automatiquement.</p>
-        <a class="cta white" href="ms43/client.html" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+        <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+        <a class="cardlink" href="reprogrammation-ms43/" style="display:inline-block;margin:12px 0 0 6px;color:#fff;text-decoration:underline"><span data-only="fr">Véhicules compatibles, options, tarif et FAQ →</span><span data-only="en">Compatible vehicles, options, price and FAQ →</span></a>
         <div class="pcnote" data-i18n="band_pc">💻 À utiliser de préférence sur ordinateur (import du fichier .bin)</div>
         <p class="bandnote" data-i18n="band_note">L'ImmoOff reste une prestation à part.</p>
       </div>
@@ -170,7 +210,7 @@
 
     <div class="mf">
       <div class="mftxt">
-        <div class="mfhead"><b data-i18n="mf_t">Multifuel</b><span class="soon" data-i18n="in_dev">🛠️ En cours de développement</span></div>
+        <div class="mfhead"><b data-i18n="mf_t">Multifuel</b><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="en">✅ Available with cruise control</span><span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span></div>
         <p data-i18n="mf_p">3 cartographies au choix, commutables : par exemple <b>éthanol hiver</b>, <b>éthanol été</b> et <b>sans-plomb 98</b>.</p>
       </div>
       <button class="mfvid" type="button" id="mfvid" aria-label="Démo multifuel">
@@ -189,7 +229,7 @@
       <div class="card"><div class="ic">📱</div><h3 data-i18n="t_and_t">Flasher MS42 / MS43 Android</h3><p data-i18n="t_and_p">Lisez et flashez votre calculateur MS42/MS43 depuis votre téléphone Android.</p><span class="meta">Android · APK</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ En développement</span></div></div>
       <div class="card"><div class="ic">🖥️</div><h3 data-i18n="t_pc_t">Flasher PC</h3><p data-i18n="t_pc_p">EMS2000, MS45, MS42 et MS43 : lecture et écriture depuis votre ordinateur.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ En développement</span></div></div>
       <div class="card"><div class="ic">📈</div><h3 data-i18n="t_log_t">Logger MS43</h3><p data-i18n="t_log_p">Enregistrez vos paramètres moteur en roulant.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="soon">⏳ Bientôt disponible</span></div></div>
-      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">Outil MS43 en ligne</h3><p data-i18n="t_web_p">Préparation de fichier directement dans le navigateur.</p><span class="meta" data-i18n="t_web_meta">Navigateur · PC</span><div class="dl"><a href="ms43/client.html" target="_blank" rel="noopener" data-i18n="open">Ouvrir</a></div></div>
+      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">Outil MS43 en ligne</h3><p data-i18n="t_web_p">Préparation de fichier directement dans le navigateur.</p><span class="meta" data-i18n="t_web_meta">Navigateur · PC</span><div class="dl"><a href="ms43/" target="_blank" rel="noopener" data-i18n="open">Ouvrir</a></div></div>
     </div>
 
     <div class="commu">
