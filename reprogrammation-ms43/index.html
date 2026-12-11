@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reprogrammation BMW MS43 (M54) en ligne — E85, limiteur, hardcut | AJM Tune</title>
+  <meta name="description" content="Reprogrammez en ligne votre calculateur BMW Siemens MS43 (M54 : E46, E39, X5, Z3) : E85, avance 98, limiteur, hardcut, VANOS. 20 € par calculateur." />
+  <link rel="canonical" href="https://www.ajmmci.fr/reprogrammation-ms43/" />
+  <meta name="theme-color" content="#0f1420" />
+  <link rel="icon" href="../logo.jpg" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Reprogrammation BMW MS43 en ligne — AJM Tune" />
+  <meta property="og:description" content="E85, avance 98, limiteur, hardcut, VANOS… Préparez le fichier de votre calculateur MS43 (BMW M54) dans le navigateur. 20 € par calculateur." />
+  <meta property="og:url" content="https://www.ajmmci.fr/reprogrammation-ms43/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/bmw-1.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://www.ajmmci.fr/reprogrammation-ms43/#service",
+        "name": "Reprogrammation BMW Siemens MS43 en ligne",
+        "serviceType": "Reprogrammation de calculateur moteur",
+        "description": "Service en ligne de modification de fichiers de calculateurs BMW Siemens MS43 (moteurs M54) : E85, avance, limiteur, hardcut, VANOS, démarrage à froid.",
+        "url": "https://www.ajmmci.fr/reprogrammation-ms43/",
+        "areaServed": { "@type": "Country", "name": "France" },
+        "provider": { "@id": "https://www.ajmmci.fr/#business" },
+        "offers": {
+          "@type": "Offer",
+          "name": "Code d'accès MS43 (un calculateur)",
+          "price": "20",
+          "priceCurrency": "EUR",
+          "url": "https://www.ajmmci.fr/ms43/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AJM Tune", "item": "https://www.ajmmci.fr/" },
+          { "@type": "ListItem", "position": 2, "name": "Reprogrammation MS43", "item": "https://www.ajmmci.fr/reprogrammation-ms43/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Comment savoir si ma BMW a un calculateur MS43 ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Le Siemens MS43 équipe les moteurs six cylindres M54 (2.2, 2.5 et 3.0) : BMW Série 3 E46, Série 5 E39, X5 E53 3.0i et Z3. L'étiquette du calculateur indique « Siemens MS43 ». L'outil vérifie aussi automatiquement votre fichier : taille de 512 Ko, version logicielle et moteur." } },
+          { "@type": "Question", "name": "Combien coûte le service MS43 ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "20 € par calculateur. Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur." } },
+          { "@type": "Question", "name": "Quel matériel faut-il pour lire et écrire le calculateur ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur." } },
+          { "@type": "Question", "name": "Quelle différence entre lecture complète et lecture partielle ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Une lecture complète contient le programme et la calibration du calculateur. Certains outils ne lisent que la calibration (lecture partielle) : les modifications de cartographie fonctionnent, mais les options qui modifient le programme (ex. hardcut allumage) demandent une lecture complète." } },
+          { "@type": "Question", "name": "Puis-je rouler à l'E85 avec un MS43 ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Oui : l'outil propose trois niveaux d'enrichissement E85 et un démarrage à froid adapté. Le MS43 n'est pas flex-fuel : choisissez le niveau selon le carburant réellement dans le réservoir, et vérifiez que pompe et injecteurs suivent." } },
+          { "@type": "Question", "name": "L'antidémarrage (EWS) peut-il être supprimé avec l'outil ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Non, l'outil en ligne ne touche pas à l'antidémarrage. La désactivation de l'immobiliseur pour un swap moteur est une prestation à part, réalisée par AJM Tune." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../lang.js"></script>
+  <script src="../index.js" defer></script>
+  <style>
+    .lp-hero .in { grid-template-columns: 1.3fr .8fr; }
+    .lp-hero h1 { font-size: clamp(1.9rem, 4.4vw, 3.1rem); }
+    .prose { max-width: 860px; color: var(--mut); }
+    .prose p { margin: 0 0 14px; }
+    .prose strong, .prose b { color: var(--txt); }
+    .steps { counter-reset: st; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); }
+    .steps li { counter-increment: st; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; color: var(--mut); font-size: .92rem; }
+    .steps li::before { content: counter(st); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--acc2); color: #fff; font-weight: 800; margin-bottom: 10px; }
+    .steps li b { display: block; color: var(--txt); margin-bottom: 4px; }
+    .tbl { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: .92rem; }
+    .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .tbl th { color: var(--txt); background: var(--bg2); }
+    .tbl td { color: var(--mut); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .pricebox { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 28px; border-radius: 22px; background: linear-gradient(135deg, #0b2f66, #007BFF); }
+    .pricebox .big { font-size: 2.6rem; font-weight: 900; line-height: 1; }
+    .pricebox ul { margin: 10px 0 0; padding-left: 18px; color: #dbe8ff; }
+    .soonlist .soon, .soonlist .okb { align-self: flex-start; }
+    .okb { display: inline-block; font-size: .75rem; font-weight: 700; color: #5fe0a0; background: rgba(40,200,120,.12); padding: 5px 10px; border-radius: 10px; }
+    .soonlist .card > p b { color: var(--txt); }
+    .warn { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); color: var(--mut); font-size: .88rem; }
+    .warn b { color: var(--txt); }
+    @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } .lp-hero .in { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } .tbl { font-size: .84rem; } .tbl th, .tbl td { padding: 9px 10px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="../"><img src="../logo.jpg" alt="Logo AJM Tune" /><span>AJM Tune<small data-i18n="brand_sub">Calibration moteur · Valence (26)</small></span></a>
+    <nav class="main" aria-label="Menu principal">
+      <a href="../#services" data-i18n="nav_services">Prestations</a>
+      <a href="../#realisations" data-i18n="nav_real">Réalisations</a>
+      <a href="../#tools" class="tl" data-i18n="nav_tools">Tools</a>
+      <a href="../#devis" data-i18n="nav_devis">Devis</a>
+      <a href="../#cgv" data-i18n="nav_cgv">CGV</a>
+      <a href="../ms43/" class="ms" data-i18n="nav_ms43">Outil MS43</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
+      <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
+    <a href="../" data-only="fr">Accueil</a><a href="../" data-only="en">Home</a>
+    <a href="../ms43/" data-i18n="nav_ms43">Outil MS43</a>
+    <a href="../#services" data-i18n="nav_services">Prestations</a>
+    <a href="#nouveautes"><span data-only="fr">Nouveautés</span><span data-only="en">What's new</span></a>
+    <a href="../#devis" data-i18n="nav_devis">Devis</a>
+    <a href="../#cgv" data-i18n="nav_cgv">CGV</a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= Accroche ================= -->
+<section class="hero lp-hero" id="top">
+  <img class="bgimg" src="../photos/fond-habitacle.webp" alt="" />
+  <div class="ov"></div>
+  <div class="wrap in">
+    <div>
+      <span class="tag" data-only="fr">BMW · Siemens MS43 · Moteur M54</span>
+      <span class="tag" data-only="en">BMW · Siemens MS43 · M54 engine</span>
+      <h1 data-only="fr">Reprogrammation BMW MS43 en ligne</h1>
+      <h1 data-only="en">Online BMW MS43 remapping</h1>
+      <p class="lead" data-only="fr">Préparez vous-même le fichier de votre calculateur Siemens MS43 : <b>E85</b>, <b>avance 98</b>, <b>limiteur</b>, <b>hardcut</b>, <b>VANOS</b>, <b>démarrage à froid</b>… Directement dans votre navigateur, avec les calibrations d'AJM Tune.</p>
+      <p class="lead" data-only="en">Prepare your own Siemens MS43 ECU file: <b>E85</b>, <b>98 octane timing</b>, <b>rev limiter</b>, <b>hardcut</b>, <b>VANOS</b>, <b>cold start</b>… Right in your browser, with AJM Tune's calibrations.</p>
+      <div class="btns">
+        <a class="cta" href="../ms43/"><span data-only="fr">Ouvrir l'outil MS43 →</span><span data-only="en">Open the MS43 tool →</span></a>
+        <a class="cta ghost" href="#nouveautes"><span data-only="fr">Nouveautés</span><span data-only="en">What's new</span></a>
+        <a class="cta ghost" href="#faq">FAQ</a>
+      </div>
+    </div>
+    <aside class="mscard">
+      <span class="tag tag-blue" data-only="fr">20 € par calculateur</span>
+      <span class="tag tag-blue" data-only="en">€20 per ECU</span>
+      <h3 data-only="fr">En résumé</h3>
+      <h3 data-only="en">In short</h3>
+      <ol data-only="fr">
+        <li>Lecture d'origine de votre MS43 (.bin 512 Ko)</li>
+        <li>Choix des modifications</li>
+        <li>Fichier prêt à flasher, somme de contrôle corrigée</li>
+      </ol>
+      <ol data-only="en">
+        <li>Stock read of your MS43 (.bin 512 KB)</li>
+        <li>Choose your modifications</li>
+        <li>Ready-to-flash file, checksum corrected</li>
+      </ol>
+      <div class="pc" data-i18n="ms_pc">💻 Conçu pour être utilisé sur ordinateur</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= Présentation ================= -->
+<section class="s" id="presentation">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Un service MS43 <span>fait par des passionnés</span></h2>
+      <h2 data-only="en">An MS43 service <span>made by enthusiasts</span></h2>
+    </div></div>
+    <div class="prose" data-only="fr">
+      <p>Le <strong>Siemens MS43</strong> est le calculateur moteur des BMW six cylindres <strong>M54</strong> du début des années 2000. AJM Tune, atelier de calibration moteur près de <strong>Valence (Drôme)</strong>, travaille sur ces calculateurs au banc et sur piste : swaps, passages à l'<strong>éthanol E85</strong>, réglages de rupteur…</p>
+      <p>Avec l'<strong>outil MS43 en ligne</strong>, vous profitez de ces mêmes calibrations sans vous déplacer. Vous importez la lecture d'origine de votre calculateur, l'outil reconnaît automatiquement la <strong>version logicielle</strong> et le <strong>moteur</strong>, vous cochez les modifications voulues et vous téléchargez un fichier dont la <strong>somme de contrôle</strong> est corrigée, prêt à être écrit dans le calculateur.</p>
+      <p>Pas de cartographie « générique » trouvée sur internet : chaque option est préparée par AJM Tune spécifiquement pour le MS43.</p>
+    </div>
+    <div class="prose" data-only="en">
+      <p>The <strong>Siemens MS43</strong> is the engine ECU of BMW's early-2000s <strong>M54</strong> straight-six. AJM Tune, an engine calibration workshop near <strong>Valence (Drôme, France)</strong>, works on these ECUs on the dyno and on track: engine swaps, <strong>E85 ethanol</strong> conversions, rev limiter settings…</p>
+      <p>With the <strong>online MS43 tool</strong> you get the same calibrations without travelling. Upload the stock read of your ECU, the tool automatically detects the <strong>software version</strong> and the <strong>engine</strong>, tick the modifications you want and download a file with a corrected <strong>checksum</strong>, ready to be written to the ECU.</p>
+      <p>No "generic" map found on the internet: every option is prepared by AJM Tune specifically for the MS43.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Compatibilité ================= -->
+<section class="s alt" id="compatibilite">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Véhicules <span>compatibles</span></h2>
+      <h2 data-only="en">Compatible <span>vehicles</span></h2>
+      <p data-only="fr">Toutes les BMW équipées du calculateur Siemens MS43 (moteur M54).</p>
+      <p data-only="en">Every BMW fitted with the Siemens MS43 ECU (M54 engine).</p>
+    </div></div>
+    <table class="tbl" data-only="fr">
+      <thead><tr><th>Modèle</th><th>Versions</th><th>Moteur</th></tr></thead>
+      <tbody>
+        <tr><td>BMW Série 3 E46</td><td>320i, 325i, 330i (berline, touring, coupé, cabriolet)</td><td>M54B22 / B25 / B30</td></tr>
+        <tr><td>BMW Série 5 E39</td><td>520i, 525i, 530i</td><td>M54B22 / B25 / B30</td></tr>
+        <tr><td>BMW X5 E53</td><td>3.0i</td><td>M54B30</td></tr>
+        <tr><td>BMW Z3</td><td>2.2i, 3.0i</td><td>M54B22 / B30</td></tr>
+        <tr><td>Swaps M54</td><td>Moteur M54 + calculateur MS43 installé dans un autre châssis</td><td>M54</td></tr>
+      </tbody>
+    </table>
+    <table class="tbl" data-only="en">
+      <thead><tr><th>Model</th><th>Versions</th><th>Engine</th></tr></thead>
+      <tbody>
+        <tr><td>BMW 3 Series E46</td><td>320i, 325i, 330i (saloon, touring, coupé, convertible)</td><td>M54B22 / B25 / B30</td></tr>
+        <tr><td>BMW 5 Series E39</td><td>520i, 525i, 530i</td><td>M54B22 / B25 / B30</td></tr>
+        <tr><td>BMW X5 E53</td><td>3.0i</td><td>M54B30</td></tr>
+        <tr><td>BMW Z3</td><td>2.2i, 3.0i</td><td>M54B22 / B30</td></tr>
+        <tr><td>M54 swaps</td><td>M54 engine + MS43 ECU fitted to another chassis</td><td>M54</td></tr>
+      </tbody>
+    </table>
+    <p class="prose" style="margin-top:14px;font-size:.9rem" data-only="fr">Versions logicielles reconnues : 430037, 430055, 430056, 430064, 430066 et 430069. En cas de doute, importez simplement votre fichier : l'outil vous indique tout de suite s'il est compatible.</p>
+    <p class="prose" style="margin-top:14px;font-size:.9rem" data-only="en">Supported software versions: 430037, 430055, 430056, 430064, 430066 and 430069. If in doubt, just upload your file: the tool tells you straight away whether it is compatible.</p>
+  </div>
+</section>
+
+<!-- ================= Modifications ================= -->
+<section class="s" id="modifications">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Les <span>modifications</span> disponibles</h2>
+      <h2 data-only="en">Available <span>modifications</span></h2>
+    </div></div>
+    <div class="grid g3">
+      <div class="card"><div class="ic">🌽</div>
+        <h3 data-only="fr">Éthanol E85</h3><h3 data-only="en">E85 ethanol</h3>
+        <p data-only="fr">Trois niveaux d'enrichissement selon votre mélange, avec démarrage à froid et ralenti adaptés à l'éthanol.</p>
+        <p data-only="en">Three enrichment levels to match your blend, with cold start and idle adapted to ethanol.</p></div>
+      <div class="card"><div class="ic">⏱️</div>
+        <h3 data-only="fr">Avance 98 / E85</h3><h3 data-only="en">98 / E85 timing</h3>
+        <p data-only="fr">Cartographie d'avance à l'allumage pour carburant à haut indice d'octane : plus de couple et de répondant.</p>
+        <p data-only="en">Ignition timing map for high-octane fuel: more torque and response.</p></div>
+      <div class="card"><div class="ic">🔥</div>
+        <h3 data-only="fr">Limiteur &amp; hardcut</h3><h3 data-only="en">Rev limiter &amp; hardcut</h3>
+        <p data-only="fr">Limiteur relevé par paliers et coupure sèche au rupteur (injection, ou allumage avec une lecture complète).</p>
+        <p data-only="en">Rev limiter raised in steps and hard cut at the limiter (fuel, or ignition with a full read).</p></div>
+      <div class="card"><div class="ic">⚙️</div>
+        <h3>VANOS</h3>
+        <p data-only="fr">Calage des arbres à cames admission et échappement pour plus de couple.</p>
+        <p data-only="en">Intake and exhaust camshaft timing for more torque.</p></div>
+      <div class="card"><div class="ic">🦶</div>
+        <h3 data-only="fr">Pédale &amp; ralenti</h3><h3 data-only="en">Pedal &amp; idle</h3>
+        <p data-only="fr">Pédale d'accélérateur linéaire (fini le « mou » d'origine) et ralenti relevé pour les moteurs préparés.</p>
+        <p data-only="en">Linear throttle pedal (no more stock "dead zone") and raised idle for built engines.</p></div>
+      <div class="card"><div class="ic">🌡️</div>
+        <h3 data-only="fr">Thermostat 90 °C &amp; richesse</h3><h3 data-only="en">90 °C thermostat &amp; mixture</h3>
+        <p data-only="fr">Consigne de thermostat abaissée à 90 °C et richesse pleine charge sécurisée.</p>
+        <p data-only="en">Thermostat target lowered to 90 °C and safer full-load mixture.</p></div>
+    </div>
+    <p class="prose" style="margin-top:14px;font-size:.9rem" data-only="fr">Les options proposées dépendent de la version logicielle et du moteur détectés dans votre fichier. L'antidémarrage (EWS) n'est pas proposé.</p>
+    <p class="prose" style="margin-top:14px;font-size:.9rem" data-only="en">The options offered depend on the software version and engine detected in your file. The immobiliser (EWS) is not offered.</p>
+  </div>
+</section>
+
+<!-- ================= Nouveautés ================= -->
+<section class="s alt" id="nouveautes">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr"><span>Nouveautés</span> de l'outil</h2>
+      <h2 data-only="en">What's <span>new</span></h2>
+      <p data-only="fr">Les dernières options ajoutées à l'outil MS43 par AJM Tune.</p>
+      <p data-only="en">The latest options added to the MS43 tool by AJM Tune.</p>
+    </div></div>
+    <div class="grid g4 soonlist">
+      <div class="card"><div class="ic">⛽</div>
+        <h3>Multifuel</h3>
+        <span class="okb" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="okb" data-only="en">✅ Available with cruise control</span>
+        <span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span>
+        <p data-only="fr"><b>3 cartographies</b> dans le calculateur (par exemple éthanol hiver, éthanol été et sans-plomb 98), que l'on change <b>sans outil</b> avec les boutons du <b>régulateur de vitesse</b>. Carte active affichée au compte-tours. Lecture complète nécessaire.</p>
+        <p data-only="en"><b>3 maps</b> stored in the ECU (e.g. winter ethanol, summer ethanol and 98 unleaded), switched <b>without any tool</b> using the <b>cruise control</b> buttons. Active map shown on the rev counter. Full read required.</p></div>
+      <div class="card"><div class="ic">🛢️</div>
+        <h3 data-only="fr">Alerte température d'huile</h3><h3 data-only="en">Oil temperature warning</h3>
+        <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
+        <p data-only="fr">Allume le <b>voyant moteur</b> quand la température d'huile dépasse le seuil choisi, <b>de 115 à 145 °C</b>. Une sécurité pour le circuit et les fortes sollicitations.</p>
+        <p data-only="en">Turns on the <b>engine warning light</b> when oil temperature exceeds the chosen threshold, <b>from 115 to 145 °C</b>. A safety net for track days and hard driving.</p></div>
+      <div class="card"><div class="ic">🧪</div>
+        <h3 data-only="fr">Désactivation chauffe catalyseur</h3><h3 data-only="en">Catalyst heating off</h3>
+        <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
+        <p data-only="fr">Supprime la stratégie de chauffe du catalyseur au démarrage (sur-richesse, retard d'allumage) : moteur plus sain à froid. <b>Usage hors route uniquement.</b></p>
+        <p data-only="en">Removes the catalyst heating strategy at start-up (over-rich mixture, retarded timing): a healthier engine when cold. <b>Off-road use only.</b></p></div>
+      <div class="card"><div class="ic">💥</div>
+        <h3 data-only="fr">Pop &amp; Bang réglable</h3><h3 data-only="en">Adjustable Pop &amp; Bang</h3>
+        <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
+        <p data-only="fr">Pétarades à la décélération avec <b>intensité réglable</b>, du léger crépitement au gros bang. Impérativement <b>sans catalyseur</b>. <b>Usage hors route uniquement.</b></p>
+        <p data-only="en">Overrun crackles with <b>adjustable intensity</b>, from a light crackle to a big bang. Only for cars <b>without a catalyst</b>. <b>Off-road use only.</b></p></div>
+    </div>
+    <p class="prose" style="margin-top:14px;font-size:.88rem" data-only="fr">Les options touchant la dépollution sont réservées aux véhicules exclusivement destinés à un usage hors route (compétition, circuit). Sur la voie publique, elles sont interdites (article L318-3 du Code de la route).</p>
+    <p class="prose" style="margin-top:14px;font-size:.88rem" data-only="en">Options affecting emissions control are reserved for vehicles used exclusively off public roads (motorsport, track). They are prohibited on public roads (article L318-3 of the French Highway Code).</p>
+  </div>
+</section>
+
+<!-- ================= Fonctionnement ================= -->
+<section class="s" id="fonctionnement">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Comment ça <span>marche</span> ?</h2>
+      <h2 data-only="en">How does it <span>work</span>?</h2>
+    </div></div>
+    <ol class="steps" data-only="fr">
+      <li><b>Lisez votre calculateur</b>Avec un câble K+DCAN et un logiciel comme MS4x Flasher. Gardez précieusement ce fichier d'origine.</li>
+      <li><b>Importez le fichier</b>L'outil détecte la version logicielle, le moteur, et si la lecture est complète ou partielle.</li>
+      <li><b>Choisissez vos options</b>Cochez les modifications voulues ; une aide « i » explique chacune d'elles.</li>
+      <li><b>Téléchargez et flashez</b>Le fichier modifié, somme de contrôle corrigée, est prêt à être écrit dans le calculateur.</li>
+    </ol>
+    <ol class="steps" data-only="en">
+      <li><b>Read your ECU</b>With a K+DCAN cable and software such as MS4x Flasher. Keep this stock file safe.</li>
+      <li><b>Upload the file</b>The tool detects the software version, the engine, and whether the read is full or partial.</li>
+      <li><b>Choose your options</b>Tick the modifications you want; an "i" help button explains each one.</li>
+      <li><b>Download and flash</b>The modified file, with corrected checksum, is ready to be written to the ECU.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= Tarif ================= -->
+<section class="s alt" id="tarif">
+  <div class="wrap">
+    <div class="pricebox">
+      <div>
+        <span class="tag tag-light" data-only="fr">Tarif</span><span class="tag tag-light" data-only="en">Price</span>
+        <div class="big" data-only="fr">20 €</div><div class="big" data-only="en">€20</div>
+        <ul data-only="fr">
+          <li>Un code d'accès par calculateur, payé en ligne par carte (Stripe)</li>
+          <li>Lié au VIN de votre véhicule au premier téléchargement</li>
+          <li>Changez d'avis : re-téléchargements illimités pour ce calculateur</li>
+          <li>Facture envoyée par e-mail</li>
+        </ul>
+        <ul data-only="en">
+          <li>One access code per ECU, paid online by card (Stripe)</li>
+          <li>Linked to your vehicle's VIN on the first download</li>
+          <li>Change your mind: unlimited re-downloads for that ECU</li>
+          <li>Invoice sent by e-mail</li>
+        </ul>
+      </div>
+      <a class="cta white" href="../ms43/"><span data-only="fr">Ouvrir l'outil MS43 →</span><span data-only="en">Open the MS43 tool →</span></a>
+    </div>
+    <div class="warn" data-only="fr"><b>À savoir :</b> modifier un calculateur moteur comporte des risques. Vous restez responsable de la lecture, de l'écriture du fichier et de l'usage du véhicule. Après toute modification, surveillez la richesse et le cliquetis. Voir les <a href="../#cgv" style="color:var(--acc)">CGV</a>.</div>
+    <div class="warn" data-only="en"><b>Good to know:</b> modifying an engine ECU carries risks. You remain responsible for reading and writing the file and for how the vehicle is used. After any change, monitor mixture and knock. See the <a href="../#cgv" style="color:var(--acc)">T&amp;Cs</a>.</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Questions <span>fréquentes</span></h2>
+      <h2 data-only="en">Frequently asked <span>questions</span></h2>
+    </div></div>
+    <div class="accs" data-only="fr">
+      <details class="acc"><summary>Comment savoir si ma BMW a un calculateur MS43 ?</summary><div class="accb"><p>Le Siemens MS43 équipe les moteurs six cylindres M54 (2.2, 2.5 et 3.0) : BMW Série 3 E46, Série 5 E39, X5 E53 3.0i et Z3. L'étiquette du calculateur indique « Siemens MS43 ». L'outil vérifie aussi automatiquement votre fichier : taille de 512 Ko, version logicielle et moteur.</p></div></details>
+      <details class="acc"><summary>Combien coûte le service MS43 ?</summary><div class="accb"><p>20 € par calculateur. Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur.</p></div></details>
+      <details class="acc"><summary>Quel matériel faut-il pour lire et écrire le calculateur ?</summary><div class="accb"><p>Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur.</p></div></details>
+      <details class="acc"><summary>Quelle différence entre lecture complète et lecture partielle ?</summary><div class="accb"><p>Une lecture complète contient le programme et la calibration du calculateur. Certains outils ne lisent que la calibration (lecture partielle) : les modifications de cartographie fonctionnent, mais les options qui modifient le programme (ex. hardcut allumage) demandent une lecture complète.</p></div></details>
+      <details class="acc"><summary>Puis-je rouler à l'E85 avec un MS43 ?</summary><div class="accb"><p>Oui : l'outil propose trois niveaux d'enrichissement E85 et un démarrage à froid adapté. Le MS43 n'est pas flex-fuel : choisissez le niveau selon le carburant réellement dans le réservoir, et vérifiez que pompe et injecteurs suivent.</p></div></details>
+      <details class="acc"><summary>L'antidémarrage (EWS) peut-il être supprimé avec l'outil ?</summary><div class="accb"><p>Non, l'outil en ligne ne touche pas à l'antidémarrage. La désactivation de l'immobiliseur pour un swap moteur est une prestation à part, réalisée par AJM Tune.</p></div></details>
+    </div>
+    <div class="accs" data-only="en">
+      <details class="acc"><summary>How do I know if my BMW has an MS43 ECU?</summary><div class="accb"><p>The Siemens MS43 is fitted to M54 straight-six engines (2.2, 2.5 and 3.0): BMW 3 Series E46, 5 Series E39, X5 E53 3.0i and Z3. The ECU label reads "Siemens MS43". The tool also checks your file automatically: 512 KB size, software version and engine.</p></div></details>
+      <details class="acc"><summary>How much does the MS43 service cost?</summary><div class="accb"><p>€20 per ECU. The access code is linked to your vehicle's VIN on the first download; you can then change your choices and re-download as many files as you like for that ECU.</p></div></details>
+      <details class="acc"><summary>What hardware do I need to read and write the ECU?</summary><div class="accb"><p>A K+DCAN (OBD) cable and MS43 read/write software, for example MS4x Flasher (free, ms4x.net). The MS43 service prepares the file; you flash it to the ECU yourself.</p></div></details>
+      <details class="acc"><summary>What is the difference between a full read and a partial read?</summary><div class="accb"><p>A full read contains both the ECU program and calibration. Some tools only read the calibration (partial read): map modifications work, but options that change the program (e.g. ignition hardcut) need a full read.</p></div></details>
+      <details class="acc"><summary>Can I run E85 with an MS43?</summary><div class="accb"><p>Yes: the tool offers three E85 enrichment levels and an adapted cold start. The MS43 is not flex-fuel: choose the level that matches the fuel actually in the tank, and make sure the pump and injectors can keep up.</p></div></details>
+      <details class="acc"><summary>Can the immobiliser (EWS) be removed with the tool?</summary><div class="accb"><p>No, the online tool does not touch the immobiliser. Immobiliser deactivation for an engine swap is a separate service carried out by AJM Tune.</p></div></details>
+    </div>
+    <p class="prose" style="margin-top:18px" data-only="fr">Une autre question, ou besoin d'une calibration sur mesure au banc ? <a href="../#devis" style="color:var(--acc);font-weight:700">Demandez un devis</a> ou écrivez-nous sur <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Instagram @ajm_tune</a>.</p>
+    <p class="prose" style="margin-top:18px" data-only="en">Another question, or need a custom calibration on the dyno? <a href="../#devis" style="color:var(--acc);font-weight:700">Request a quote</a> or message us on <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Instagram @ajm_tune</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer_rights">© 2026 AJM Service - Tous droits réservés</span>
+    <span class="flinks"><a href="../">AJM Tune</a> · <a href="../ms43/" data-i18n="nav_ms43">Outil MS43</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../#cgv" data-i18n="nav_cgv">CGV</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
