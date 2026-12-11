@@ -93,6 +93,11 @@
     .mfsteps { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; }
     .mfsteps b { color: var(--txt); }
     .mfvid.mfbig { flex: none; width: 100%; }
+    /* v34-1 : section Multifuel sur fond plus clair, pour la faire ressortir */
+    section.mflight { --mut: #c9d3ea; position: relative; background: radial-gradient(120% 140% at 85% 20%, rgba(47,107,255,.35) 0%, transparent 55%), linear-gradient(135deg, #2a3b63 0%, #22304f 55%, #2b2a48 100%); border-top: 1px solid rgba(110,160,255,.35); border-bottom: 1px solid rgba(110,160,255,.35); }
+    section.mflight .sh p { color: #dbe5ff; }
+    section.mflight .mfvid.mfbig { box-shadow: 0 14px 44px rgba(47,107,255,.45), 0 0 0 1px rgba(140,180,255,.35); }
+    section.mflight .mfcta { margin-top: 6px; }
     @media (max-width: 760px) { .mfgrid { grid-template-columns: 1fr; } .mfvid.mfbig { width: 60%; justify-self: center; } }
     .warn { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); color: var(--mut); font-size: .88rem; }
     .warn b { color: var(--txt); }
@@ -300,7 +305,7 @@
 </section>
 
 <!-- ================= Multifuel ================= -->
-<section class="s" id="multifuel">
+<section class="s mflight" id="multifuel">
   <div class="wrap">
     <div class="sh"><div>
       <h2 data-only="fr"><span>Multifuel</span> : 3 cartes au régulateur</h2>
@@ -321,6 +326,7 @@
           </ol>
           <p>Pas d'ordinateur ni de câble à chaque plein : vous adaptez la voiture au carburant réellement dans le réservoir, au bord de la route.</p>
           <p><strong>Tarif :</strong> code Multifuel à <strong>90 €</strong> par calculateur. Vous avez déjà un code à 20 € pour cette voiture ? Passez-le en Multifuel pour <strong>70 €</strong>.</p>
+          <a class="cta mfcta" href="../ms43/">Configurer mon Multifuel →</a>
         </div>
         <div data-only="en">
           <p>Do you sometimes run <strong>E85</strong> and sometimes <strong>98 unleaded</strong>? With multifuel, your MS43 holds <strong>3 complete maps</strong>, for example <strong>winter ethanol</strong>, <strong>summer ethanol</strong> and <strong>98 unleaded</strong>, and you switch between them in seconds.</p>
@@ -333,6 +339,7 @@
           </ol>
           <p>No laptop or cable at every fill-up: you match the car to the fuel actually in the tank, at the roadside.</p>
           <p><strong>Price:</strong> Multifuel code at <strong>€90</strong> per ECU. Already have a €20 code for this car? Upgrade it to Multifuel for <strong>€70</strong>.</p>
+          <a class="cta mfcta" href="../ms43/">Set up my Multifuel →</a>
         </div>
       </div>
       <button class="mfvid mfbig" type="button" id="mfvid" aria-label="Démo multifuel">
