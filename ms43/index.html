@@ -1344,6 +1344,7 @@ const CAT_OF = {
   o2_rear_off: 'depol', o2_rear_off_56: 'depol', cat_heating_off: 'depol',
 };
 const GROUP_CAT = { oil_mil: 'misc' }; // categorie d'un groupe (ses membres n'ont pas forcement d'entree CAT_OF)
+const HIDE_IDS = new Set(['hard_cut']); // recettes jamais affichees cote page (tout SW / moteur), meme si le catalogue les envoie
 const CAT_ORDER = ['rpm', 'fuel', 'misc', 'depol', 'other'];
 const catOf = (r) => CAT_OF[r.id] || (r.group && GROUP_CAT[r.group]) || 'other';
 const numIn = (s) => { const m = String(s).match(/\d+/); return m ? +m[0] : 0; };
@@ -1543,7 +1544,7 @@ async function buildRecipes() {
   if (!engine) { $('recipesInfo').textContent = T('info_choose_engine'); box.innerHTML = ''; $('apply').disabled = true; return; }
   const mfList = mfLists(engine, def);
   const perCard = new Set(mfList && mfState.on ? mfList.perCard.map((r) => r.key) : []);
-  shown = allRecipes.filter((r) => r.type !== 'pop' && r.software.includes(def) && r.engines.includes(engine) && !perCard.has(r.key));
+  shown = allRecipes.filter((r) => r.type !== 'pop' && !HIDE_IDS.has(r.id) && r.software.includes(def) && r.engines.includes(engine) && !perCard.has(r.key));
   const was = new Set(shown.map((r, i) => (wasKeys.has(r.key) ? String(i) : null)).filter(Boolean));
   const popDesc = popDescOf(engine, def);
   if (shown.length === 0 && !popDesc && !mfList) { $('recipesInfo').textContent = T('info_none', engine, def); box.innerHTML = ''; $('apply').disabled = true; return; }
