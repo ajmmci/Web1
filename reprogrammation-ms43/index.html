@@ -32,13 +32,10 @@
         "url": "https://www.ajmmci.fr/reprogrammation-ms43/",
         "areaServed": { "@type": "Country", "name": "France" },
         "provider": { "@id": "https://www.ajmmci.fr/#business" },
-        "offers": {
-          "@type": "Offer",
-          "name": "Code d'accès MS43 (un calculateur)",
-          "price": "20",
-          "priceCurrency": "EUR",
-          "url": "https://www.ajmmci.fr/ms43/"
-        }
+        "offers": [
+          { "@type": "Offer", "name": "Code d'accès MS43 (un calculateur)", "price": "20", "priceCurrency": "EUR", "url": "https://www.ajmmci.fr/ms43/" },
+          { "@type": "Offer", "name": "Code d'accès MS43 Multifuel (un calculateur)", "price": "90", "priceCurrency": "EUR", "url": "https://www.ajmmci.fr/ms43/" }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -53,7 +50,7 @@
           { "@type": "Question", "name": "Comment savoir si ma BMW a un calculateur MS43 ?",
             "acceptedAnswer": { "@type": "Answer", "text": "Le Siemens MS43 équipe les moteurs six cylindres M54 (2.2, 2.5 et 3.0) : BMW Série 3 E46, Série 5 E39, X5 E53 3.0i et Z3. L'étiquette du calculateur indique « Siemens MS43 ». L'outil vérifie aussi automatiquement votre fichier : taille de 512 Ko, version logicielle et moteur." } },
           { "@type": "Question", "name": "Combien coûte le service MS43 ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "20 € par calculateur. Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur." } },
+            "acceptedAnswer": { "@type": "Answer", "text": "20 € par calculateur, ou 90 € avec le Multifuel (passage d'un code existant en Multifuel : 70 €). Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur." } },
           { "@type": "Question", "name": "Quel matériel faut-il pour lire et écrire le calculateur ?",
             "acceptedAnswer": { "@type": "Answer", "text": "Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur." } },
           { "@type": "Question", "name": "Quelle différence entre lecture complète et lecture partielle ?",
@@ -91,6 +88,12 @@
     .soonlist .soon, .soonlist .okb { align-self: flex-start; }
     .okb { display: inline-block; font-size: .75rem; font-weight: 700; color: #5fe0a0; background: rgba(40,200,120,.12); padding: 5px 10px; border-radius: 10px; }
     .soonlist .card > p b { color: var(--txt); }
+    .mfgrid { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: start; }
+    .mfgrid h3 { color: var(--txt); margin: 18px 0 8px; }
+    .mfsteps { margin: 0 0 14px; padding-left: 20px; display: grid; gap: 8px; }
+    .mfsteps b { color: var(--txt); }
+    .mfvid.mfbig { flex: none; width: 100%; }
+    @media (max-width: 760px) { .mfgrid { grid-template-columns: 1fr; } .mfvid.mfbig { width: 60%; justify-self: center; } }
     .warn { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); color: var(--mut); font-size: .88rem; }
     .warn b { color: var(--txt); }
     @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } .lp-hero .in { grid-template-columns: 1fr; } }
@@ -272,7 +275,9 @@
         <span class="okb" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="okb" data-only="en">✅ Available with cruise control</span>
         <span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span>
         <p data-only="fr"><b>3 cartographies</b> dans le calculateur (par exemple éthanol hiver, éthanol été et sans-plomb 98), que l'on change <b>sans outil</b> avec les boutons du <b>régulateur de vitesse</b>. Carte active affichée au compte-tours. Lecture complète nécessaire.</p>
-        <p data-only="en"><b>3 maps</b> stored in the ECU (e.g. winter ethanol, summer ethanol and 98 unleaded), switched <b>without any tool</b> using the <b>cruise control</b> buttons. Active map shown on the rev counter. Full read required.</p></div>
+        <a class="cardlink" href="#multifuel">Voir le fonctionnement et la vidéo ↓</a>
+        <p data-only="en"><b>3 maps</b> stored in the ECU (e.g. winter ethanol, summer ethanol and 98 unleaded), switched <b>without any tool</b> using the <b>cruise control</b> buttons. Active map shown on the rev counter. Full read required.</p>
+        <a class="cardlink" href="#multifuel">See how it works and the video ↓</a></div>
       <div class="card"><div class="ic">🛢️</div>
         <h3 data-only="fr">Alerte température d'huile</h3><h3 data-only="en">Oil temperature warning</h3>
         <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
@@ -294,8 +299,57 @@
   </div>
 </section>
 
+<!-- ================= Multifuel ================= -->
+<section class="s" id="multifuel">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr"><span>Multifuel</span> : 3 cartes au régulateur</h2>
+      <h2 data-only="en"><span>Multifuel</span>: 3 maps on the cruise control</h2>
+      <p data-only="fr">✅ Disponible pour les voitures équipées du régulateur de vitesse · 🛠️ version sans régulateur en développement</p>
+      <p data-only="en">✅ Available for cars fitted with cruise control · 🛠️ version without cruise control in development</p>
+    </div></div>
+    <div class="mfgrid">
+      <div class="prose">
+        <div data-only="fr">
+          <p>Vous roulez tantôt à l'<strong>E85</strong>, tantôt au <strong>SP98</strong> ? Avec le multifuel, votre MS43 embarque <strong>3 cartographies complètes</strong>, par exemple <strong>éthanol hiver</strong>, <strong>éthanol été</strong> et <strong>sans-plomb 98</strong>, et vous passez de l'une à l'autre en quelques secondes.</p>
+          <h3>Comment ça marche ?</h3>
+          <ol class="mfsteps">
+            <li><b>Préparez vos 3 cartes dans l'outil.</b> Chaque carte part de votre fichier avec les modifications cochées ; l'<b>avance</b> et le niveau <b>E85</b> se règlent carte par carte.</li>
+            <li><b>Flashez une seule fois</b> le fichier obtenu dans le calculateur (lecture complète nécessaire : le multifuel modifie aussi le programme).</li>
+            <li><b>Changez de carte sans outil</b> : contact mis, moteur arrêté, avec les <b>boutons du régulateur de vitesse</b>.</li>
+            <li><b>La carte active s'affiche au compte-tours</b> : vous savez toujours sur quelle carte vous roulez.</li>
+          </ol>
+          <p>Pas d'ordinateur ni de câble à chaque plein : vous adaptez la voiture au carburant réellement dans le réservoir, au bord de la route.</p>
+          <p><strong>Tarif :</strong> code Multifuel à <strong>90 €</strong> par calculateur. Vous avez déjà un code à 20 € pour cette voiture ? Passez-le en Multifuel pour <strong>70 €</strong>.</p>
+        </div>
+        <div data-only="en">
+          <p>Do you sometimes run <strong>E85</strong> and sometimes <strong>98 unleaded</strong>? With multifuel, your MS43 holds <strong>3 complete maps</strong>, for example <strong>winter ethanol</strong>, <strong>summer ethanol</strong> and <strong>98 unleaded</strong>, and you switch between them in seconds.</p>
+          <h3>How does it work?</h3>
+          <ol class="mfsteps">
+            <li><b>Prepare your 3 maps in the tool.</b> Each map starts from your file with the ticked modifications; <b>timing</b> and <b>E85</b> level are set map by map.</li>
+            <li><b>Flash the resulting file once</b> to the ECU (full read required: multifuel also changes the program).</li>
+            <li><b>Switch maps without any tool</b>: ignition on, engine off, using the <b>cruise control buttons</b>.</li>
+            <li><b>The active map is shown on the rev counter</b>, so you always know which map you are on.</li>
+          </ol>
+          <p>No laptop or cable at every fill-up: you match the car to the fuel actually in the tank, at the roadside.</p>
+          <p><strong>Price:</strong> Multifuel code at <strong>€90</strong> per ECU. Already have a €20 code for this car? Upgrade it to Multifuel for <strong>€70</strong>.</p>
+        </div>
+      </div>
+      <button class="mfvid mfbig" type="button" id="mfvid" aria-label="Démo multifuel">
+        <video src="../videos/demo-multifuel.mp4" poster="../videos/demo-multifuel.jpg" muted loop playsinline preload="metadata"></video>
+        <span class="play">▶</span><span class="lbl" data-only="fr">Démo multifuel</span><span class="lbl" data-only="en">Multifuel demo</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Vidéo en grand -->
+<div class="vbox" id="vbox" hidden>
+  <button class="x" type="button" id="vclose" aria-label="Fermer">&times;</button>
+  <video id="vfull" src="../videos/demo-multifuel.mp4" poster="../videos/demo-multifuel.jpg" controls muted loop playsinline preload="none"></video>
+</div>
 <!-- ================= Fonctionnement ================= -->
-<section class="s" id="fonctionnement">
+<section class="s alt" id="fonctionnement">
   <div class="wrap">
     <div class="sh"><div>
       <h2 data-only="fr">Comment ça <span>marche</span> ?</h2>
@@ -317,7 +371,7 @@
 </section>
 
 <!-- ================= Tarif ================= -->
-<section class="s alt" id="tarif">
+<section class="s" id="tarif">
   <div class="wrap">
     <div class="pricebox">
       <div>
@@ -327,12 +381,14 @@
           <li>Un code d'accès par calculateur, payé en ligne par carte (Stripe)</li>
           <li>Lié au VIN de votre véhicule au premier téléchargement</li>
           <li>Changez d'avis : re-téléchargements illimités pour ce calculateur</li>
+          <li>Multifuel : code à 90 €, ou 70 € pour passer un code existant en Multifuel</li>
           <li>Facture envoyée par e-mail</li>
         </ul>
         <ul data-only="en">
           <li>One access code per ECU, paid online by card (Stripe)</li>
           <li>Linked to your vehicle's VIN on the first download</li>
           <li>Change your mind: unlimited re-downloads for that ECU</li>
+          <li>Multifuel: €90 code, or €70 to upgrade an existing code</li>
           <li>Invoice sent by e-mail</li>
         </ul>
       </div>
@@ -344,7 +400,7 @@
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="s" id="faq">
+<section class="s alt" id="faq">
   <div class="wrap">
     <div class="sh"><div>
       <h2 data-only="fr">Questions <span>fréquentes</span></h2>
@@ -352,7 +408,7 @@
     </div></div>
     <div class="accs" data-only="fr">
       <details class="acc"><summary>Comment savoir si ma BMW a un calculateur MS43 ?</summary><div class="accb"><p>Le Siemens MS43 équipe les moteurs six cylindres M54 (2.2, 2.5 et 3.0) : BMW Série 3 E46, Série 5 E39, X5 E53 3.0i et Z3. L'étiquette du calculateur indique « Siemens MS43 ». L'outil vérifie aussi automatiquement votre fichier : taille de 512 Ko, version logicielle et moteur.</p></div></details>
-      <details class="acc"><summary>Combien coûte le service MS43 ?</summary><div class="accb"><p>20 € par calculateur. Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur.</p></div></details>
+      <details class="acc"><summary>Combien coûte le service MS43 ?</summary><div class="accb"><p>20 € par calculateur, ou 90 € avec le Multifuel (passage d'un code existant en Multifuel : 70 €). Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur.</p></div></details>
       <details class="acc"><summary>Quel matériel faut-il pour lire et écrire le calculateur ?</summary><div class="accb"><p>Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur.</p></div></details>
       <details class="acc"><summary>Quelle différence entre lecture complète et lecture partielle ?</summary><div class="accb"><p>Une lecture complète contient le programme et la calibration du calculateur. Certains outils ne lisent que la calibration (lecture partielle) : les modifications de cartographie fonctionnent, mais les options qui modifient le programme (ex. hardcut allumage) demandent une lecture complète.</p></div></details>
       <details class="acc"><summary>Puis-je rouler à l'E85 avec un MS43 ?</summary><div class="accb"><p>Oui : l'outil propose trois niveaux d'enrichissement E85 et un démarrage à froid adapté. Le MS43 n'est pas flex-fuel : choisissez le niveau selon le carburant réellement dans le réservoir, et vérifiez que pompe et injecteurs suivent.</p></div></details>
@@ -360,7 +416,7 @@
     </div>
     <div class="accs" data-only="en">
       <details class="acc"><summary>How do I know if my BMW has an MS43 ECU?</summary><div class="accb"><p>The Siemens MS43 is fitted to M54 straight-six engines (2.2, 2.5 and 3.0): BMW 3 Series E46, 5 Series E39, X5 E53 3.0i and Z3. The ECU label reads "Siemens MS43". The tool also checks your file automatically: 512 KB size, software version and engine.</p></div></details>
-      <details class="acc"><summary>How much does the MS43 service cost?</summary><div class="accb"><p>€20 per ECU. The access code is linked to your vehicle's VIN on the first download; you can then change your choices and re-download as many files as you like for that ECU.</p></div></details>
+      <details class="acc"><summary>How much does the MS43 service cost?</summary><div class="accb"><p>€20 per ECU, or €90 with Multifuel (upgrading an existing code to Multifuel: €70). The access code is linked to your vehicle's VIN on the first download; you can then change your choices and re-download as many files as you like for that ECU.</p></div></details>
       <details class="acc"><summary>What hardware do I need to read and write the ECU?</summary><div class="accb"><p>A K+DCAN (OBD) cable and MS43 read/write software, for example MS4x Flasher (free, ms4x.net). The MS43 service prepares the file; you flash it to the ECU yourself.</p></div></details>
       <details class="acc"><summary>What is the difference between a full read and a partial read?</summary><div class="accb"><p>A full read contains both the ECU program and calibration. Some tools only read the calibration (partial read): map modifications work, but options that change the program (e.g. ignition hardcut) need a full read.</p></div></details>
       <details class="acc"><summary>Can I run E85 with an MS43?</summary><div class="accb"><p>Yes: the tool offers three E85 enrichment levels and an adapted cold start. The MS43 is not flex-fuel: choose the level that matches the fuel actually in the tank, and make sure the pump and injectors can keep up.</p></div></details>
