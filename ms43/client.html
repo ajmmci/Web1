@@ -906,6 +906,8 @@ const RDESC_EN = {
 // Noms d'affichage client surchargés par id (sans modifier les recettes/worker).
 const RLABEL = {
   aa_98: { fr: 'Avance allumage — carburant haut indice (98 / E85)', en: 'Ignition advance — high-octane fuel (98 / E85)' },
+  fuel_hardcut: { fr: 'Hardcut essence (coupe injection)', en: 'Fuel hardcut (injection cut)' },
+  ignition_cut: { fr: 'Hardcut allumage — patch (lecture totale)', en: 'Ignition hardcut — patch (full read)' },
 };
 const recName = (r) => (RLABEL[r.id] && (RLABEL[r.id][window.AJM.lang] || RLABEL[r.id].fr)) || (window.AJM.lang === 'en' && RNAME_EN[r.name]) || r.name;
 const recDesc = (r) => (window.AJM.lang === 'en' && RDESC_EN[r.description]) || r.description || '';
@@ -928,28 +930,28 @@ const HELP = {
     en: { info: 'Adapts <b>cold start</b> and idle for E85 (without it the engine starts poorly cold on ethanol).', warn: 'Required as soon as you run on E85.' },
   },
   richesse: {
-    fr: { info: 'Enrichit l\'injection à <b>pleine charge</b> pour sécuriser le mélange (AFR) en préparation.' },
-    en: { info: 'Enriches injection at <b>full load</b> to keep a safe mixture (AFR) when tuning.' },
+    fr: { info: 'Retouche la <b>richesse</b> du mélange à <b>pleine charge</b> (rapport air/essence) pour sécuriser la combustion lors des fortes accélérations.' },
+    en: { info: 'Fine-tunes the <b>air/fuel mixture</b> (richness) at <b>full load</b> to keep combustion safe under hard acceleration.' },
   },
   aa_98: {
     fr: { info: 'Courbe d\'<b>avance à l\'allumage</b> optimisée pour un carburant à haut indice d\'octane (SP98 <b>ou E85</b>) : plus de couple.', warn: 'À utiliser avec du 98 ou de l\'E85 — jamais du 95 (risque de cliquetis).' },
     en: { info: '<b>Ignition advance</b> curve optimised for high-octane fuel (98 <b>or E85</b>): more torque.', warn: 'Use with 98 or E85 — never 95 (knock risk).' },
   },
   'group:limiter': {
-    fr: { info: 'Relève le <b>régime maxi</b> (rupteur). Choisis le gain en tr/min.', warn: 'Reste dans les limites mécaniques de ton moteur.' },
-    en: { info: 'Raises the <b>rev limit</b>. Pick the gain in rpm.', warn: 'Stay within your engine\'s mechanical limits.' },
+    fr: { info: 'Relève le <b>régime maxi</b> (rupteur). Choisis le gain en tr/min.', warn: 'Reste dans les limites mécaniques de ton moteur. Sur les moteurs <b>3.0L (B30)</b>, décaler le régime maxi est <b>déconseillé</b> : les harmoniques peuvent desserrer l\'écrou de pompe à huile.' },
+    en: { info: 'Raises the <b>rev limit</b>. Pick the gain in rpm.', warn: 'Stay within your engine\'s mechanical limits. On <b>3.0L (B30)</b> engines, raising the rev limit is <b>not advised</b>: harmonics can loosen the oil-pump nut.' },
   },
   fuel_hardcut: {
-    fr: { info: 'Coupe sèche de l\'injection au rupteur (sensation plus brutale au limiteur).' },
-    en: { info: 'Hard fuel cut at the limiter (sharper feel at the rev limit).' },
+    fr: { info: 'Coupe sèche de l\'<b>injection (essence)</b> au rupteur : sensation plus brutale au limiteur. Disponible sur <b>toute lecture</b> (modification de calibration).' },
+    en: { info: 'Hard <b>fuel (injection)</b> cut at the limiter: sharper feel at the rev limit. Available on <b>any read</b> (calibration change).' },
   },
   hard_cut: {
     fr: { info: 'Coupe dure au limiteur, issue d\'un fichier de test.', warn: 'À valider sur banc / calculateur de test.' },
     en: { info: 'Hard cut at the limiter, from a test file.', warn: 'To be validated on a bench / test ECU.' },
   },
   ignition_cut: {
-    fr: { info: 'Patch de <b>coupure d\'allumage</b> au limiteur (léger effet bang). SW 430069.' },
-    en: { info: '<b>Ignition-cut</b> patch at the limiter (slight bang effect). SW 430069.' },
+    fr: { info: 'Patch de <b>coupure d\'allumage</b> au rupteur (léger effet bang), plus brutal que la coupe essence.', warn: 'C\'est un patch du <b>programme</b> : <b>lecture totale (complète) obligatoire</b>. SW 430069.' },
+    en: { info: '<b>Ignition-cut</b> patch at the limiter (slight bang effect), sharper than the fuel cut.', warn: 'This patches the <b>program</b>: a <b>full read</b> is required. SW 430069.' },
   },
   maf_load: {
     fr: { info: 'Enrichissement à pleine charge via le <b>débitmètre (MAF)</b>. B30 / SW 430069.' },
@@ -976,8 +978,8 @@ const HELP = {
     en: { info: 'Disables the <b>rear lambda sensors</b> (catalyst monitoring).', warn: 'Off-road / motorsport use only, not road-legal.' },
   },
   cat_heating_off: {
-    fr: { info: 'Désactive la <b>chauffe catalyseur</b> au démarrage.', warn: 'Usage hors route / compétition uniquement.' },
-    en: { info: 'Disables <b>catalyst heating</b> at start-up.', warn: 'Off-road / motorsport use only.' },
+    fr: { info: 'Désactive la <b>chauffe catalyseur</b> au démarrage : <b>meilleur fonctionnement à froid</b> du moteur (moins de sur-richesse et de retard d\'allumage destinés à chauffer les catas), au <b>détriment de l\'efficacité des catalyseurs à froid</b>.', warn: 'Usage hors route / compétition uniquement.' },
+    en: { info: 'Disables <b>catalyst heating</b> at start-up: <b>smoother cold running</b> (less over-fuelling and ignition retard used to heat the cats), at the <b>expense of catalyst efficiency when cold</b>.', warn: 'Off-road / motorsport use only.' },
   },
 };
 const helpOf = (key) => { const h = HELP[key]; return h ? (h[window.AJM.lang] || h.fr) : null; };
