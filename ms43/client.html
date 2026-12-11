@@ -379,6 +379,7 @@ window.AJM = (function () {
       code_ph: 'MS43-XXXX-XXXX', code_check: 'Vérifier', code_checking: 'vérification…',
       code_free: function (t) { return 'Code ' + t + ' valide — il sera lié à ce calculateur au premier téléchargement.'; },
       code_bound: function (t, v, s, e) { return 'Code ' + t + ' valide, lié au calculateur VIN ' + v + ' (SW ' + s + ', ' + e + ').'; },
+      code_other: function (t, v, s, e) { return 'Ce code ' + t + ' est lié à un autre calculateur (VIN ' + v + ', SW ' + s + ', ' + e + ')&nbsp;: il ne sert pas pour ce fichier. Pour cette voiture, il faut un nouveau code.'; },
       code_revoked: 'Ce code a été désactivé. Contacte AJM.',
       code_need: 'Entre ton code d\'accès pour télécharger le fichier.',
       code_linked: function (v, s, e) { return 'Ton code est lié à ce calculateur (VIN ' + v + ', SW ' + s + ', ' + e + ') : tu peux revenir refaire tes choix avec le même code.'; },
@@ -568,6 +569,7 @@ window.AJM = (function () {
       code_ph: 'MS43-XXXX-XXXX', code_check: 'Check', code_checking: 'checking…',
       code_free: function (t) { return t + ' code valid — it will be linked to this ECU on the first download.'; },
       code_bound: function (t, v, s, e) { return t + ' code valid, linked to ECU VIN ' + v + ' (SW ' + s + ', ' + e + ').'; },
+      code_other: function (t, v, s, e) { return 'This ' + t + ' code is linked to another ECU (VIN ' + v + ', SW ' + s + ', ' + e + '): it cannot be used for this file. This car needs a new code.'; },
       code_revoked: 'This code has been disabled. Contact AJM.',
       code_need: 'Enter your access code to download the file.',
       code_linked: function (v, s, e) { return 'Your code is linked to this ECU (VIN ' + v + ', SW ' + s + ', ' + e + '): you can come back and change your choices with the same code.'; },
@@ -1095,6 +1097,7 @@ function renderVin() {
   const need = codeAccess() && known && fileVin && !fileVin.vin;
   $('vinField').classList.toggle('hidden', !need);
   if (need) $('vinHint').innerHTML = fileVin.partial ? T('vin_hint_partial', esc(fileVin.partial)) : T('vin_hint');
+  if (typeof renderCodeStatus === 'function') renderCodeStatus(); // nouveau fichier : le code va-t-il avec cette voiture ?
 }
 const cleanCode = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
 const cleanVin = (s) => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -1110,14 +1113,35 @@ async function checkCode() {
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { st.innerHTML = badge(esc(d.error || ('HTTP ' + r.status)), 'err'); return; }
     if (d.revoked) { st.innerHTML = badge(T('code_revoked'), 'err'); return; }
-    st.innerHTML = badge(d.bound ? T('code_bound', esc(d.typeLabel), esc(d.bound.vin), esc(d.bound.sw), esc(d.bound.engine)) : T('code_free', esc(d.typeLabel)), 'ok');
     try { localStorage.setItem('ms43_code', d.code); } catch {}
     $('codeInput').value = d.code;
     codeInfo = d;
+    renderCodeStatus();
   } catch { st.innerHTML = badge(T('gate_net'), 'err'); }
   finally { renderBuy(); }
 }
+// Le code verifie est-il lie a un AUTRE calculateur que le fichier charge ? (VIN, SW, base moteur)
+function codeOtherCar() {
+  const b = codeInfo && codeInfo.bound;
+  if (!b || !sw || sw.status !== 'known') return false;
+  const vinNow = (fileVin && fileVin.vin) || cleanVin($('vinInput').value);
+  const vinEndB = String(b.vin || '').replace(/[^A-Z0-9]/g, '');
+  if (vinNow && vinEndB && !vinNow.endsWith(vinEndB)) return true;
+  if (b.sw && sw.software && String(b.sw) !== String(sw.software)) return true;
+  const eng = $('engineSel').value;
+  return !!(eng && b.engine && eng !== b.engine);
+}
+// Statut du code : recalcule a chaque fichier / base moteur / VIN saisi (pas seulement au clic "Verifier").
+function renderCodeStatus() {
+  const d = codeInfo, st = $('codeStatus');
+  if (!d) return;
+  if (d.revoked) { st.innerHTML = badge(T('code_revoked'), 'err'); return; }
+  if (codeOtherCar()) { st.innerHTML = badge(T('code_other', esc(d.typeLabel), esc(d.bound.vin), esc(d.bound.sw), esc(d.bound.engine)), 'err'); return; }
+  st.innerHTML = badge(d.bound ? T('code_bound', esc(d.typeLabel), esc(d.bound.vin), esc(d.bound.sw), esc(d.bound.engine)) : T('code_free', esc(d.typeLabel)), 'ok');
+}
 $('codeCheck').addEventListener('click', checkCode);
+$('codeInput').addEventListener('input', () => { if (codeInfo && cleanCode($('codeInput').value) !== codeInfo.code) { codeInfo = null; $('codeStatus').innerHTML = ''; renderBuy(); } });
+$('vinInput').addEventListener('input', () => { renderCodeStatus(); renderBuy(); });
 $('codeInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); checkCode(); } });
 $('codeInput').addEventListener('change', checkCode);
 
@@ -1161,8 +1185,10 @@ function renderBuy() {
   const mf = wantsMf(), canMf = mf && !!shop.multifuel;
   // Multifuel active avec un code deja saisi mais pas encore verifie : on le verifie une fois (mise a niveau possible ?)
   if (canMf && !codeInfo && !mfAutoChecked && cleanCode($('codeInput').value)) { mfAutoChecked = true; checkCode(); }
-  const hasMf = !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'multifuel');
-  const canUp = canMf && !!shop.upgrade && !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'standard');
+  renderCodeStatus();
+  const other = codeOtherCar(); // code d'une autre voiture : ni "deja Multifuel", ni mise a niveau pour ce fichier
+  const hasMf = !other && !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'multifuel');
+  const canUp = !other && canMf && !!shop.upgrade && !!(codeInfo && !codeInfo.revoked && codeInfo.type === 'standard');
   $('buyBtn').innerHTML = canMf ? T('buy_btn_mf', shop.multifuel) : T('buy_btn', shop.standard);
   $('upBtn').classList.toggle('hidden', !canUp);
   if (canUp) $('upBtn').innerHTML = T('buy_up', esc(codeInfo.code), shop.upgrade);
