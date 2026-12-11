@@ -899,6 +899,9 @@ const RDESC_EN = {
   'Releve le limiteur de regime de +300 tr/min (delta sur la valeur du fichier).': 'Raises the rev limit by +300 rpm (delta on the file\'s value).',
   "Coupe l'injection au limiteur (hard cut).": 'Cuts fuel injection at the rev limit (hard cut).',
   'Patch de coupe d allumage au limiteur. SW 430069 uniquement (tous moteurs).': 'Ignition cut patch at the rev limit. SW 430069 only (all engines).',
+  'Patch de coupe d allumage au limiteur. SW 430055 (tous moteurs).': 'Ignition cut patch at the rev limit. SW 430055 (all engines).',
+  'Patch de coupe d allumage au limiteur. SW 430056 (tous moteurs).': 'Ignition cut patch at the rev limit. SW 430056 (all engines).',
+  'Patch de coupe d allumage au limiteur. SW 430066 (tous moteurs).': 'Ignition cut patch at the rev limit. SW 430066 (all engines).',
   'Enrichissement a pleine charge via le debitmetre (MAF). SW 430069 / B30 uniquement.': 'Full-load enrichment via the MAF. SW 430069 / B30 only.',
   'Desactive les sondes lambda arriere (controle catalyseur). Usage hors route / competition.': 'Disables the rear lambda sensors (catalyst monitoring). Off-road / motorsport use.',
   'Desactive la chauffe du catalyseur au demarrage. Usage hors route / competition.': 'Disables catalyst heating at start-up. Off-road / motorsport use.',
@@ -950,8 +953,8 @@ const HELP = {
     en: { info: 'Hard cut at the limiter, from a test file.', warn: 'To be validated on a bench / test ECU.' },
   },
   ignition_cut: {
-    fr: { info: 'Patch de <b>coupure d\'allumage</b> au rupteur (léger effet bang), plus brutal que la coupe essence.', warn: 'C\'est un patch du <b>programme</b> : <b>lecture totale (complète) obligatoire</b>. SW 430069.' },
-    en: { info: '<b>Ignition-cut</b> patch at the limiter (slight bang effect), sharper than the fuel cut.', warn: 'This patches the <b>program</b>: a <b>full read</b> is required. SW 430069.' },
+    fr: { info: 'Patch de <b>coupure d\'allumage</b> au rupteur (léger effet bang), plus brutal que la coupe essence.', warn: 'C\'est un patch du <b>programme</b> : <b>lecture totale (complète) obligatoire</b>. SW 430055, 430056, 430066 et 430069.' },
+    en: { info: '<b>Ignition-cut</b> patch at the limiter (slight bang effect), sharper than the fuel cut.', warn: 'This patches the <b>program</b>: a <b>full read</b> is required. SW 430055, 430056, 430066 and 430069.' },
   },
   maf_load: {
     fr: { info: 'Enrichissement à pleine charge via le <b>débitmètre (MAF)</b>. B30 / SW 430069.' },
