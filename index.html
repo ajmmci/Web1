@@ -63,6 +63,45 @@
     .msband .feat a:hover { background: rgba(255,255,255,.2); }
     .msband .feat a.all { grid-column: 1 / -1; background: rgba(255,117,0,.9); text-align: center; }
     .msband .feat a.all:hover { background: var(--acc); }
+    /* v41 : photo E28 cadree sur la voiture */
+    .gal img.e28 { object-position: 50% 90%; }
+    /* v41 : Multifuel mis en avant */
+    .mf.mfhero { position: relative; margin-top: 22px; padding: 28px; gap: 32px; border: 1px solid rgba(110,160,255,.45); background: radial-gradient(120% 140% at 85% 20%, rgba(47,107,255,.35) 0%, transparent 55%), linear-gradient(135deg, #2a3b63 0%, #22304f 55%, #2b2a48 100%); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+    .mfhero .mftxt h3 { margin: 10px 0 8px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.2; }
+    .mfhero .mftxt h3 span { color: var(--acc); }
+    .mfhero .mftxt > p { color: #c9d3ea; font-size: .97rem; margin: 0; }
+    .mfhero .mfnew { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--acc); padding: 5px 12px; border-radius: 99px; }
+    .mfmaps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 14px; }
+    .mfmaps div { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 12px; font-weight: 700; font-size: .92rem; }
+    .mfmaps i { font-style: normal; flex: 0 0 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--acc2); color: #fff; font-size: .8rem; }
+    .mfhero .mfbtns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .mfhero .cta.ghost { background: rgba(255,255,255,.08); color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+    .mfhero .cta.ghost:hover { background: rgba(255,255,255,.18); }
+    .mfhero .mfprice { margin: 12px 0 0; font-size: .85rem; color: #c9d3ea; }
+    .mfhero .mfprice b { color: #fff; }
+    .mfhero .mfvid { flex-basis: 210px; box-shadow: 0 14px 44px rgba(47,107,255,.45), 0 0 0 1px rgba(140,180,255,.35); }
+    /* v41 : section Guides */
+    section.guides { background: linear-gradient(180deg, rgba(255,117,0,.07), transparent 70%); border-top: 1px solid rgba(255,117,0,.25); }
+    .gd { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .gcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .gcard:hover { transform: translateY(-3px); border-color: var(--acc); box-shadow: 0 14px 36px rgba(0,0,0,.35); }
+    .gthumb { position: relative; height: 190px; overflow: hidden; background: #e9edf3; }
+    .gthumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+    .gthumb.e85 { display: flex; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(90% 120% at 20% 10%, #ffd166 0%, transparent 60%), linear-gradient(135deg, #ff7500, #3a8f3a); }
+    .gthumb .gbig { font-size: 4.2rem; font-weight: 900; color: #fff; letter-spacing: .02em; text-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .gthumb .gemo { font-size: 3.6rem; }
+    .gbody { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
+    .gbody h3 { margin: 0; font-size: 1.2rem; }
+    .gbody p { margin: 0; color: var(--mut); font-size: .93rem; flex: 1; }
+    .gtag { align-self: flex-start; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--acc); }
+    .gcta { align-self: flex-start; margin-top: 6px; font-weight: 800; color: #fff; background: var(--acc); padding: 9px 16px; border-radius: 10px; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .mf.mfhero { flex-direction: column; align-items: stretch; padding: 20px; gap: 18px; }
+      .mfhero .mfvid { flex-basis: auto; width: 46%; align-self: center; }
+      .mfmaps { grid-template-columns: 1fr; }
+      .gd { grid-template-columns: 1fr; }
+      .gthumb { height: 150px; }
+    }
   </style>
   <script src="lang.js"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
@@ -158,7 +197,7 @@
       </div>
 
       <div class="card">
-        <div class="ic">🔓</div><h3 data-i18n="ms_t">ECU MS42/MS43/MS45 ImmoOff</h3>
+        <div class="ic"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="9" y="4" width="14" height="6" rx="1.5" fill="#fff"/><g stroke="#ff8a2a" stroke-width="1.3" stroke-linecap="round"><path d="M12 6.2v2"/><path d="M14.7 6.2v2"/><path d="M17.3 6.2v2"/><path d="M20 6.2v2"/></g><rect x="1.5" y="13" width="3" height="5" rx="1" fill="#fff"/><rect x="27.5" y="13" width="3" height="5" rx="1" fill="#fff"/><rect x="3.5" y="9.5" width="25" height="17" rx="2.5" fill="#fff"/><rect x="10" y="13.5" width="12" height="9" rx="1.5" fill="none" stroke="#ff8a2a" stroke-width="1.6"/><g stroke="#ff8a2a" stroke-width="1.2" stroke-linecap="round"><path d="M13 13.5v-1.6"/><path d="M16 13.5v-1.6"/><path d="M19 13.5v-1.6"/><path d="M13 22.5v1.6"/><path d="M16 22.5v1.6"/><path d="M19 22.5v1.6"/></g><rect x="13.5" y="16.3" width="5" height="3.4" rx=".6" fill="#ff8a2a"/></svg></div><h3 data-i18n="ms_t">ECU MS42/MS43/MS45 ImmoOff</h3>
         <p data-i18n="ms_p">Injecteurs, hardcut et E85.</p>
         <span class="price" data-i18n="ms_price">200 €</span>
         <details class="more">
@@ -186,7 +225,7 @@
       </div>
 
       <div class="card">
-        <div class="ic">🔌</div><h3 data-i18n="inst_t">Installation ECU programmable</h3>
+        <div class="ic"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="2" y="7" width="22" height="18" rx="2.5" fill="#fff"/><rect x="6" y="11" width="10" height="10" rx="1.5" fill="none" stroke="#ff8a2a" stroke-width="1.6"/><rect x="8.5" y="13.5" width="5" height="5" rx=".6" fill="#ff8a2a"/><path d="M24 16h2.5" stroke="#fff" stroke-width="2.4"/><rect x="26" y="12.5" width="5" height="7" rx="1" fill="#fff"/><rect x="27.3" y="14" width="2.4" height="4" rx=".4" fill="#ff8a2a"/><g fill="#ff8a2a"><rect x="18.5" y="11" width="3" height="2" rx=".5"/><rect x="18.5" y="15" width="3" height="2" rx=".5"/><rect x="18.5" y="19" width="3" height="2" rx=".5"/></g></svg></div><h3 data-i18n="inst_t">Installation ECU programmable</h3>
         <p data-i18n="inst_p">Câblage, intégration et mise en route.</p>
         <span class="price" data-i18n="on_quote">sur devis</span>
       </div>
@@ -232,15 +271,64 @@
       </div>
     </div>
 
-    <div class="mf">
+    <div class="mf mfhero" id="multifuel">
       <div class="mftxt">
-        <div class="mfhead"><b data-i18n="mf_t">Multifuel</b><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="en">✅ Available with cruise control</span><span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span></div>
-        <p data-i18n="mf_p">3 cartographies au choix, commutables : par exemple <b>éthanol hiver</b>, <b>éthanol été</b> et <b>sans-plomb 98</b>.</p>
+        <span class="mfnew" data-only="fr">⭐ Nouveau</span><span class="mfnew" data-only="en">⭐ New</span>
+        <h3 data-only="fr">Multifuel : <span>3 cartes</span> dans un seul calculateur</h3>
+        <h3 data-only="en">Multifuel: <span>3 maps</span> in a single ECU</h3>
+        <p data-only="fr">Passez de l'<b>E85</b> au <b>SP98</b> en quelques secondes, <b>avec les boutons du régulateur de vitesse</b> : ni ordinateur ni câble. La carte active s'affiche au compte-tours.</p>
+        <p data-only="en">Switch from <b>E85</b> to <b>98 unleaded</b> in seconds <b>using the cruise control buttons</b>: no laptop, no cable. The active map is shown on the rev counter.</p>
+        <div class="mfmaps">
+          <div><i>1</i><span data-only="fr">❄️ Éthanol hiver</span><span data-only="en">❄️ Winter ethanol</span></div>
+          <div><i>2</i><span data-only="fr">☀️ Éthanol été</span><span data-only="en">☀️ Summer ethanol</span></div>
+          <div><i>3</i><span data-only="fr">⛽ Sans-plomb 98</span><span data-only="en">⛽ 98 unleaded</span></div>
+        </div>
+        <div class="mfhead"><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="en">✅ Available with cruise control</span><span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span></div>
+        <div class="mfbtns">
+          <a class="cta" href="ms43/" target="_blank" rel="noopener"><span data-only="fr">Configurer mon Multifuel →</span><span data-only="en">Set up my Multifuel →</span></a>
+          <a class="cta ghost" href="reprogrammation-ms43/#multifuel"><span data-only="fr">Comment ça marche ?</span><span data-only="en">How does it work?</span></a>
+        </div>
+        <p class="mfprice" data-only="fr">Code Multifuel <b>90 €</b> par calculateur · <b>70 €</b> si vous avez déjà un code à 20 €.</p>
+        <p class="mfprice" data-only="en">Multifuel code <b>€90</b> per ECU · <b>€70</b> if you already have a €20 code.</p>
       </div>
       <button class="mfvid" type="button" id="mfvid" aria-label="Démo multifuel">
         <video src="videos/demo-multifuel.mp4" poster="videos/demo-multifuel.jpg" muted loop playsinline preload="metadata"></video>
         <span class="play">▶</span><span class="lbl" data-i18n="mf_lbl">Démo multifuel</span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Guides (v41) ================= -->
+<section class="s guides" id="guides">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Nos <span>guides</span> gratuits</h2>
+      <h2 data-only="en">Our free <span>guides</span></h2>
+      <p data-only="fr">Tout ce qu'il faut savoir avant de reprogrammer votre MS43, expliqué pas à pas.</p>
+      <p data-only="en">Everything you need to know before remapping your MS43, step by step.</p>
+    </div></div>
+    <div class="gd">
+      <a class="gcard" href="guide-e85-bmw-m54/">
+        <div class="gthumb e85"><span class="gbig">E85</span><span class="gemo">🌽</span></div>
+        <div class="gbody">
+          <span class="gtag" data-only="fr">Guide</span><span class="gtag" data-only="en">Guide</span>
+          <h3 data-only="fr">Rouler à l'E85 avec une BMW M54 (MS43)</h3><h3 data-only="en">Running E85 on a BMW M54 (MS43)</h3>
+          <p data-only="fr">Quel enrichissement choisir, lecture des corrections de richesse, démarrage à froid, hiver, pompe et injecteurs.</p>
+          <p data-only="en">Which enrichment to choose, reading fuel trims, cold starts, winter, pump and injectors.</p>
+          <span class="gcta" data-only="fr">Lire le guide →</span><span class="gcta" data-only="en">Read the guide →</span>
+        </div>
+      </a>
+      <a class="gcard" href="tuto-lire-ecrire-ms43/">
+        <div class="gthumb"><img src="tuto-lire-ecrire-ms43/img/ms4x-menu.png" alt="MS4x Flasher" loading="lazy" /></div>
+        <div class="gbody">
+          <span class="gtag" data-only="fr">Tuto en images</span><span class="gtag" data-only="en">Illustrated how-to</span>
+          <h3 data-only="fr">Lire et écrire un MS43 avec MS4x Flasher</h3><h3 data-only="en">Read and write an MS43 with MS4x Flasher</h3>
+          <p data-only="fr">Câble K+DCAN, lecture complète, sauvegarde du fichier d'origine, écriture, codes défauts et adaptations.</p>
+          <p data-only="en">K+DCAN cable, full read, backing up the stock file, writing, fault codes and adaptations.</p>
+          <span class="gcta" data-only="fr">Lire le tuto →</span><span class="gcta" data-only="en">Read the how-to →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -277,7 +365,7 @@
       <a class="cta ghost" href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">📷 @ajm_tune</a>
     </div>
     <div class="gal">
-      <img src="photos/bmw-1.webp" alt="BMW préparée par AJM Tune" loading="lazy" />
+      <img class="e28" src="photos/bmw-1.webp" alt="BMW E28 préparée par AJM Tune" loading="lazy" />
       <img src="photos/mx5-1.webp" alt="Mazda MX-5 préparée par AJM Tune" loading="lazy" />
       <img src="photos/bmw-2.webp" alt="BMW préparée par AJM Tune" loading="lazy" />
     </div>
