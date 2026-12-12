@@ -47,6 +47,23 @@
   }
   </script>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* v40 : acces plus visibles a la page Reprogrammation MS43 */
+    nav.main a.rp { color: #fff; border: 1px solid rgba(255,117,0,.7); }
+    nav.main a.rp:hover { background: rgba(255,117,0,.15); }
+    nav.main a.rp, nav.main a.ms { white-space: nowrap; }
+    @media (max-width: 1000px) { nav.main a[href="#cgv"] { display: none; } }
+    @media (min-width: 761px) and (max-width: 900px) { .brand small { display: none; } .brand span { white-space: nowrap; } }
+    .mscard .mslink { display: block; margin-top: 12px; font-size: .9rem; font-weight: 700; color: #ffb27a; text-decoration: underline; text-underline-offset: 3px; }
+    .msband .bandbtns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .msband .cta.bandghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.85); }
+    .msband .cta.bandghost:hover { background: rgba(255,255,255,.22); }
+    .msband .bandsub { display: inline-block; margin: 12px 0 0 4px; font-size: .88rem; color: #dbe8ff; text-decoration: underline; text-underline-offset: 3px; }
+    .msband .feat a { display: block; background: rgba(255,255,255,.1); border-radius: 12px; padding: 12px; font-size: .9rem; font-weight: 600; color: #fff; transition: background .2s; }
+    .msband .feat a:hover { background: rgba(255,255,255,.2); }
+    .msband .feat a.all { grid-column: 1 / -1; background: rgba(255,117,0,.9); text-align: center; }
+    .msband .feat a.all:hover { background: var(--acc); }
+  </style>
   <script src="lang.js"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
   <script src="index.js" defer></script>
@@ -63,6 +80,7 @@
       <a href="#tools" class="tl" data-i18n="nav_tools">Tools</a>
       <a href="#devis" data-i18n="nav_devis">Devis</a>
       <a href="#cgv" data-i18n="nav_cgv">CGV</a>
+      <a href="reprogrammation-ms43/" class="rp"><span data-only="fr">Reprog MS43</span><span data-only="en">MS43 remap</span></a>
       <a href="#ms43" class="ms" data-i18n="nav_ms43">Outil MS43</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
@@ -73,6 +91,7 @@
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
     <a href="#services" data-i18n="nav_services">Prestations</a>
+    <a href="reprogrammation-ms43/"><span data-only="fr">Reprogrammation MS43 : les modifications</span><span data-only="en">MS43 remapping: all modifications</span></a>
     <a href="#ms43" data-i18n="nav_ms43">Outil MS43</a>
     <a href="#tools" data-i18n="nav_tools">Tools</a>
     <a href="#realisations" data-i18n="nav_real">Réalisations</a>
@@ -93,7 +112,7 @@
       <p class="lead" data-i18n="hero_lead">Réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.</p>
       <div class="btns">
         <a class="cta" href="#devis" data-i18n="hero_cta">Demander un devis</a>
-        <a class="cta ghost" href="#ms43" data-i18n="hero_cta2">Outil MS43 en ligne</a>
+        <a class="cta ghost" href="reprogrammation-ms43/"><span data-only="fr">Reprogrammation MS43 →</span><span data-only="en">MS43 remapping →</span></a>
       </div>
     </div>
     <aside class="mscard">
@@ -105,6 +124,7 @@
         <li data-i18n="ms_s3">Téléchargez le fichier prêt à flasher</li>
       </ol>
       <a class="cta blue" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+      <a class="mslink" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir toutes les modifications disponibles →</span><span data-only="en">See all available modifications →</span></a>
       <div class="pc" data-i18n="ms_pc">💻 Conçu pour être utilisé sur ordinateur</div>
     </aside>
   </div>
@@ -162,7 +182,7 @@
         <div class="ic">💻</div><h3 data-i18n="ms43_t">Tuning Tool MS43</h3>
         <p data-i18n="ms43_p">Préparez vous-même votre fichier en ligne : hardcut, E85, avance, VANOS, limiteur.</p>
         <span class="price" data-i18n="ms43_price">en ligne</span>
-        <a class="cardlink" href="reprogrammation-ms43/" data-i18n="ms43_link">Découvrir l'outil →</a>
+        <a class="cardlink" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir les modifications disponibles →</span><span data-only="en">See the available modifications →</span></a>
       </div>
 
       <div class="card">
@@ -195,16 +215,20 @@
         <span class="tag tag-light" data-i18n="ms_tag">Tuning Tool</span>
         <h2 data-i18n="ms_h">Outil MS43 en ligne</h2>
         <p data-i18n="band_p">Importez la lecture d'origine de votre MS43, cochez les modifications voulues et récupérez votre fichier. AJM reçoit votre demande automatiquement.</p>
-        <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
-        <a class="cardlink" href="reprogrammation-ms43/" style="display:inline-block;margin:12px 0 0 6px;color:#fff;text-decoration:underline"><span data-only="fr">Véhicules compatibles, options, tarif et FAQ →</span><span data-only="en">Compatible vehicles, options, price and FAQ →</span></a>
+        <div class="bandbtns">
+          <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+          <a class="cta bandghost" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir les modifications disponibles</span><span data-only="en">See the available modifications</span></a>
+        </div>
+        <a class="bandsub" href="reprogrammation-ms43/"><span data-only="fr">Véhicules compatibles, tarif et FAQ →</span><span data-only="en">Compatible vehicles, price and FAQ →</span></a>
         <div class="pcnote" data-i18n="band_pc">💻 À utiliser de préférence sur ordinateur (import du fichier .bin)</div>
         <p class="bandnote" data-i18n="band_note">L'ImmoOff reste une prestation à part.</p>
       </div>
       <div class="feat">
-        <div data-i18n="f1">🔥 Hardcut / limiteur</div>
-        <div data-i18n="f2">🌽 E85</div>
-        <div data-i18n="f3">⏱️ Avance &amp; VANOS</div>
-        <div data-i18n="f4">❄️ Démarrage à froid</div>
+        <a href="reprogrammation-ms43/#modifications" data-i18n="f1">🔥 Hardcut / limiteur</a>
+        <a href="reprogrammation-ms43/#modifications" data-i18n="f2">🌽 E85</a>
+        <a href="reprogrammation-ms43/#modifications" data-i18n="f3">⏱️ Avance &amp; VANOS</a>
+        <a href="reprogrammation-ms43/#modifications" data-i18n="f4">❄️ Démarrage à froid</a>
+        <a class="all" href="reprogrammation-ms43/#modifications"><span data-only="fr">+ Multifuel, freinage pied gauche, pop &amp; bang… voir tout →</span><span data-only="en">+ Multifuel, left-foot braking, pop &amp; bang… see all →</span></a>
       </div>
     </div>
 
@@ -883,7 +907,7 @@
   <a href="#top" data-spy="top"><span class="e">🏠</span><span data-i18n="tab_home">Accueil</span></a>
   <a href="#services" data-spy="services"><span class="e">💻</span><span data-i18n="tab_svc">Services</span></a>
   <a class="mid" href="#devis" data-spy="devis"><span class="e">✉️</span><span data-i18n="tab_devis">Devis</span></a>
-  <a href="#ms43" data-spy="ms43"><span class="e">⚡</span><span>MS43</span></a>
+  <a href="reprogrammation-ms43/"><span class="e">⚡</span><span>MS43</span></a>
   <a href="#tools" data-spy="tools"><span class="e">🛠️</span><span>Tools</span></a>
 </nav>
 
