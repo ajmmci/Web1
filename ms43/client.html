@@ -893,6 +893,7 @@ const RNAME_EN = {
   'Ralenti haut': 'High idle',
   'Pedale lineaire': 'Linear throttle',
   'Thermostat 90 C': 'Thermostat 90 °C',
+  'Freinage pied gauche': 'Left-foot braking',
   'Limiteur +50 tr/min': 'Rev limit +50 rpm',
   'Limiteur +100 tr/min': 'Rev limit +100 rpm',
   'Limiteur +200 tr/min': 'Rev limit +200 rpm',
@@ -913,6 +914,7 @@ const RDESC_EN = {
   'Augmente le regime de ralenti.': 'Raises the idle speed.',
   'Reponse lineaire de la pedale d accelerateur.': 'Linear accelerator pedal response.',
   'Abaisse la consigne de temperature du thermostat electrique a 90 C.': 'Lowers the electric thermostat temperature target to 90 °C.',
+  'Desactive la plausibilite pedale accelerateur / frein : on peut freiner et accelerer en meme temps sans que le calculateur coupe les gaz.': 'Disables the accelerator / brake pedal plausibility check: you can brake and accelerate at the same time without the ECU cutting the throttle.',
   'Releve le limiteur de regime de +50 tr/min (delta sur la valeur du fichier).': 'Raises the rev limit by +50 rpm (delta on the file\'s value).',
   'Releve le limiteur de regime de +100 tr/min (delta sur la valeur du fichier).': 'Raises the rev limit by +100 rpm (delta on the file\'s value).',
   'Releve le limiteur de regime de +200 tr/min (delta sur la valeur du fichier).': 'Raises the rev limit by +200 rpm (delta on the file\'s value).',
@@ -996,6 +998,12 @@ const HELP = {
   thermostat_90: {
     fr: { info: 'Abaisse la consigne du thermostat électrique à <b>90 °C</b> (moteur un peu plus froid).' },
     en: { info: 'Lowers the electric thermostat target to <b>90 °C</b> (slightly cooler engine).' },
+  },
+  frein_pied_gauche: {
+    fr: { info: '<b>Freinage pied gauche</b> : d\'origine, si tu freines en gardant l\'accélérateur enfoncé, le calculateur juge les pédales « non plausibles » et <b>coupe les gaz</b>. Cette option désactive ce contrôle : tu peux <b>freiner et accélérer en même temps</b> (pilotage, maintien du régime en entrée de virage). Disponible sur <b>toute lecture</b> (modification de calibration).',
+          warn: 'Supprime une <b>sécurité</b> d\'origine (pédale d\'accélérateur bloquée = le frein ne coupe plus les gaz). Usage piste / pilotage averti. Contacteur de frein et pédale en bon état indispensables.' },
+    en: { info: '<b>Left-foot braking</b>: from the factory, if you brake while keeping the throttle pressed, the ECU flags the pedals as "implausible" and <b>cuts the throttle</b>. This option disables that check: you can <b>brake and accelerate at the same time</b> (track driving, keeping the revs up into a corner). Available on <b>any read</b> (calibration change).',
+          warn: 'Removes a stock <b>safety</b> (stuck throttle pedal = the brake no longer cuts the throttle). Track / experienced drivers. Brake switch and pedal must be in good order.' },
   },
   o2_rear_off: {
     fr: { info: 'Désactive les <b>sondes lambda arrière</b> (contrôle catalyseur).', warn: 'Usage hors route / compétition uniquement, non homologué route.' },
@@ -1406,7 +1414,7 @@ const CAT_OF = {
   fuel_hardcut: 'rpm', hard_cut: 'rpm', ignition_cut: 'rpm', limiter_100rpm: 'rpm',
   aa_98: 'fuel', e85_coldstart_idle: 'fuel', maf_load: 'fuel', vanos_ae: 'fuel',
   e85_21: 'fuel', e85_25: 'fuel', e85_29: 'fuel', coldstart: 'fuel', richesse: 'fuel',
-  idle_haut: 'misc', pedale_lineaire: 'misc', thermostat_90: 'misc',
+  idle_haut: 'misc', pedale_lineaire: 'misc', thermostat_90: 'misc', frein_pied_gauche: 'misc',
   o2_rear_off: 'depol', o2_rear_off_56: 'depol', cat_heating_off: 'depol',
 };
 const GROUP_CAT = { oil_mil: 'misc' }; // categorie d'un groupe (ses membres n'ont pas forcement d'entree CAT_OF)
@@ -1422,7 +1430,7 @@ const TAG_OF = {
   e85_coldstart_idle: 'E85', fuel_hardcut: 'Hardcut', hard_cut: 'Hardcut',
   aa_98: 'AA98', vanos_ae: 'VANOS', idle_haut: 'RalentiHaut', pedale_lineaire: 'PedaleLin',
   coldstart: 'Coldstart', richesse: 'RichessePC', e85_21: 'E85-21', e85_25: 'E85-25', e85_29: 'E85-29',
-  thermostat_90: 'Thermo90', ignition_cut: 'IgnCut', maf_load: 'MAFload',
+  thermostat_90: 'Thermo90', frein_pied_gauche: 'PiedGauche', ignition_cut: 'IgnCut', maf_load: 'MAFload',
   o2_rear_off: 'O2off', o2_rear_off_56: 'O2off', cat_heating_off: 'CatHeatOff',
 };
 function tagOf(r) {
