@@ -181,12 +181,12 @@
       <h2 data-only="en">An MS43 service <span>made by enthusiasts</span></h2>
     </div></div>
     <div class="prose" data-only="fr">
-      <p>Le <strong>Siemens MS43</strong> est le calculateur moteur des BMW six cylindres <strong>M54</strong> du début des années 2000. AJM Tune, atelier de calibration moteur près de <strong>Valence (Drôme)</strong>, travaille sur ces calculateurs au banc et sur piste : swaps, passages à l'<strong>éthanol E85</strong>, réglages de rupteur…</p>
+      <p>Le <strong>Siemens MS43</strong> est le calculateur moteur des BMW six cylindres <strong>M54</strong> du début des années 2000 : un moteur très apprécié pour les <strong>swaps</strong>, le passage à l'<strong>éthanol E85</strong> ou la <strong>piste</strong>.</p>
       <p>Avec l'<strong>outil MS43 en ligne</strong>, vous profitez de ces mêmes calibrations sans vous déplacer. Vous importez la lecture d'origine de votre calculateur, l'outil reconnaît automatiquement la <strong>version logicielle</strong> et le <strong>moteur</strong>, vous cochez les modifications voulues et vous téléchargez un fichier dont la <strong>somme de contrôle</strong> est corrigée, prêt à être écrit dans le calculateur.</p>
       <p>Pas de cartographie « générique » trouvée sur internet : chaque option est préparée par AJM Tune spécifiquement pour le MS43.</p>
     </div>
     <div class="prose" data-only="en">
-      <p>The <strong>Siemens MS43</strong> is the engine ECU of BMW's early-2000s <strong>M54</strong> straight-six. AJM Tune, an engine calibration workshop near <strong>Valence (Drôme, France)</strong>, works on these ECUs on the dyno and on track: engine swaps, <strong>E85 ethanol</strong> conversions, rev limiter settings…</p>
+      <p>The <strong>Siemens MS43</strong> is the engine ECU of BMW's early-2000s <strong>M54</strong> straight-six: an engine much loved for <strong>swaps</strong>, <strong>E85 ethanol</strong> conversions and <strong>track</strong> use.</p>
       <p>With the <strong>online MS43 tool</strong> you get the same calibrations without travelling. Upload the stock read of your ECU, the tool automatically detects the <strong>software version</strong> and the <strong>engine</strong>, tick the modifications you want and download a file with a corrected <strong>checksum</strong>, ready to be written to the ECU.</p>
       <p>No "generic" map found on the internet: every option is prepared by AJM Tune specifically for the MS43.</p>
     </div>
@@ -406,8 +406,29 @@
   </div>
 </section>
 
+<!-- ================= Guides ================= -->
+<section class="s alt" id="guides">
+  <div class="wrap">
+    <div class="sh"><div>
+      <h2 data-only="fr">Nos <span>guides</span></h2>
+      <h2 data-only="en">Our <span>guides</span></h2>
+    </div></div>
+    <div class="grid g3">
+      <a class="card" href="../guide-e85-bmw-m54/"><div class="ic">🌽</div>
+        <h3 data-only="fr">Rouler à l'E85 avec une BMW M54</h3><h3 data-only="en">Running E85 on a BMW M54</h3>
+        <p data-only="fr">Quel enrichissement choisir, démarrage à froid, hiver, pompe et injecteurs.</p>
+        <p data-only="en">Which enrichment, cold starts, winter, pump and injectors.</p>
+        <span class="cardlink" data-only="fr">Lire le guide →</span><span class="cardlink" data-only="en">Read the guide →</span></a>
+      <a class="card" href="../tuto-lire-ecrire-ms43/"><div class="ic">🔌</div>
+        <h3 data-only="fr">Lire et écrire un MS43 avec MS4x Flasher</h3><h3 data-only="en">Read and write an MS43 with MS4x Flasher</h3>
+        <p data-only="fr">Matériel, lecture complète, sauvegarde du fichier d'origine, écriture pas à pas.</p>
+        <p data-only="en">Hardware, full read, backing up the stock file, step-by-step writing.</p>
+        <span class="cardlink" data-only="fr">Lire le tuto →</span><span class="cardlink" data-only="en">Read the how-to →</span></a>
+    </div>
+  </div>
+</section>
 <!-- ================= FAQ ================= -->
-<section class="s alt" id="faq">
+<section class="s" id="faq">
   <div class="wrap">
     <div class="sh"><div>
       <h2 data-only="fr">Questions <span>fréquentes</span></h2>
@@ -416,17 +437,17 @@
     <div class="accs" data-only="fr">
       <details class="acc"><summary>Comment savoir si ma BMW a un calculateur MS43 ?</summary><div class="accb"><p>Le Siemens MS43 équipe les moteurs six cylindres M54 (2.2, 2.5 et 3.0) : BMW Série 3 E46, Série 5 E39, X5 E53 3.0i et Z3. L'étiquette du calculateur indique « Siemens MS43 ». L'outil vérifie aussi automatiquement votre fichier : taille de 512 Ko, version logicielle et moteur.</p></div></details>
       <details class="acc"><summary>Combien coûte le service MS43 ?</summary><div class="accb"><p>20 € par calculateur, ou 90 € avec le Multifuel (passage d'un code existant en Multifuel : 70 €). Le code d'accès est lié au VIN de votre véhicule au premier téléchargement ; vous pouvez ensuite refaire vos choix et re-télécharger autant de fichiers que vous voulez pour ce calculateur.</p></div></details>
-      <details class="acc"><summary>Quel matériel faut-il pour lire et écrire le calculateur ?</summary><div class="accb"><p>Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur.</p></div></details>
+      <details class="acc"><summary>Quel matériel faut-il pour lire et écrire le calculateur ?</summary><div class="accb"><p>Un câble K+DCAN (OBD) et un logiciel de lecture/écriture MS43, par exemple MS4x Flasher (gratuit, ms4x.net). Le service MS43 prépare le fichier ; c'est vous qui le flashez dans le calculateur. <a href="../tuto-lire-ecrire-ms43/" style="color:var(--acc)">Voir le tuto pas à pas</a>.</p></div></details>
       <details class="acc"><summary>Quelle différence entre lecture complète et lecture partielle ?</summary><div class="accb"><p>Une lecture complète contient le programme et la calibration du calculateur. Certains outils ne lisent que la calibration (lecture partielle) : les modifications de cartographie fonctionnent, mais les options qui modifient le programme (ex. hardcut allumage) demandent une lecture complète.</p></div></details>
-      <details class="acc"><summary>Puis-je rouler à l'E85 avec un MS43 ?</summary><div class="accb"><p>Oui : l'outil propose trois niveaux d'enrichissement E85 et un démarrage à froid adapté. Le MS43 n'est pas flex-fuel : choisissez le niveau selon le carburant réellement dans le réservoir, et vérifiez que pompe et injecteurs suivent.</p></div></details>
+      <details class="acc"><summary>Puis-je rouler à l'E85 avec un MS43 ?</summary><div class="accb"><p>Oui : l'outil propose trois niveaux d'enrichissement E85 et un démarrage à froid adapté. Le MS43 n'est pas flex-fuel : choisissez le niveau selon le carburant réellement dans le réservoir, et vérifiez que pompe et injecteurs suivent. <a href="../guide-e85-bmw-m54/" style="color:var(--acc)">Voir le guide E85</a>.</p></div></details>
       <details class="acc"><summary>L'antidémarrage (EWS) peut-il être supprimé avec l'outil ?</summary><div class="accb"><p>Non, l'outil en ligne ne touche pas à l'antidémarrage. La désactivation de l'immobiliseur pour un swap moteur est une prestation à part, réalisée par AJM Tune.</p></div></details>
     </div>
     <div class="accs" data-only="en">
       <details class="acc"><summary>How do I know if my BMW has an MS43 ECU?</summary><div class="accb"><p>The Siemens MS43 is fitted to M54 straight-six engines (2.2, 2.5 and 3.0): BMW 3 Series E46, 5 Series E39, X5 E53 3.0i and Z3. The ECU label reads "Siemens MS43". The tool also checks your file automatically: 512 KB size, software version and engine.</p></div></details>
       <details class="acc"><summary>How much does the MS43 service cost?</summary><div class="accb"><p>€20 per ECU, or €90 with Multifuel (upgrading an existing code to Multifuel: €70). The access code is linked to your vehicle's VIN on the first download; you can then change your choices and re-download as many files as you like for that ECU.</p></div></details>
-      <details class="acc"><summary>What hardware do I need to read and write the ECU?</summary><div class="accb"><p>A K+DCAN (OBD) cable and MS43 read/write software, for example MS4x Flasher (free, ms4x.net). The MS43 service prepares the file; you flash it to the ECU yourself.</p></div></details>
+      <details class="acc"><summary>What hardware do I need to read and write the ECU?</summary><div class="accb"><p>A K+DCAN (OBD) cable and MS43 read/write software, for example MS4x Flasher (free, ms4x.net). The MS43 service prepares the file; you flash it to the ECU yourself. <a href="../tuto-lire-ecrire-ms43/" style="color:var(--acc)">See the step-by-step how-to</a>.</p></div></details>
       <details class="acc"><summary>What is the difference between a full read and a partial read?</summary><div class="accb"><p>A full read contains both the ECU program and calibration. Some tools only read the calibration (partial read): map modifications work, but options that change the program (e.g. ignition hardcut) need a full read.</p></div></details>
-      <details class="acc"><summary>Can I run E85 with an MS43?</summary><div class="accb"><p>Yes: the tool offers three E85 enrichment levels and an adapted cold start. The MS43 is not flex-fuel: choose the level that matches the fuel actually in the tank, and make sure the pump and injectors can keep up.</p></div></details>
+      <details class="acc"><summary>Can I run E85 with an MS43?</summary><div class="accb"><p>Yes: the tool offers three E85 enrichment levels and an adapted cold start. The MS43 is not flex-fuel: choose the level that matches the fuel actually in the tank, and make sure the pump and injectors can keep up. <a href="../guide-e85-bmw-m54/" style="color:var(--acc)">See the E85 guide</a>.</p></div></details>
       <details class="acc"><summary>Can the immobiliser (EWS) be removed with the tool?</summary><div class="accb"><p>No, the online tool does not touch the immobiliser. Immobiliser deactivation for an engine swap is a separate service carried out by AJM Tune.</p></div></details>
     </div>
     <p class="prose" style="margin-top:18px" data-only="fr">Une autre question, ou besoin d'une calibration sur mesure au banc ? <a href="../#devis" style="color:var(--acc);font-weight:700">Demandez un devis</a> ou écrivez-nous sur <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Instagram @ajm_tune</a>.</p>
