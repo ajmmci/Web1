@@ -99,6 +99,13 @@
     section.mflight .mfvid.mfbig { box-shadow: 0 14px 44px rgba(47,107,255,.45), 0 0 0 1px rgba(140,180,255,.35); }
     section.mflight .mfcta { margin-top: 6px; }
     @media (max-width: 760px) { .mfgrid { grid-template-columns: 1fr; } .mfvid.mfbig { width: 60%; justify-self: center; } }
+    /* v41 : carte Multifuel mise en avant */
+    .soonlist .card.star { grid-column: span 2; border: 2px solid var(--acc2); background: radial-gradient(120% 140% at 85% 20%, rgba(47,107,255,.28) 0%, transparent 55%), linear-gradient(135deg, #2a3b63 0%, #22304f 60%, #2b2a48 100%); box-shadow: 0 14px 40px rgba(47,107,255,.25); }
+    .soonlist .card.star h3 { font-size: 1.35rem; }
+    .soonlist .card.star > p { color: #c9d3ea; font-size: .97rem; }
+    .soonlist .card.star .cardlink { display: inline-block; align-self: flex-start; margin-top: 6px; color: #fff; background: var(--acc2); padding: 9px 16px; border-radius: 10px; }
+    .mfnew { align-self: flex-start; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--acc); padding: 5px 12px; border-radius: 99px; }
+    @media (max-width: 760px) { .soonlist .card.star { grid-column: auto; } }
     .warn { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); color: var(--mut); font-size: .88rem; }
     .warn b { color: var(--txt); }
     @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } .lp-hero .in { grid-template-columns: 1fr; } }
@@ -276,7 +283,8 @@
       <p data-only="en">The latest options added to the MS43 tool by AJM Tune.</p>
     </div></div>
     <div class="grid g3 soonlist">
-      <div class="card"><div class="ic">⛽</div>
+      <div class="card star"><div class="ic">⛽</div>
+        <span class="mfnew" data-only="fr">⭐ Nouveau · la nouveauté phare</span><span class="mfnew" data-only="en">⭐ New · flagship feature</span>
         <h3>Multifuel</h3>
         <span class="okb" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="okb" data-only="en">✅ Available with cruise control</span>
         <span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span>
@@ -297,7 +305,7 @@
         <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
         <p data-only="fr">Allume le <b>voyant moteur</b> quand la température d'huile dépasse le seuil choisi, <b>de 115 à 145 °C</b>. Une sécurité pour le circuit et les fortes sollicitations.</p>
         <p data-only="en">Turns on the <b>engine warning light</b> when oil temperature exceeds the chosen threshold, <b>from 115 to 145 °C</b>. A safety net for track days and hard driving.</p></div>
-      <div class="card"><div class="ic">🧪</div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M10 12c-1.6-1.8 1.6-3.2 0-5"/><path d="M16 12c-1.6-1.8 1.6-3.2 0-5"/><path d="M22 12c-1.6-1.8 1.6-3.2 0-5"/></g><path d="M1.5 21h5M25.5 21h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="6" y="15" width="20" height="12" rx="6" fill="#fff"/><g stroke="#ff8a2a" stroke-width="1.3"><path d="M11 17v8"/><path d="M14 16.3v9.4"/><path d="M17 16.3v9.4"/><path d="M20 16.3v9.4"/><path d="M23 17.5v7"/></g><path d="M4 29L28 4" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M4 29L28 4" stroke="#b3261e" stroke-width="2.6" stroke-linecap="round"/></svg></div>
         <h3 data-only="fr">Désactivation chauffe catalyseur</h3><h3 data-only="en">Catalyst heating off</h3>
         <span class="okb" data-only="fr">✅ Disponible</span><span class="okb" data-only="en">✅ Available</span>
         <p data-only="fr">Supprime la stratégie de chauffe du catalyseur au démarrage (sur-richesse, retard d'allumage) : moteur plus sain à froid. <b>Usage hors route uniquement.</b></p>
