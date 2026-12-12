@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lire et écrire un calculateur BMW MS43 avec MS4x Flasher — tuto | AJM Tune</title>
+  <meta name="description" content="Tuto : lire et écrire (flasher) un calculateur Siemens MS43 de BMW M54 avec MS4x Flasher : lecture, sauvegarde, écriture, codes défauts et adaptations." />
+  <link rel="canonical" href="https://www.ajmmci.fr/tuto-lire-ecrire-ms43/" />
+  <meta name="theme-color" content="#0f1420" />
+  <link rel="icon" href="../logo.jpg" />
+  <link rel="stylesheet" href="../styles.css" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Lire et écrire un MS43 avec MS4x Flasher — le tuto" />
+  <meta property="og:description" content="Matériel, lecture complète, sauvegarde du fichier d'origine et écriture : flasher son calculateur BMW MS43 pas à pas." />
+  <meta property="og:url" content="https://www.ajmmci.fr/tuto-lire-ecrire-ms43/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/bmw-1.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Lire et écrire un calculateur BMW MS43 avec MS4x Flasher",
+        "description": "Matériel, lecture complète, sauvegarde du fichier d'origine et écriture d'un calculateur Siemens MS43 (BMW M54).",
+        "url": "https://www.ajmmci.fr/tuto-lire-ecrire-ms43/",
+        "image": "https://www.ajmmci.fr/photos/bmw-1.webp",
+        "datePublished": "2026-12-12",
+        "inLanguage": "fr",
+        "author": { "@type": "Organization", "name": "AJM Tune", "url": "https://www.ajmmci.fr/" },
+        "publisher": { "@id": "https://www.ajmmci.fr/#business" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AJM Tune", "item": "https://www.ajmmci.fr/" },
+          { "@type": "ListItem", "position": 2, "name": "Reprogrammation MS43", "item": "https://www.ajmmci.fr/reprogrammation-ms43/" },
+          { "@type": "ListItem", "position": 3, "name": "Tuto MS4x Flasher", "item": "https://www.ajmmci.fr/tuto-lire-ecrire-ms43/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Quel câble faut-il pour lire un MS43 ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Un câble OBD K+DCAN USB, de préférence à puce FTDI, branché sur la prise OBD de la voiture, avec un PC sous Windows ou Linux et le logiciel gratuit MS4x Flasher." } },
+          { "@type": "Question", "name": "Lecture complète ou lecture de la calibration seule ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Faites une lecture complète (programme + calibration) : c'est la meilleure sauvegarde, et elle est nécessaire pour les options qui modifient le programme, comme le hardcut allumage ou le multifuel." } },
+          { "@type": "Question", "name": "Que faire si l'écriture du MS43 est interrompue ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ne débranchez rien et ne multipliez pas les manipulations : gardez la batterie en charge, relancez l'écriture avec le même fichier, et contactez AJM Tune si le calculateur ne répond plus." } }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../lang.js"></script>
+  <script src="../index.js" defer></script>
+  <style>
+    .art-hero .in { grid-template-columns: 1fr; padding: 70px 20px 60px; }
+    .art-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .art { max-width: 820px; color: var(--mut); font-size: 1.02rem; }
+    .art h2 { color: var(--txt); font-size: 1.5rem; margin: 38px 0 10px; }
+    .art h2 span { color: var(--acc); }
+    .art h3 { color: var(--txt); margin: 22px 0 6px; }
+    .art p { margin: 0 0 14px; }
+    .art strong, .art b { color: var(--txt); }
+    .art ul, .art ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+    .art a { color: #7fb0ff; font-weight: 700; }
+    .crumbs { font-size: .85rem; color: #e8eeff; opacity: .9; margin-bottom: 8px; }
+    .crumbs a { text-decoration: underline; }
+    .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
+    .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
+    .gear { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 10px 0 8px; }
+    .gear .card h3 { margin: 4px 0 0; }
+    .gear .card p { margin: 0; font-size: .92rem; }
+    .art .gear a.buy { align-self: flex-start; margin-top: 6px; padding: 9px 14px; border-radius: 10px; background: var(--acc); color: #fff; font-size: .88rem; }
+    .nocom { font-size: .88rem; margin: 6px 0 14px; }
+    .step { counter-increment: st; }
+    .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 14px 0 18px; }
+    .shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .shot figcaption { font-size: .88rem; margin-top: 8px; line-height: 1.45; }
+    .shot figcaption .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 800; font-size: .75rem; margin-right: 4px; }
+    .shots.one { grid-template-columns: 1fr; max-width: 420px; }
+    .more { margin: 38px 0 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .more > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 18px 52px 18px 20px; position: relative; }
+    .more > summary::-webkit-details-marker { display: none; }
+    .more > summary span { color: var(--txt); font-size: 1.3rem; font-weight: 800; }
+    .more > summary small { color: var(--mut); font-size: .9rem; }
+    .more > summary::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: var(--acc); color: #fff; font-weight: 800; display: grid; place-items: center; }
+    .more[open] > summary::after { content: "−"; }
+    .more[open] > summary { border-bottom: 1px solid var(--line); }
+    .more > h2, .more > p, .more > ol, .more > .shots, .more > .tip { margin-left: 20px; margin-right: 20px; }
+    .more > h2:first-of-type { margin-top: 22px; }
+    .more > h2 { scroll-margin-top: 96px; }
+    .more > .tip:last-child { margin-bottom: 22px; }
+    @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+    .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
+    .ctabox p { margin: 0; color: #dbe8ff; }
+    .ctabox b { color: #fff; }
+    .art .ctabox a.cta { color: #0b2f66; }
+    @media (max-width: 760px) { .art { font-size: .98rem; } .gear { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="../"><img src="../logo.jpg" alt="Logo AJM Tune" /><span>AJM Tune<small data-i18n="brand_sub">Calibration moteur · Valence (26)</small></span></a>
+    <nav class="main" aria-label="Menu principal">
+      <a href="../#services" data-i18n="nav_services">Prestations</a>
+      <a href="../reprogrammation-ms43/">MS43</a>
+      <a href="../guide-e85-bmw-m54/" data-only="fr">Guide E85</a><a href="../guide-e85-bmw-m54/" data-only="en">E85 guide</a>
+      <a href="../#devis" data-i18n="nav_devis">Devis</a>
+      <a href="../ms43/" class="ms" data-i18n="nav_ms43">Outil MS43</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
+      <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
+    <a href="../" data-only="fr">Accueil</a><a href="../" data-only="en">Home</a>
+    <a href="../reprogrammation-ms43/" data-only="fr">Reprogrammation MS43</a><a href="../reprogrammation-ms43/" data-only="en">MS43 remapping</a>
+    <a href="../guide-e85-bmw-m54/" data-only="fr">Guide E85</a><a href="../guide-e85-bmw-m54/" data-only="en">E85 guide</a>
+    <a href="../ms43/" data-i18n="nav_ms43">Outil MS43</a>
+    <a href="../#devis" data-i18n="nav_devis">Devis</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero art-hero" id="top">
+  <img class="bgimg" src="../photos/fond-habitacle.webp" alt="" />
+  <div class="ov"></div>
+  <div class="wrap in">
+    <div>
+      <div class="crumbs"><a href="../">AJM Tune</a> › <a href="../reprogrammation-ms43/" data-only="fr">Reprogrammation MS43</a><a href="../reprogrammation-ms43/" data-only="en">MS43 remapping</a> › <span data-only="fr">Tuto MS4x Flasher</span><span data-only="en">MS4x Flasher how-to</span></div>
+      <span class="tag" data-only="fr">Tuto · Siemens MS43 · MS4x Flasher</span>
+      <span class="tag" data-only="en">How-to · Siemens MS43 · MS4x Flasher</span>
+      <h1 data-only="fr">Lire et écrire un calculateur MS43 avec MS4x Flasher</h1>
+      <h1 data-only="en">Reading and writing an MS43 ECU with MS4x Flasher</h1>
+      <p class="lead" data-only="fr">Le matériel, la lecture complète, la sauvegarde du fichier d'origine et l'écriture du fichier modifié : flashez votre BMW M54 pas à pas, en sécurité.</p>
+      <p class="lead" data-only="en">Hardware, full read, backing up the stock file and writing the modified file: flash your BMW M54 step by step, safely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <!-- ===== FR ===== -->
+    <article class="art" data-only="fr">
+      <p>Pour modifier votre calculateur <strong>Siemens MS43</strong> avec l'<a href="../ms43/">outil MS43 en ligne</a>, il faut d'abord <strong>lire</strong> le fichier qu'il contient, puis <strong>écrire</strong> le fichier modifié. Tout se fait par la prise OBD, sans démonter le calculateur, avec le logiciel gratuit <strong>MS4x Flasher</strong> développé par la communauté MS4X.</p>
+
+      <h2 id="materiel">Le <span>matériel</span></h2>
+      <div class="gear">
+        <div class="card"><div class="ic">🔌</div>
+          <h3>Câble K+DCAN USB</h3>
+          <p>Câble OBD vers USB, de préférence avec une puce <b>FTDI</b>. C'est lui qui relie l'ordinateur (ou le téléphone) au calculateur.</p>
+          <a class="buy" href="https://www.amazon.fr/dp/B0C3HJRHBN" target="_blank" rel="nofollow noopener">Voir le câble conseillé ↗</a></div>
+        <div class="card"><div class="ic">📱</div>
+          <h3>Adaptateur OTG USB-C</h3>
+          <p>Pour brancher le câble K+DCAN sur un <b>téléphone Android</b>, avec l'application AJM de lecture / écriture MS42-MS43 (en développement). Inutile avec un ordinateur.</p>
+          <a class="buy" href="https://www.amazon.fr/dp/B0872VN39L" target="_blank" rel="nofollow noopener">Voir l'adaptateur conseillé ↗</a></div>
+      </div>
+      <p class="nocom">ℹ️ Ces liens sont donnés uniquement pour vous aider à trouver du matériel qui fonctionne : <b>AJM Tune ne gagne rien sur la vente de ces deux produits</b>.</p>
+      <ul>
+        <li><b>Un ordinateur</b> sous Windows ou Linux, avec <a href="https://www.ms4x.net/index.php?title=MS4x_Flasher" target="_blank" rel="noopener">MS4x Flasher</a> (gratuit, activation de licence gratuite, dons bienvenus).</li>
+        <li><b>Un chargeur ou mainteneur de batterie</b> : la tension doit rester stable pendant toute la lecture et l'écriture.</li>
+      </ul>
+
+      <h2>1. <span>Préparer</span> la voiture et l'ordinateur</h2>
+      <ol>
+        <li>Installez MS4x Flasher et le pilote de votre câble, puis vérifiez que l'ordinateur reconnaît le câble.</li>
+        <li>Selon le câble, un interrupteur ou un pont relie les broches 7 et 8 de la prise OBD : c'est en général nécessaire sur les BMW de cette époque (E46, E39, E53). Suivez la notice de votre câble.</li>
+        <li>Branchez le chargeur sur la batterie, coupez les consommateurs (phares, ventilation, radio) et désactivez la mise en veille de l'ordinateur.</li>
+        <li>Branchez le câble sur la prise OBD, puis <b>mettez le contact, moteur arrêté</b>.</li>
+        <li>Ouvrez MS4x Flasher (s'il était déjà ouvert, relancez-le pour qu'il détecte le câble) et vérifiez en bas du menu le <b>port COM</b> du câble.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-menu.png" width="702" height="739" loading="lazy" alt="Menu de MS4x Flasher : port COM8, Read Binary et Write Binary" />
+          <figcaption><span class="n">1</span>Port du câble (ici COM8)<br><span class="n">2</span>Read Binary : lecture<br><span class="n">3</span>Write Binary : écriture</figcaption></figure>
+      </div>
+
+      <h2>2. <span>Lire</span> le calculateur (lecture complète)</h2>
+      <p>Dans MS4x Flasher, ouvrez <b>Read Binary</b> et lancez <b>Full Read</b> : c'est la <b>lecture complète</b> du calculateur (programme <em>et</em> calibration). Comptez quelques minutes. Vous obtenez un fichier <b>.bin de 512 Ko</b>.</p>
+      <div class="shots">
+        <figure class="shot"><img src="img/ms4x-lecture.png" width="702" height="739" loading="lazy" alt="Écran Read Binary de MS4x Flasher avec le calculateur MS43 détecté" />
+          <figcaption><span class="n">1</span>Calculateur détecté : MS43<br><span class="n">2</span>Full Read lance la lecture complète</figcaption></figure>
+        <figure class="shot"><img src="img/ms4x-lecture-en-cours.png" width="702" height="739" loading="lazy" alt="Lecture en cours dans MS4x Flasher" />
+          <figcaption><span class="n">1</span>Sections lues une à une<br><span class="n">2</span>Progression : ne touchez à rien</figcaption></figure>
+      </div>
+      <div class="tip">💡 <b>Pourquoi complète ?</b> Une lecture de la calibration seule suffit pour les cartographies (E85, avance, limiteur…), mais les options qui touchent au programme, comme le <b>hardcut allumage</b> ou le <a href="../reprogrammation-ms43/#multifuel">multifuel</a>, demandent une lecture complète. C'est aussi la sauvegarde la plus sûre.</div>
+
+      <h2>3. <span>Sauvegarder</span> le fichier d'origine</h2>
+      <p>À la fin de la lecture, MS4x Flasher affiche « Successfully read the boot, program and calibration section », ainsi que le VIN et la version du logiciel. Cliquez sur <b>Save Binary</b> pour enregistrer le fichier.</p>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-lecture-ok.png" width="702" height="739" loading="lazy" alt="Lecture complète réussie dans MS4x Flasher, bouton Save Binary" />
+          <figcaption><span class="n">1</span>Lecture réussie (VIN masqué ici)<br><span class="n">2</span>Save Binary enregistre le fichier d'origine</figcaption></figure>
+      </div>
+      <p>C'est l'étape la plus importante : ce fichier est votre retour arrière. Renommez-le clairement (modèle, VIN, « origine ») et gardez-en <b>au moins deux copies</b>, par exemple sur l'ordinateur et sur une clé USB ou un cloud. Ne le modifiez jamais directement.</p>
+
+      <h2>4. <span>Préparer</span> le fichier modifié</h2>
+      <p>Ouvrez l'<a href="../ms43/">outil MS43</a>, importez une copie de la lecture d'origine, cochez vos options (par exemple <a href="../guide-e85-bmw-m54/">E85</a>, avance, limiteur) et téléchargez le fichier modifié. La <b>somme de contrôle</b> est corrigée automatiquement.</p>
+
+      <h2>5. <span>Écrire</span> le fichier modifié</h2>
+      <ol>
+        <li>Toujours contact mis, moteur arrêté, chargeur branché : ouvrez <b>Write Binary</b> et chargez le fichier modifié avec <b>Load Binary</b>. Vérifiez que le logiciel détecté (<b>Detected Firmware</b>) est bien celui de votre calculateur.</li>
+        <li>Si vous n'avez changé que des cartographies, l'écriture de la calibration suffit : <b>Partial Write</b>. Si le fichier contient une option qui modifie le programme (hardcut allumage, multifuel), écrivez <b>programme et calibration</b> : <b>Full Write</b>.</li>
+        <li><b>Ne touchez à rien pendant l'écriture</b> : ni contact, ni câble, ni ordinateur.</li>
+        <li>À la fin, coupez le contact quelques secondes, puis démarrez.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-ecriture.png" width="702" height="739" loading="lazy" alt="Écran Write Binary de MS4x Flasher : Load Binary, Detected Firmware, Full Write et Partial Write" />
+          <figcaption><span class="n">1</span>Load Binary : le fichier modifié<br><span class="n">2</span>Logiciel détecté<br><span class="n">3</span>Partial Write (calibration) ou Full Write (programme + calibration)</figcaption></figure>
+      </div>
+
+      <div class="warn">⚠️ <b>Si l'écriture s'interrompt</b> : ne débranchez rien et ne multipliez pas les manipulations. Gardez la batterie en charge, relancez l'écriture avec le même fichier, et <a href="../#devis">contactez-nous</a> si le calculateur ne répond plus.</div>
+
+      <h2>6. <span>Vérifier</span> après le flash</h2>
+      <ul>
+        <li>Lisez et effacez les éventuels <a href="#defauts">codes défauts</a>, remettez si besoin les <a href="#adaptations">adaptations</a> à zéro, puis faites un premier essai calme.</li>
+        <li>Surveillez la <b>richesse</b> et le <b>cliquetis</b> lors des premiers kilomètres.</li>
+        <li>Pour revenir en arrière, il suffit de réécrire le fichier d'origine sauvegardé.</li>
+      </ul>
+
+      <details class="more" id="plus-loin">
+        <summary><span>Pour aller plus loin</span><small>Codes défauts · remise à zéro des adaptations</small></summary>
+      <h2 id="defauts">Lire et effacer les <span>codes défauts</span></h2>
+      <p>MS4x Flasher sait aussi lire la mémoire de défauts du MS43. Contact mis, moteur arrêté, ouvrez <b>Diagnostic Codes</b> :</p>
+      <ol>
+        <li><b>Read Error Memory</b> affiche les défauts enregistrés : numéro du code (DTC), fréquence et données associées.</li>
+        <li>Notez-les, ou faites une capture d'écran, <b>avant de les effacer</b> : ils aident à trouver l'origine d'un problème.</li>
+        <li><b>Clear Error Memory</b> efface la mémoire. Relisez ensuite : un défaut qui revient tout de suite est toujours présent.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-codes.png" width="702" height="739" loading="lazy" alt="Écran Diagnostic Codes de MS4x Flasher : lecture des codes défauts du MS43" />
+          <figcaption><span class="n">1</span>Read Error Memory : lire les défauts<br><span class="n">2</span>Défauts enregistrés (DTC, fréquence, données)<br><span class="n">3</span>Clear Error Memory : effacer</figcaption></figure>
+      </div>
+
+      <h2 id="adaptations">Remettre à zéro les <span>adaptations</span></h2>
+      <p>En roulant, le MS43 apprend et mémorise des corrections : richesse (lambda), ralenti, papillon, cliquetis, VANOS… Après une reprogrammation, un passage à l'E85 ou le remplacement d'une pièce (papillon, sondes lambda, VANOS), une remise à zéro lui permet de réapprendre sur de bonnes bases.</p>
+      <ol>
+        <li>Contact mis, moteur arrêté, ouvrez <b>Reset Adaptations</b>.</li>
+        <li>Cochez les adaptations à effacer, ou <b>Select All</b> pour tout remettre à zéro.</li>
+        <li>Cliquez sur <b>Clear Adaptations</b>.</li>
+        <li>Coupez le contact quelques secondes, démarrez, laissez le moteur monter en température au ralenti, puis roulez calmement : le calculateur réapprend.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-adaptations.png" width="702" height="739" loading="lazy" alt="Écran Reset Adaptations de MS4x Flasher avec toutes les adaptations cochées" />
+          <figcaption><span class="n">1</span>Les adaptations, une par une<br><span class="n">2</span>Select All : tout cocher<br><span class="n">3</span>Clear Adaptations : lancer la remise à zéro</figcaption></figure>
+      </div>
+      <div class="tip">💡 Après un changement de niveau <a href="../guide-e85-bmw-m54/">E85</a>, remettre à zéro au moins l'adaptation <b>Lambda</b> permet de repartir de zéro avant de contrôler les corrections STFT.</div>
+      </details>
+
+      <div class="ctabox">
+        <p><b>Votre lecture est prête ?</b><br>Préparez votre fichier dans l'outil MS43 : 20 € par calculateur.</p>
+        <a class="cta white" href="../ms43/">Ouvrir l'outil MS43 →</a>
+      </div>
+      <p style="font-size:.88rem;margin-top:16px">Un grand merci à la communauté <b>MS4X</b> pour MS4x Flasher et son travail de documentation sur les MS42 et MS43. Modifier un calculateur comporte des risques : voir les <a href="../#cgv">CGV</a>.</p>
+    </article>
+
+    <!-- ===== EN ===== -->
+    <article class="art" data-only="en">
+      <p>To modify your <strong>Siemens MS43</strong> ECU with the <a href="../ms43/">online MS43 tool</a>, you first <strong>read</strong> the file it contains, then <strong>write</strong> the modified file. Everything goes through the OBD port, without removing the ECU, using the free <strong>MS4x Flasher</strong> software developed by the MS4X community.</p>
+
+      <h2>The <span>hardware</span></h2>
+      <div class="gear">
+        <div class="card"><div class="ic">🔌</div>
+          <h3>K+DCAN USB cable</h3>
+          <p>OBD to USB cable, preferably with an <b>FTDI</b> chip. It connects the computer (or phone) to the ECU.</p>
+          <a class="buy" href="https://www.amazon.fr/dp/B0C3HJRHBN" target="_blank" rel="nofollow noopener">See the recommended cable ↗</a></div>
+        <div class="card"><div class="ic">📱</div>
+          <h3>USB-C OTG adapter</h3>
+          <p>To plug the K+DCAN cable into an <b>Android phone</b>, with AJM's MS42-MS43 read / write app (in development). Not needed with a computer.</p>
+          <a class="buy" href="https://www.amazon.fr/dp/B0872VN39L" target="_blank" rel="nofollow noopener">See the recommended adapter ↗</a></div>
+      </div>
+      <p class="nocom">ℹ️ These links are only here to help you find hardware that works: <b>AJM Tune earns nothing from the sale of these two products</b>.</p>
+      <ul>
+        <li><b>A computer</b> running Windows or Linux, with <a href="https://www.ms4x.net/index.php?title=MS4x_Flasher" target="_blank" rel="noopener">MS4x Flasher</a> (free, free licence activation, donations welcome).</li>
+        <li><b>A battery charger or maintainer</b>: voltage must stay stable during the whole read and write.</li>
+      </ul>
+
+      <h2>1. <span>Prepare</span> the car and computer</h2>
+      <ol>
+        <li>Install MS4x Flasher and your cable's driver, then check the computer recognises the cable.</li>
+        <li>Depending on the cable, a switch or bridge connects OBD pins 7 and 8: this is usually needed on BMWs of this era (E46, E39, E53). Follow your cable's instructions.</li>
+        <li>Connect the charger to the battery, switch off consumers (lights, ventilation, radio) and disable the computer's sleep mode.</li>
+        <li>Plug the cable into the OBD port, then <b>turn the ignition on, engine off</b>.</li>
+        <li>Open MS4x Flasher (if it was already open, restart it so it detects the cable) and check the cable's <b>COM port</b> at the bottom of the menu.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-menu.png" width="702" height="739" loading="lazy" alt="MS4x Flasher menu: COM8 port, Read Binary and Write Binary" />
+          <figcaption><span class="n">1</span>Cable port (here COM8)<br><span class="n">2</span>Read Binary: reading<br><span class="n">3</span>Write Binary: writing</figcaption></figure>
+      </div>
+
+      <h2>2. <span>Read</span> the ECU (full read)</h2>
+      <p>In MS4x Flasher, open <b>Read Binary</b> and click <b>Full Read</b>: this is the <b>full read</b> of the ECU (program <em>and</em> calibration). It takes a few minutes. You get a <b>512 KB .bin</b> file.</p>
+      <div class="shots">
+        <figure class="shot"><img src="img/ms4x-lecture.png" width="702" height="739" loading="lazy" alt="MS4x Flasher Read Binary screen with the MS43 ECU detected" />
+          <figcaption><span class="n">1</span>ECU detected: MS43<br><span class="n">2</span>Full Read starts the full read</figcaption></figure>
+        <figure class="shot"><img src="img/ms4x-lecture-en-cours.png" width="702" height="739" loading="lazy" alt="Read in progress in MS4x Flasher" />
+          <figcaption><span class="n">1</span>Sections read one by one<br><span class="n">2</span>Progress: touch nothing</figcaption></figure>
+      </div>
+      <div class="tip">💡 <b>Why a full read?</b> A calibration-only read is enough for maps (E85, timing, rev limiter…), but options that change the program, such as <b>ignition hardcut</b> or <a href="../reprogrammation-ms43/#multifuel">multifuel</a>, need a full read. It is also the safest backup.</div>
+
+      <h2>3. <span>Back up</span> the stock file</h2>
+      <p>When the read is done, MS4x Flasher shows "Successfully read the boot, program and calibration section", along with the VIN and software version. Click <b>Save Binary</b> to save the file.</p>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-lecture-ok.png" width="702" height="739" loading="lazy" alt="Successful full read in MS4x Flasher, Save Binary button" />
+          <figcaption><span class="n">1</span>Read successful (VIN hidden here)<br><span class="n">2</span>Save Binary saves the stock file</figcaption></figure>
+      </div>
+      <p>This is the most important step: this file is your way back. Name it clearly (model, VIN, "stock") and keep <b>at least two copies</b>, for example on the computer and on a USB stick or cloud. Never edit it directly.</p>
+
+      <h2>4. <span>Prepare</span> the modified file</h2>
+      <p>Open the <a href="../ms43/">MS43 tool</a>, upload a copy of the stock read, tick your options (for example <a href="../guide-e85-bmw-m54/">E85</a>, timing, rev limiter) and download the modified file. The <b>checksum</b> is corrected automatically.</p>
+
+      <h2>5. <span>Write</span> the modified file</h2>
+      <ol>
+        <li>Still ignition on, engine off, charger connected: open <b>Write Binary</b> and load the modified file with <b>Load Binary</b>. Check that the <b>Detected Firmware</b> matches your ECU.</li>
+        <li>If you only changed maps, writing the calibration is enough: <b>Partial Write</b>. If the file contains an option that changes the program (ignition hardcut, multifuel), write <b>program and calibration</b>: <b>Full Write</b>.</li>
+        <li><b>Touch nothing while writing</b>: not the ignition, the cable or the computer.</li>
+        <li>When done, switch the ignition off for a few seconds, then start the engine.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-ecriture.png" width="702" height="739" loading="lazy" alt="MS4x Flasher Write Binary screen: Load Binary, Detected Firmware, Full Write and Partial Write" />
+          <figcaption><span class="n">1</span>Load Binary: the modified file<br><span class="n">2</span>Detected software<br><span class="n">3</span>Partial Write (calibration) or Full Write (program + calibration)</figcaption></figure>
+      </div>
+
+      <div class="warn">⚠️ <b>If the write is interrupted</b>: do not unplug anything and avoid repeated attempts at random. Keep the battery on charge, restart the write with the same file, and <a href="../#devis">contact us</a> if the ECU no longer responds.</div>
+
+      <h2>6. <span>Check</span> after flashing</h2>
+      <ul>
+        <li>Read and clear any <a href="#faults">fault codes</a>, reset the <a href="#adaptations-en">adaptations</a> if needed, then go for a first gentle drive.</li>
+        <li>Monitor <b>mixture</b> and <b>knock</b> during the first miles.</li>
+        <li>To go back, simply write the saved stock file.</li>
+      </ul>
+
+      <details class="more" id="further">
+        <summary><span>Going further</span><small>Fault codes · resetting adaptations</small></summary>
+      <h2 id="faults">Read and clear <span>fault codes</span></h2>
+      <p>MS4x Flasher can also read the MS43's fault memory. Ignition on, engine off, open <b>Diagnostic Codes</b>:</p>
+      <ol>
+        <li><b>Read Error Memory</b> shows the stored faults: code number (DTC), frequency and related data.</li>
+        <li>Write them down, or take a screenshot, <b>before clearing them</b>: they help find the cause of a problem.</li>
+        <li><b>Clear Error Memory</b> clears the memory. Read again afterwards: a fault that comes straight back is still present.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-codes.png" width="702" height="739" loading="lazy" alt="MS4x Flasher Diagnostic Codes screen: reading MS43 fault codes" />
+          <figcaption><span class="n">1</span>Read Error Memory: read faults<br><span class="n">2</span>Stored faults (DTC, frequency, data)<br><span class="n">3</span>Clear Error Memory: clear</figcaption></figure>
+      </div>
+
+      <h2 id="adaptations-en">Reset the <span>adaptations</span></h2>
+      <p>While driving, the MS43 learns and stores corrections: mixture (lambda), idle, throttle, knock, VANOS… After a remap, a switch to E85 or replacing a part (throttle body, lambda sensors, VANOS), a reset lets it relearn from a clean base.</p>
+      <ol>
+        <li>Ignition on, engine off, open <b>Reset Adaptations</b>.</li>
+        <li>Tick the adaptations to clear, or <b>Select All</b> to reset everything.</li>
+        <li>Click <b>Clear Adaptations</b>.</li>
+        <li>Switch the ignition off for a few seconds, start the engine, let it warm up at idle, then drive gently: the ECU relearns.</li>
+      </ol>
+      <div class="shots one">
+        <figure class="shot"><img src="img/ms4x-adaptations.png" width="702" height="739" loading="lazy" alt="MS4x Flasher Reset Adaptations screen with all adaptations ticked" />
+          <figcaption><span class="n">1</span>The adaptations, one by one<br><span class="n">2</span>Select All: tick everything<br><span class="n">3</span>Clear Adaptations: run the reset</figcaption></figure>
+      </div>
+      <div class="tip">💡 After changing the <a href="../guide-e85-bmw-m54/">E85</a> level, resetting at least the <b>Lambda</b> adaptation gives a clean start before checking the STFT corrections.</div>
+      </details>
+
+      <div class="ctabox">
+        <p><b>Got your read?</b><br>Prepare your file in the MS43 tool: €20 per ECU.</p>
+        <a class="cta white" href="../ms43/">Open the MS43 tool →</a>
+      </div>
+      <p style="font-size:.88rem;margin-top:16px">Many thanks to the <b>MS4X</b> community for MS4x Flasher and their documentation work on the MS42 and MS43. Modifying an ECU carries risks: see the <a href="../#cgv">T&amp;Cs</a>.</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer_rights">© 2026 AJM Service - Tous droits réservés</span>
+    <span class="flinks"><a href="../">AJM Tune</a> · <a href="../reprogrammation-ms43/">MS43</a> · <a href="../guide-e85-bmw-m54/">E85</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../#cgv" data-i18n="nav_cgv">CGV</a></span>
+  </div>
+</footer>
+
+<script>
+  // Ouvre le bloc « Pour aller plus loin » quand un lien (ou l'URL) vise une section qu'il contient
+  (function () {
+    function openFor(hash) {
+      if (!hash || hash.length < 2) return;
+      var el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (!el) return;
+      var d = el.closest('details');
+      if (d && !d.open) { d.open = true; }
+      if (d) { setTimeout(function () { el.scrollIntoView(); }, 0); }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) openFor(a.getAttribute('href'));
+    });
+    window.addEventListener('hashchange', function () { openFor(location.hash); });
+    openFor(location.hash);
+  })();
+</script>
+</body>
+</html>
