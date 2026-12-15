@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page-lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AJM Tune — Calibration moteur · Valence (26)</title>
+  <title>Reprogrammation BMW et calibration moteur · Valence (26) | AJM Tune</title>
   <meta name="description" content="AJM Tune : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance. Valence (26)." />
   <link rel="canonical" href="https://www.ajmmci.fr/" />
+  <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
+  <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/" />
   <meta name="theme-color" content="#0f1420" />
   <link rel="icon" href="logo.jpg" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AJM Tune" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:title" content="AJM Tune — Calibration moteur · Valence (26)" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:title" content="AJM Tune — Reprogrammation BMW et calibration moteur près de Valence" />
   <meta property="og:description" content="Gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance." />
   <meta property="og:url" content="https://www.ajmmci.fr/" />
-  <meta property="og:image" content="https://www.ajmmci.fr/photos/bmw-1.webp" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <script type="application/ld+json">
@@ -27,7 +33,7 @@
     "legalName": "Mathé Axel EI",
     "url": "https://www.ajmmci.fr/",
     "logo": "https://www.ajmmci.fr/logo.jpg",
-    "image": ["https://www.ajmmci.fr/photos/bmw-1.webp", "https://www.ajmmci.fr/photos/bmw-2.webp"],
+    "image": ["https://www.ajmmci.fr/photos/partage-e46.jpg", "https://www.ajmmci.fr/photos/bmw-1.webp", "https://www.ajmmci.fr/photos/bmw-2.webp"],
     "description": "Calibration moteur : gestions ouvertes, calculateurs Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance.",
     "address": {
       "@type": "PostalAddress",
@@ -46,7 +52,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=44" />
   <style>
     /* v40 : acces plus visibles a la page Reprogrammation MS43 */
     nav.main a.rp { color: #fff; border: 1px solid rgba(255,117,0,.7); }
@@ -63,11 +69,11 @@
     .msband .feat a:hover { background: rgba(255,255,255,.2); }
     .msband .feat a.all { grid-column: 1 / -1; background: rgba(255,117,0,.9); text-align: center; }
     .msband .feat a.all:hover { background: var(--acc); }
-    /* v41 : photo E28 cadree sur la voiture */
-    /* v42 : galerie a 4 photos, E46 drift en grand a gauche, E28 a droite */
-    .gal { grid-template-columns: 2fr 1fr 1fr 1fr; }
-    .gal img.e46 { object-position: 55% 60%; }
-    .gal img.e28 { object-position: 55% 100%; }
+    /* v43 : galerie 2 x 2 (voitures entieres) ; carrousel inchange sur mobile */
+    .hero h1 { font-size: clamp(1.75rem, 3.7vw, 2.8rem); }
+    @media (min-width: 761px) { .gal { grid-template-columns: 1fr 1fr; } .gal img { height: clamp(230px, 28vw, 350px); } }
+    .gal img.e46 { object-position: 50% 62%; }
+    .gal img.e28 { object-position: 50% 92%; }
     /* v41 : Multifuel mis en avant */
     .mf.mfhero { position: relative; margin-top: 22px; padding: 28px; gap: 32px; border: 1px solid rgba(110,160,255,.45); background: radial-gradient(120% 140% at 85% 20%, rgba(47,107,255,.35) 0%, transparent 55%), linear-gradient(135deg, #2a3b63 0%, #22304f 55%, #2b2a48 100%); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
     .mfhero .mftxt h3 { margin: 10px 0 8px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.2; }
@@ -106,9 +112,9 @@
       .gthumb { height: 150px; }
     }
   </style>
-  <script src="lang.js"></script>
+  <script src="lang.js?v=44"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-  <script src="index.js" defer></script>
+  <script src="index.js?v=44" defer></script>
 </head>
 <body>
 
@@ -122,19 +128,20 @@
       <a href="#tools" class="tl" data-i18n="nav_tools">Tools</a>
       <a href="#devis" data-i18n="nav_devis">Devis</a>
       <a href="#cgv" data-i18n="nav_cgv">CGV</a>
-      <a href="reprogrammation-ms43/" class="rp"><span data-only="fr">Reprog MS43</span><span data-only="en">MS43 remap</span></a>
+      <a href="reprogrammation-ms43/" class="rp"><span>Reprog MS43</span></a>
       <a href="#ms43" class="ms" data-i18n="nav_ms43">Outil MS43</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
-      <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
+      <a class="on" href="./" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      <a href="en/" hreflang="en" lang="en">EN</a>
     </div>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
     <a href="#services" data-i18n="nav_services">Prestations</a>
-    <a href="reprogrammation-ms43/"><span data-only="fr">Reprogrammation MS43 : les modifications</span><span data-only="en">MS43 remapping: all modifications</span></a>
+    <a href="reprogrammation-ms43/"><span>Reprogrammation MS43 : les modifications</span></a>
     <a href="#ms43" data-i18n="nav_ms43">Outil MS43</a>
+    <a href="#guides"><span>Nos guides</span></a>
     <a href="#tools" data-i18n="nav_tools">Tools</a>
     <a href="#realisations" data-i18n="nav_real">Réalisations</a>
     <a href="#devis" data-i18n="nav_devis">Devis</a>
@@ -150,11 +157,11 @@
   <div class="wrap in">
     <div>
       <span class="tag" data-i18n="hero_tag">Calibration · ECU BMW · Banc</span>
-      <h1 data-i18n="hero_h1">Bienvenue chez <em>AJM Tune</em></h1>
-      <p class="lead" data-i18n="hero_lead">Réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.</p>
+      <h1 data-i18n="hero_h1">Reprogrammation BMW et calibration moteur près de Valence</h1>
+      <p class="lead" data-i18n="hero_lead"><b>AJM Tune</b> : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.</p>
       <div class="btns">
         <a class="cta" href="#devis" data-i18n="hero_cta">Demander un devis</a>
-        <a class="cta ghost" href="reprogrammation-ms43/"><span data-only="fr">Reprogrammation MS43 →</span><span data-only="en">MS43 remapping →</span></a>
+        <a class="cta ghost" href="reprogrammation-ms43/"><span>Reprogrammation MS43 →</span></a>
       </div>
     </div>
     <aside class="mscard">
@@ -166,7 +173,7 @@
         <li data-i18n="ms_s3">Téléchargez le fichier prêt à flasher</li>
       </ol>
       <a class="cta blue" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
-      <a class="mslink" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir toutes les modifications disponibles →</span><span data-only="en">See all available modifications →</span></a>
+      <a class="mslink" href="reprogrammation-ms43/#modifications"><span>Voir toutes les modifications disponibles →</span></a>
       <div class="pc" data-i18n="ms_pc">💻 Conçu pour être utilisé sur ordinateur</div>
     </aside>
   </div>
@@ -184,17 +191,11 @@
         <span class="price" data-i18n="go_price">dès 300 €</span>
         <details class="more">
           <summary data-i18n="more">En savoir plus</summary>
-          <div data-only="fr">
+          <div>
             <p>Le travail peut aller d’une simple <strong>cartographie de démarrage</strong> à un <strong>accompagnement complet</strong> avec suivi du véhicule lors de ses premiers roulages sur piste.</p>
             <p>Les prestations comprennent l’ajustement des <strong>tables de carburant et d’allumage</strong>, la gestion du <strong>boost</strong>, ainsi que la configuration des <strong>fonctions avancées</strong> (antilag, launch control, corrections par température, etc.).</p>
             <p>Chaque calibration est adaptée au montage et à l’utilisation du véhicule, permettant d’affiner les réglages et d’assurer un fonctionnement fiable et cohérent.</p>
             <p><em>Intervention possible sur banc ou directement sur piste.</em></p>
-          </div>
-          <div data-only="en">
-            <p>The work can range from a simple <strong>start-up map</strong> to <strong>full support</strong>, including following the vehicle during its first track sessions.</p>
-            <p>Services include tuning the <strong>fuel and ignition tables</strong>, <strong>boost</strong> control, and setting up <strong>advanced functions</strong> (antilag, launch control, temperature corrections, etc.).</p>
-            <p>Each calibration is tailored to the vehicle's setup and use, so the settings can be fine-tuned for reliable, consistent operation.</p>
-            <p><em>Work possible on the dyno or directly at the track.</em></p>
           </div>
         </details>
       </div>
@@ -205,17 +206,11 @@
         <span class="price" data-i18n="ms_price">200 €</span>
         <details class="more">
           <summary data-i18n="more">En savoir plus</summary>
-          <div data-only="fr">
+          <div>
             <p>Pour votre véhicule swapé grâce à la <strong>désactivation de l’anti-démarrage (Immo)</strong> — ECU trouvés sur BMW M52TU et M54.</p>
             <p>Nous intervenons sur un <strong>ECU fourni par vos soins</strong> ou sur un <strong>ECU acheté et vérifié en interne</strong>.</p>
             <ul><li>Calibration injecteurs</li><li>Décalage rupteur / Hardcut</li><li>Optimisation pour E85</li></ul>
             <p>Intervention sur banc ou directement sur le véhicule, selon la configuration.</p>
-          </div>
-          <div data-only="en">
-            <p>For your engine-swapped vehicle, thanks to <strong>immobiliser (Immo) deactivation</strong> — ECUs found on BMW M52TU and M54.</p>
-            <p>We work on an <strong>ECU supplied by you</strong> or on an <strong>ECU bought and checked in-house</strong>.</p>
-            <ul><li>Injector calibration</li><li>Rev limiter shift / Hardcut</li><li>E85 optimisation</li></ul>
-            <p>Work carried out on the dyno or directly on the vehicle, depending on the setup.</p>
           </div>
         </details>
       </div>
@@ -224,7 +219,7 @@
         <div class="ic">💻</div><h3 data-i18n="ms43_t">Tuning Tool MS43</h3>
         <p data-i18n="ms43_p">Préparez vous-même votre fichier en ligne : hardcut, E85, avance, VANOS, limiteur.</p>
         <span class="price" data-i18n="ms43_price">en ligne</span>
-        <a class="cardlink" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir les modifications disponibles →</span><span data-only="en">See the available modifications →</span></a>
+        <a class="cardlink" href="reprogrammation-ms43/#modifications"><span>Voir les modifications disponibles →</span></a>
       </div>
 
       <div class="card">
@@ -259,9 +254,9 @@
         <p data-i18n="band_p">Importez la lecture d'origine de votre MS43, cochez les modifications voulues et récupérez votre fichier. AJM reçoit votre demande automatiquement.</p>
         <div class="bandbtns">
           <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
-          <a class="cta bandghost" href="reprogrammation-ms43/#modifications"><span data-only="fr">Voir les modifications disponibles</span><span data-only="en">See the available modifications</span></a>
+          <a class="cta bandghost" href="reprogrammation-ms43/#modifications"><span>Voir les modifications disponibles</span></a>
         </div>
-        <a class="bandsub" href="reprogrammation-ms43/"><span data-only="fr">Véhicules compatibles, tarif et FAQ →</span><span data-only="en">Compatible vehicles, price and FAQ →</span></a>
+        <a class="bandsub" href="reprogrammation-ms43/"><span>Véhicules compatibles, tarif et FAQ →</span></a>
         <div class="pcnote" data-i18n="band_pc">💻 À utiliser de préférence sur ordinateur (import du fichier .bin)</div>
         <p class="bandnote" data-i18n="band_note">L'ImmoOff reste une prestation à part.</p>
       </div>
@@ -270,29 +265,26 @@
         <a href="reprogrammation-ms43/#modifications" data-i18n="f2">🌽 E85</a>
         <a href="reprogrammation-ms43/#modifications" data-i18n="f3">⏱️ Avance &amp; VANOS</a>
         <a href="reprogrammation-ms43/#modifications" data-i18n="f4">❄️ Démarrage à froid</a>
-        <a class="all" href="reprogrammation-ms43/#modifications"><span data-only="fr">+ Multifuel, freinage pied gauche, pop &amp; bang… voir tout →</span><span data-only="en">+ Multifuel, left-foot braking, pop &amp; bang… see all →</span></a>
+        <a class="all" href="reprogrammation-ms43/#modifications"><span>+ Multifuel, freinage pied gauche, pop &amp; bang… voir tout →</span></a>
       </div>
     </div>
 
     <div class="mf mfhero" id="multifuel">
       <div class="mftxt">
-        <span class="mfnew" data-only="fr">⭐ Nouveau</span><span class="mfnew" data-only="en">⭐ New</span>
-        <h3 data-only="fr">Multifuel : <span>3 cartes</span> dans un seul calculateur</h3>
-        <h3 data-only="en">Multifuel: <span>3 maps</span> in a single ECU</h3>
-        <p data-only="fr">Passez de l'<b>E85</b> au <b>SP98</b> en quelques secondes, <b>avec les boutons du régulateur de vitesse</b> : ni ordinateur ni câble. La carte active s'affiche au compte-tours.</p>
-        <p data-only="en">Switch from <b>E85</b> to <b>98 unleaded</b> in seconds <b>using the cruise control buttons</b>: no laptop, no cable. The active map is shown on the rev counter.</p>
+        <span class="mfnew">⭐ Nouveau</span>
+        <h3>Multifuel : <span>3 cartes</span> dans un seul calculateur</h3>
+        <p>Passez de l'<b>E85</b> au <b>SP98</b> en quelques secondes, <b>avec les boutons du régulateur de vitesse</b> : ni ordinateur ni câble. La carte active s'affiche au compte-tours.</p>
         <div class="mfmaps">
-          <div><i>1</i><span data-only="fr">❄️ Éthanol hiver</span><span data-only="en">❄️ Winter ethanol</span></div>
-          <div><i>2</i><span data-only="fr">☀️ Éthanol été</span><span data-only="en">☀️ Summer ethanol</span></div>
-          <div><i>3</i><span data-only="fr">⛽ Sans-plomb 98</span><span data-only="en">⛽ 98 unleaded</span></div>
+          <div><i>1</i><span>❄️ Éthanol hiver</span></div>
+          <div><i>2</i><span>☀️ Éthanol été</span></div>
+          <div><i>3</i><span>⛽ Sans-plomb 98</span></div>
         </div>
-        <div class="mfhead"><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="fr">✅ Disponible avec régulateur de vitesse</span><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)" data-only="en">✅ Available with cruise control</span><span class="soon" data-only="fr">🛠️ Version sans régulateur en développement</span><span class="soon" data-only="en">🛠️ Version without cruise control in development</span></div>
+        <div class="mfhead"><span class="soon" style="color:#5fe0a0;border-color:rgba(95,224,160,.5)">✅ Disponible avec régulateur de vitesse</span><span class="soon">🛠️ Version sans régulateur en développement</span></div>
         <div class="mfbtns">
-          <a class="cta" href="ms43/" target="_blank" rel="noopener"><span data-only="fr">Configurer mon Multifuel →</span><span data-only="en">Set up my Multifuel →</span></a>
-          <a class="cta ghost" href="reprogrammation-ms43/#multifuel"><span data-only="fr">Comment ça marche ?</span><span data-only="en">How does it work?</span></a>
+          <a class="cta" href="ms43/" target="_blank" rel="noopener"><span>Configurer mon Multifuel →</span></a>
+          <a class="cta ghost" href="reprogrammation-ms43/#multifuel"><span>Comment ça marche ?</span></a>
         </div>
-        <p class="mfprice" data-only="fr">Code Multifuel <b>90 €</b> par calculateur · <b>70 €</b> si vous avez déjà un code à 20 €.</p>
-        <p class="mfprice" data-only="en">Multifuel code <b>€90</b> per ECU · <b>€70</b> if you already have a €20 code.</p>
+        <p class="mfprice">Code Multifuel <b>90 €</b> par calculateur · <b>70 €</b> si vous avez déjà un code à 20 €.</p>
       </div>
       <button class="mfvid" type="button" id="mfvid" aria-label="Démo multifuel">
         <video src="videos/demo-multifuel.mp4" poster="videos/demo-multifuel.jpg" muted loop playsinline preload="metadata"></video>
@@ -306,30 +298,26 @@
 <section class="s guides" id="guides">
   <div class="wrap">
     <div class="sh"><div>
-      <h2 data-only="fr">Nos <span>guides</span> gratuits</h2>
-      <h2 data-only="en">Our free <span>guides</span></h2>
-      <p data-only="fr">Tout ce qu'il faut savoir avant de reprogrammer votre MS43, expliqué pas à pas.</p>
-      <p data-only="en">Everything you need to know before remapping your MS43, step by step.</p>
+      <h2>Nos <span>guides</span> gratuits</h2>
+      <p>Tout ce qu'il faut savoir avant de reprogrammer votre MS43, expliqué pas à pas.</p>
     </div></div>
     <div class="gd">
       <a class="gcard" href="guide-e85-bmw-m54/">
         <div class="gthumb e85"><span class="gbig">E85</span><span class="gemo">🌽</span></div>
         <div class="gbody">
-          <span class="gtag" data-only="fr">Guide</span><span class="gtag" data-only="en">Guide</span>
-          <h3 data-only="fr">Rouler à l'E85 avec une BMW M54 (MS43)</h3><h3 data-only="en">Running E85 on a BMW M54 (MS43)</h3>
-          <p data-only="fr">Quel enrichissement choisir, lecture des corrections de richesse, démarrage à froid, hiver, pompe et injecteurs.</p>
-          <p data-only="en">Which enrichment to choose, reading fuel trims, cold starts, winter, pump and injectors.</p>
-          <span class="gcta" data-only="fr">Lire le guide →</span><span class="gcta" data-only="en">Read the guide →</span>
+          <span class="gtag">Guide</span>
+          <h3>Rouler à l'E85 avec une BMW M54 (MS43)</h3>
+          <p>Quel enrichissement choisir, lecture des corrections de richesse, démarrage à froid, hiver, pompe et injecteurs.</p>
+          <span class="gcta">Lire le guide →</span>
         </div>
       </a>
       <a class="gcard" href="tuto-lire-ecrire-ms43/">
         <div class="gthumb"><img src="tuto-lire-ecrire-ms43/img/ms4x-menu.png" alt="MS4x Flasher" loading="lazy" /></div>
         <div class="gbody">
-          <span class="gtag" data-only="fr">Tuto en images</span><span class="gtag" data-only="en">Illustrated how-to</span>
-          <h3 data-only="fr">Lire et écrire un MS43 avec MS4x Flasher</h3><h3 data-only="en">Read and write an MS43 with MS4x Flasher</h3>
-          <p data-only="fr">Câble K+DCAN, lecture complète, sauvegarde du fichier d'origine, écriture, codes défauts et adaptations.</p>
-          <p data-only="en">K+DCAN cable, full read, backing up the stock file, writing, fault codes and adaptations.</p>
-          <span class="gcta" data-only="fr">Lire le tuto →</span><span class="gcta" data-only="en">Read the how-to →</span>
+          <span class="gtag">Tuto en images</span>
+          <h3>Lire et écrire un MS43 avec MS4x Flasher</h3>
+          <p>Câble K+DCAN, lecture complète, sauvegarde du fichier d'origine, écriture, codes défauts et adaptations.</p>
+          <span class="gcta">Lire le tuto →</span>
         </div>
       </a>
     </div>
@@ -383,7 +371,7 @@
       <div class="sh"><div><h2 data-i18n="q_h2">Demander un <span>devis</span></h2><p data-i18n="q_sub">Remplissez le formulaire, on vous recontacte rapidement.</p></div></div>
       <ul class="qinfo">
         <li data-i18n="q_i1">⚙️ Gestion ouverte : <b>300 €</b> <small>(+250 € location du banc, ½ journée à Valence)</small></li>
-        <li data-i18n="q_i2">🔓 Calculateur MS42/MS43/MS45 : <b>200 €</b></li>
+        <li data-i18n="q_i2"><svg viewBox="0 0 32 32" width="18" height="18" style="vertical-align:-4px" aria-hidden="true"><g fill="#ff8a2a"><rect x="9" y="3" width="14" height="6" rx="1.5"/><rect x="2" y="8.5" width="28" height="19" rx="3"/></g><rect x="10" y="13" width="12" height="10" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/></svg> Calculateur MS42/MS43/MS45 : <b>200 €</b></li>
         <li data-i18n="q_i3">🩺 Diagnostic : <b>150 €</b></li>
       </ul>
       <p class="qalt"><span data-i18n="q_alt">Vous préférez écrire ?</span> <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener" data-i18n="q_insta">📷 Message Instagram @ajm_tune</a></p>
@@ -430,7 +418,7 @@
 <section class="s alt" id="cgv">
   <div class="wrap">
     <div class="sh"><div><h2 data-i18n="cgv_h2">Conditions générales de <span>vente</span></h2><p data-i18n="cgv_sub">Cliquez sur un article pour le déplier.</p></div></div>
-    <div class="accs" data-only="fr">
+    <div class="accs">
       <details class="acc"><summary>1. Préambule</summary><div class="accb"><p>
           Les présentes Conditions Générales de Vente (CGV) régissent l’ensemble
           des ventes de produits et services réalisées par AJM Service, ci-après
@@ -709,277 +697,6 @@
           <li>
             Le code est personnel. Le Prestataire peut désactiver un code en cas
             d’usage frauduleux ou de revente.
-          </li>
-        </ul></div></details>
-    </div>
-    <div class="accs" data-only="en">
-      <p class="cgvnote"><em>This English version is a translation provided for convenience. In the event of any discrepancy, the French version prevails.</em></p>
-      <details class="acc"><summary>1. Preamble</summary><div class="accb"><p>
-          These General Terms and Conditions of Sale (T&amp;Cs) govern all sales
-          of products and services made by AJM Service, hereinafter referred to
-          as "the Provider", to its customers, hereinafter referred to as "the
-          Customer". Any order implies the Customer's full and complete
-          acceptance of these T&amp;Cs, which prevail over any other document.
-        </p>
-        <p>
-          AJM Service is a French sole proprietorship (micro-entreprise):
-          <strong>Mathé Axel EI</strong>, SIRET <strong>931 281 521 00019</strong>,
-          <strong>765 Chemin des 2 églises, 26740 Savasse, France</strong>, e-mail:
-          <strong>ajmmciservice@gmail.com</strong>.
-        </p></div></details>
-      <details class="acc"><summary>2. Services offered</summary><div class="accb"><p>
-          The Provider offers engine remapping, vehicle performance optimisation
-          and specific vehicle improvement services. The essential
-          characteristics of the services are presented on the website:
-          <strong>www.ajmmci.fr</strong>.
-        </p>
-        <p>
-          The Provider also offers an online service for modifying BMW MS43 ECU
-          files (hereinafter "the MS43 Service"), as well as downloadable
-          software tools (flasher, logger, etc.). With these tools, the Customer
-          personally selects, downloads and installs the modifications in their
-          ECU.
-        </p></div></details>
-      <details class="acc"><summary>3. Orders</summary><div class="accb"><p>
-          Any order placed by the Customer is considered firm and final once it
-          has been validated by the Provider. Orders may be placed via the
-          website or directly with our team. The Provider reserves the right to
-          refuse an order in the event of non-compliance or a previous incident
-          with the Customer.
-        </p></div></details>
-      <details class="acc"><summary>4. Prices and payment</summary><div class="accb"><h4>4.1. Prices</h4>
-        <p>
-          Service prices are stated in euros, net of tax: VAT not applicable,
-          art. 293 B of the French General Tax Code. The Provider
-          reserves the right to change its prices at any time. However, the
-          applicable price will be the one in force on the date of the order.
-        </p>
-
-        <h4>4.2. Payment terms</h4>
-        <p>
-          Payment is due in full when the order is placed, unless otherwise
-          agreed in writing beforehand. Accepted payment methods are: bank card,
-          bank transfer and cash.
-        </p>
-        <p>
-          MS43 Service access codes are paid online by bank card through the
-          secure payment provider Stripe. The Provider never has access to card
-          details. An invoice is issued and e-mailed to the Customer for each
-          payment.
-        </p>
-        <p>
-          For services that include renting a chassis dyno, payment must be made
-          in advance to book a slot.
-        </p>
-
-        <h4>4.3. Late payment</h4>
-        <p>
-          In the event of late payment, penalties may be applied in accordance
-          with the legislation in force. The Provider may also suspend the
-          performance of services until payment is settled.
-        </p></div></details>
-      <details class="acc"><summary>5. Performance of services</summary><div class="accb"><ul>
-          <li>
-            Services are carried out by appointment, either at the Provider's
-            premises or at the place agreed with the Customer.
-          </li>
-          <li>
-            The Customer undertakes to provide a vehicle in working order. Work
-            on a vehicle with defects or anomalies may be refused.
-          </li>
-          <li>
-            The Provider uses all reasonable means to achieve the optimisation
-            goals agreed with the Customer. However, results depend on many
-            factors (type of vehicle, condition, previous maintenance, etc.), and
-            the Provider cannot guarantee a specific result.
-          </li>
-          <li>
-            Standalone engine management: for standalone engine management
-            systems (Link ECU, Megasquirt, etc.), the Provider handles
-            installation, configuration and custom optimisation. The Customer
-            acknowledges that these systems require specific follow-up, and any
-            subsequent work may be invoiced separately. If the planned base
-            package is exceeded, additional working time will be invoiced by the
-            hour at the hourly rate in force.
-          </li>
-        </ul></div></details>
-      <details class="acc"><summary>6. Warranty and liability</summary><div class="accb"><p>
-          The Provider guarantees that its services comply with the regulations
-          in force on the date they are performed.
-        </p>
-        <p>
-          The Customer is informed that certain modifications may make the
-          vehicle non-compliant with the road traffic regulations in force. The
-          Provider cannot be held liable for any legal or administrative
-          consequences in the event of non-compliant use.
-        </p>
-        <p>
-          The Provider excludes all liability for indirect, consequential or
-          intangible damage.
-        </p>
-
-        <h4>6.1 Specific disclaimer for interventions</h4>
-        <p>
-          The Customer acknowledges that the work carried out by the Provider
-          (remapping, engine optimisation, ECU calibration, chassis dyno tuning,
-          etc.) involves inherent risks related to the condition of the vehicle
-          and its mechanical history, which may lead to failures unrelated to
-          the service.
-        </p>
-        <p>The Provider is not liable for:</p>
-        <ul>
-          <li>
-            Any mechanical failure (engine, gearbox, transmission, ancillaries,
-            etc.) occurring during or after the work;
-          </li>
-          <li>
-            Damage or malfunctions resulting from previously damaged or worn
-            components;
-          </li>
-          <li>
-            Any consequence related to non-compliant use or later modification of
-            the vehicle.
-          </li>
-        </ul>
-        <p>
-          The Customer confirms having been informed of these risks and accepts
-          that the Provider bears no liability beyond the strict scope of the
-          service performed.
-        </p>
-
-        <h4>6.2 Online MS43 Service and downloadable tools</h4>
-        <p>
-          Before downloading any modified file, the Customer declares, by ticking
-          the box provided, that they are acting as a professional or with full
-          knowledge of the risks of modifying an engine ECU.
-        </p>
-        <p>
-          Modified files and tools are provided as is. The Customer is solely
-          responsible for:
-        </p>
-        <ul>
-          <li>reading the original file, keeping it and backing it up;</li>
-          <li>
-            choosing the modifications and checking that they suit their engine,
-            software, vehicle condition and the fuel used;
-          </li>
-          <li>
-            writing (flashing) the file to the ECU and the equipment used to do
-            so (interface, cable, power supply, battery);
-          </li>
-          <li>
-            the use of the modified vehicle, in particular for options intended
-            for off-road or competition use.
-          </li>
-        </ul>
-        <p>
-          Modifications affecting an emissions control device (lambda sensors,
-          catalyst heating…) are reserved for vehicles used exclusively off
-          public roads (motorsport, track, vehicles not driven on public roads).
-          Before downloading such a modification, the Customer declares this by
-          ticking the box provided; this declaration is kept by the Provider. On
-          a vehicle driven on public roads these modifications are prohibited
-          (article L318-3 of the French Highway Code): any such use is the
-          Customer's sole responsibility. The immobiliser (EWS) is not offered.
-        </p>
-        <p>
-          To the extent permitted by law, the Provider cannot be held liable for any material damage (engine,
-          ECU, gearbox, vehicle…) or its consequences, whether resulting from the
-          use of the MS43 Service, a modified file, a downloaded tool, or an
-          interrupted or failed write. The Customer undertakes to check the
-          vehicle's behaviour after any modification, in particular mixture and
-          knock.
-        </p>
-        <p>
-          These limitations do not deprive a consumer Customer of the legal
-          guarantee of conformity for digital content and services (articles
-          L224-25-12 et seq. of the French Consumer Code).
-        </p></div></details>
-      <details class="acc"><summary>7. Withdrawal</summary><div class="accb"><p>
-          In accordance with Article L221-18 of the French Consumer Code, the
-          Customer has 14 days to exercise their right of withdrawal. However,
-          this right does not apply to services fully performed before the end of
-          this period with the Customer's agreement. To exercise this right, the
-          Customer must contact the Provider at the following address:
-          <strong>ajmmciservice@gmail.com</strong>.
-        </p>
-        <p>
-          In accordance with Article L221-28 of the French Consumer Code, the
-          right of withdrawal does not apply to digital content not supplied on
-          a physical medium (modified file, access code, downloaded tool) whose
-          performance has begun with the Customer's prior express consent, the
-          Customer thereby waiving their right of withdrawal. For access codes,
-          this consent is collected through a checkbox before payment and
-          confirmed on the invoice sent to the Customer.
-        </p></div></details>
-      <details class="acc"><summary>8. Dispute resolution</summary><div class="accb"><p>
-          In the event of a dispute, the parties undertake to seek an amicable
-          solution, the Customer first contacting the Provider at
-          <strong>ajmmciservice@gmail.com</strong>.
-        </p>
-        <p>
-          In accordance with articles L612-1 et seq. of the French Consumer
-          Code, a consumer Customer may use the consumer mediator free of
-          charge: <strong>[mediator name, address and website — TO BE
-          COMPLETED]</strong>.
-        </p>
-        <p>
-          Failing agreement, the dispute will be brought before the competent
-          courts. A consumer Customer may always bring proceedings before the
-          court of their place of residence.
-        </p></div></details>
-      <details class="acc"><summary>9. Personal data protection</summary><div class="accb"><p>
-          The data collected is necessary for managing orders and following up
-          business relations. In accordance with the General Data Protection
-          Regulation (GDPR), the Customer has the right to access, rectify and
-          delete their data by contacting the Provider at the following address:
-          <strong>ajmmciservice@gmail.com</strong>. Data is kept for
-          <strong>365 days</strong>.
-        </p>
-        <p>
-          When using the MS43 Service, the original ECU read, the vehicle
-          identification number (VIN) it contains or that the Customer enters,
-          the selected modifications and the Customer's e-mail address are sent
-          to the Provider to follow up the request and operate access codes.
-        </p>
-        <p>
-          Payments are processed by Stripe, which receives the data needed for
-          payment and invoicing (name, address, e-mail). Invoices and accounting
-          records are kept for ten years, as required by law (article L123-22 of
-          the French Commercial Code).
-        </p></div></details>
-      <details class="acc"><summary>10. Acceptance of the T&amp;Cs</summary><div class="accb"><p>
-          The Customer acknowledges having read these T&amp;Cs and accepts them
-          without reservation. The T&amp;Cs may be amended at any time by the
-          Provider, and the amendments will apply to any order placed after
-          their publication.
-        </p></div></details>
-      <details class="acc"><summary>11. MS43 Service access codes</summary><div class="accb"><p>
-          Downloading a file modified by the MS43 Service requires an access
-          code, sold at the price shown on the website at the time of purchase.
-          The code is delivered immediately after payment, on screen and by
-          e-mail.
-        </p>
-        <ul>
-          <li>
-            A code is valid for one ECU only. On the first download it is linked
-            to the vehicle identification number (VIN), the software version and
-            the engine base of the file sent.
-          </li>
-          <li>
-            For that ECU, the Customer may change their choices and download new
-            files with no limit on the number, for as long as the MS43 Service is
-            operated by the Provider.
-          </li>
-          <li>
-            A file from another vehicle, another software version or another
-            engine base is refused. In the event of a justified change (ECU
-            replacement, software update), the Customer may contact the Provider,
-            who may unlink the code.
-          </li>
-          <li>
-            The code is personal. The Provider may disable a code in the event of
-            fraudulent use or resale.
           </li>
         </ul></div></details>
     </div>
