@@ -1,22 +1,28 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page-lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rouler à l'E85 avec une BMW M54 (calculateur MS43) — le guide | AJM Tune</title>
   <meta name="description" content="E85 sur BMW M54 (MS43) et M52TU (MS42) : quel enrichissement choisir, démarrage à froid, hiver, pompe et injecteurs, contrôle des STFT." />
   <link rel="canonical" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
+  <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
+  <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
   <meta name="theme-color" content="#0f1420" />
   <link rel="icon" href="../logo.jpg" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=44" />
 
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="AJM Tune" />
   <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_GB" />
   <meta property="og:title" content="Rouler à l'E85 avec une BMW M54 (MS43) — le guide" />
   <meta property="og:description" content="Quel enrichissement E85 choisir, démarrage à froid, hiver, pompe et injecteurs : tout pour passer votre M54 à l'éthanol." />
   <meta property="og:url" content="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
-  <meta property="og:image" content="https://www.ajmmci.fr/photos/bmw-1.webp" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <script type="application/ld+json">
@@ -28,7 +34,7 @@
         "headline": "Rouler à l'E85 avec une BMW M54 (calculateur MS43)",
         "description": "Quel enrichissement choisir, démarrage à froid, hiver, pompe et injecteurs, avance : le guide pour passer une BMW M54 à l'E85.",
         "url": "https://www.ajmmci.fr/guide-e85-bmw-m54/",
-        "image": "https://www.ajmmci.fr/photos/bmw-1.webp",
+        "image": "https://www.ajmmci.fr/photos/partage-e46.jpg",
         "datePublished": "2026-12-12",
         "inLanguage": "fr",
         "author": { "@type": "Organization", "name": "AJM Tune", "url": "https://www.ajmmci.fr/" },
@@ -63,8 +69,8 @@
   }
   </script>
 
-  <script src="../lang.js"></script>
-  <script src="../index.js" defer></script>
+  <script src="../lang.js?v=44"></script>
+  <script src="../index.js?v=44" defer></script>
   <style>
     .art-hero .in { grid-template-columns: 1fr; padding: 70px 20px 60px; }
     .art-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
@@ -99,20 +105,20 @@
     <nav class="main" aria-label="Menu principal">
       <a href="../#services" data-i18n="nav_services">Prestations</a>
       <a href="../reprogrammation-ms43/">MS43</a>
-      <a href="../tuto-lire-ecrire-ms43/" data-only="fr">Tuto MS4x Flasher</a><a href="../tuto-lire-ecrire-ms43/" data-only="en">MS4x Flasher how-to</a>
+      <a href="../tuto-lire-ecrire-ms43/">Tuto MS4x Flasher</a>
       <a href="../#devis" data-i18n="nav_devis">Devis</a>
       <a href="../ms43/" class="ms" data-i18n="nav_ms43">Outil MS43</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
-      <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
-      <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
+      <a class="on" href="../guide-e85-bmw-m54/" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      <a href="../en/bmw-m54-e85-guide/" hreflang="en" lang="en">EN</a>
     </div>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
   </div>
   <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
-    <a href="../" data-only="fr">Accueil</a><a href="../" data-only="en">Home</a>
-    <a href="../reprogrammation-ms43/" data-only="fr">Reprogrammation MS43</a><a href="../reprogrammation-ms43/" data-only="en">MS43 remapping</a>
-    <a href="../tuto-lire-ecrire-ms43/" data-only="fr">Tuto MS4x Flasher</a><a href="../tuto-lire-ecrire-ms43/" data-only="en">MS4x Flasher how-to</a>
+    <a href="../">Accueil</a>
+    <a href="../reprogrammation-ms43/">Reprogrammation MS43</a>
+    <a href="../tuto-lire-ecrire-ms43/">Tuto MS4x Flasher</a>
     <a href="../ms43/" data-i18n="nav_ms43">Outil MS43</a>
     <a href="../#devis" data-i18n="nav_devis">Devis</a>
   </nav>
@@ -124,13 +130,10 @@
   <div class="ov"></div>
   <div class="wrap in">
     <div>
-      <div class="crumbs"><a href="../">AJM Tune</a> › <a href="../reprogrammation-ms43/" data-only="fr">Reprogrammation MS43</a><a href="../reprogrammation-ms43/" data-only="en">MS43 remapping</a> › <span data-only="fr">Guide E85</span><span data-only="en">E85 guide</span></div>
-      <span class="tag" data-only="fr">Guide · Éthanol E85 · BMW M54 (MS43) · M52TU (MS42)</span>
-      <span class="tag" data-only="en">Guide · E85 ethanol · BMW M54 (MS43) · M52TU (MS42)</span>
-      <h1 data-only="fr">Rouler à l'E85 avec une BMW M54 (MS43)</h1>
-      <h1 data-only="en">Running E85 on a BMW M54 (MS43)</h1>
-      <p class="lead" data-only="fr">Quel enrichissement choisir, comment gérer le démarrage à froid et l'hiver, quoi vérifier sur la pompe et les injecteurs : l'essentiel pour passer votre six cylindres M54 au superéthanol.</p>
-      <p class="lead" data-only="en">Which enrichment to choose, how to handle cold starts and winter, what to check on the pump and injectors: the essentials for switching your M54 straight-six to E85.</p>
+      <div class="crumbs"><a href="../">AJM Tune</a> › <a href="../reprogrammation-ms43/">Reprogrammation MS43</a> › <span>Guide E85</span></div>
+      <span class="tag">Guide · Éthanol E85 · BMW M54 (MS43) · M52TU (MS42)</span>
+      <h1>Rouler à l'E85 avec une BMW M54 (MS43)</h1>
+      <p class="lead">Quel enrichissement choisir, comment gérer le démarrage à froid et l'hiver, quoi vérifier sur la pompe et les injecteurs : l'essentiel pour passer votre six cylindres M54 au superéthanol.</p>
     </div>
   </div>
 </section>
@@ -138,7 +141,7 @@
 <section class="s">
   <div class="wrap">
     <!-- ===== FR ===== -->
-    <article class="art" data-only="fr">
+    <article class="art">
       <p>Le superéthanol <strong>E85</strong> coûte nettement moins cher que le SP98 et son indice d'octane élevé plaît aux moteurs atmosphériques. Le six cylindres <strong>BMW M54</strong> (2.2, 2.5 et 3.0) de la Série 3 E46, de la Série 5 E39, du X5 E53 ou du Z3 le supporte très bien, à condition d'adapter son calculateur <strong>Siemens MS43</strong>.</p>
 
       <h2>Moteurs et <span>calculateurs concernés</span></h2>
@@ -210,74 +213,6 @@
     </article>
 
     <!-- ===== EN ===== -->
-    <article class="art" data-only="en">
-      <p><strong>E85</strong> ethanol is often much cheaper than 98 unleaded, and its high octane rating suits naturally aspirated engines. BMW's <strong>M54</strong> straight-six (2.2, 2.5 and 3.0) in the E46 3 Series, E39 5 Series, E53 X5 or Z3 handles it very well, provided its <strong>Siemens MS43</strong> ECU is adapted.</p>
-
-      <h2>Engines and <span>ECUs covered</span></h2>
-      <table class="tbl">
-        <thead><tr><th>Engine</th><th>ECU</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td><b>M54</b> (2.2, 2.5, 3.0)</td><td>Siemens <b>MS43</b></td><td>✅ Available</td></tr>
-          <tr><td><b>M52TU</b> (2.0, 2.5, 2.8)</td><td>Siemens <b>MS42</b></td><td>🛠️ In development</td></tr>
-        </tbody>
-      </table>
-      <p>The advice in this guide (enrichment level, cold start, STFT check…) applies to both engines. The online tool currently supports the MS43; the MS42 will follow.</p>
-
-      <h2>Why the <span>ECU must be modified</span></h2>
-      <p>Ethanol contains less energy than petrol: to get the same mixture, the engine must inject about <strong>25 to 30% more fuel</strong>. The MS43 corrects a little by itself through the lambda sensors, but not enough for such a gap, especially at full load.</p>
-      <p>Above all, <strong>the MS43 is not flex-fuel</strong>: it has no ethanol sensor, and its narrow-band lambda sensors cannot adapt on their own to a very different ethanol content. The calibration has to match the fuel actually in the tank.</p>
-
-      <h2>Which <span>enrichment</span> to choose?</h2>
-      <p>The MS43 tool offers three levels:</p>
-      <table class="tbl">
-        <thead><tr><th>Level</th><th>Fuel</th><th>Good to know</th></tr></thead>
-        <tbody>
-          <tr><td><b>+21%</b></td><td>Light compromise</td><td>A little lean on pure E85</td></tr>
-          <tr><td><b>+25%</b></td><td>E85 / 98 blend</td><td>Intermediate, versatile</td></tr>
-          <tr><td><b>+29%</b></td><td>Pure E85</td><td>Best for full E85, too rich if a lot of petrol remains</td></tr>
-        </tbody>
-      </table>
-      <p>If you often switch between E85 and 98, <a href="../reprogrammation-ms43/#multifuel">multifuel</a> stores several maps in the ECU, switched with the cruise control buttons.</p>
-
-      <h2>Cold starts and <span>winter</span></h2>
-      <p>Ethanol vaporises poorly when cold: at start-up, part of the fuel does not burn. Without adaptation: long cranking, unstable idle, even stalling on winter mornings.</p>
-      <p>The tool's <strong>cold start</strong> option adapts start-up injection and idle for ethanol. It is essential as soon as you run E85: the tool ticks it automatically when you choose an E85 level.</p>
-      <div class="tip">💡 <b>In deep winter</b>, a little 98 unleaded in the tank makes starting even easier. The actual ethanol content of pump E85 also varies with the season.</div>
-
-      <h2>Pump, injectors, <span>filter</span></h2>
-      <ul>
-        <li><b>Pump and injectors</b>: with 25–30% more flow, they must keep up. On a healthy stock engine this is usually fine; on a built engine or a tired pump, check it.</li>
-        <li><b>Fuel filter</b>: ethanol cleans the fuel system and can loosen deposits. A new filter when switching to E85 is a good precaution.</li>
-        <li><b>Check</b>: after the change, monitor mixture (STFT corrections, see below) and knock, and check again if the fuel changes.</li>
-      </ul>
-
-      <h2>Check the <span>STFT corrections</span></h2>
-      <p>Once the map is written and the tank is filled with ethanol, check the <strong>STFT</strong> (short term fuel trims): the short-term mixture corrections the ECU applies in real time using the lambda sensors. They show whether the chosen E85 level really matches your fuel.</p>
-      <ul>
-        <li><b>When?</b> After writing the map, and every time the fuel changes (switching to ethanol, different blend, winter / summer E85).</li>
-        <li><b>How?</b> With the engine fully warm, log the STFT (with MS43-compatible diagnostic or logging software) at idle, then at steady speed and part load.</li>
-        <li><b>Between −5% and +5%</b>: the E85 level is right.</li>
-        <li><b>Between ±5 and ±7%</b>: borderline, keep an eye on it over several drives.</li>
-        <li><b>Above +7%</b> all the time: the ECU has to add fuel, the mixture is too lean. Move up an E85 level.</li>
-        <li><b>Below −7%</b> all the time: the mixture is too rich. Move down an E85 level.</li>
-      </ul>
-      <div class="tip">💡 STFT only work in <b>closed loop</b> (idle, part load). At full load the ECU no longer corrects with the lambda sensors, so full-load mixture must be right from the map itself: that is why choosing the right level matters.</div>
-      <h2>Use the <span>octane rating</span></h2>
-      <p>E85 resists knock far better than 95 unleaded. The tool's <strong>98 / E85 timing</strong> option uses this margin for more torque and response. Only with 98 or E85, <strong>never with 95</strong>.</p>
-
-      <h2>In <span>short</span></h2>
-      <ol>
-        <li>Read your ECU and keep the stock file (<a href="../tuto-lire-ecrire-ms43/">see the MS4x Flasher how-to</a>).</li>
-        <li>In the <a href="../ms43/">MS43 tool</a>, choose the E85 level matching your fuel; cold start is ticked automatically.</li>
-        <li>Optionally add 98 / E85 timing, then write the file.</li>
-        <li>Check STFT corrections (warm engine) and knock during the first miles; adjust the E85 level if needed.</li>
-      </ol>
-
-      <div class="ctabox">
-        <p><b>Ready to switch your M54 to E85?</b><br>€20 access code per ECU, unlimited re-downloads.</p>
-        <a class="cta white" href="../ms43/">Open the MS43 tool →</a>
-      </div>
-    </article>
   </div>
 </section>
 </main>
