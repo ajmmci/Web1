@@ -33,8 +33,8 @@ nav.main a:hover { color: var(--txt); background: var(--bg2); }
 nav.main a.ms { color: #fff; background: var(--acc2); }
 nav.main a.tl { color: var(--acc); }
 .lang { display: flex; flex-shrink: 0; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
-.lang button { border: 0; padding: 5px 11px; background: transparent; color: var(--mut); font-size: 12px; font-weight: 700; cursor: pointer; }
-.lang button.on { background: var(--acc); color: #fff; }
+.lang button, .lang a { border: 0; padding: 5px 11px; background: transparent; color: var(--mut); font-size: 12px; font-weight: 700; cursor: pointer; }
+.lang button.on, .lang a.on { background: var(--acc); color: #fff; }
 .burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--txt); font-size: 20px; cursor: pointer; }
 .mnav { display: flex; flex-direction: column; padding: 6px 20px 14px; border-top: 1px solid var(--line); }
 .mnav[hidden] { display: none; }

@@ -17,8 +17,8 @@ window.AJM = (function () {
       nav_ms43: "Outil MS43",
 
       hero_tag: "Calibration · ECU BMW · Banc",
-      hero_h1: "Bienvenue chez <em>AJM Tune</em>",
-      hero_lead: "Réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.",
+      hero_h1: "Reprogrammation BMW et calibration moteur près de Valence",
+      hero_lead: "<b>AJM Tune</b> : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.",
       hero_cta: "Demander un devis",
       hero_cta2: "Outil MS43 en ligne",
 
@@ -90,7 +90,7 @@ window.AJM = (function () {
       q_h2: "Demander un <span>devis</span>",
       q_sub: "Remplissez le formulaire, on vous recontacte rapidement.",
       q_i1: "⚙️ Gestion ouverte : <b>300 €</b> <small>(+250 € location du banc, ½ journée à Valence)</small>",
-      q_i2: "🔓 Calculateur MS42/MS43/MS45 : <b>200 €</b>",
+      q_i2: "<svg viewBox=\"0 0 32 32\" width=\"18\" height=\"18\" style=\"vertical-align:-4px\" aria-hidden=\"true\"><g fill=\"#ff8a2a\"><rect x=\"9\" y=\"3\" width=\"14\" height=\"6\" rx=\"1.5\"/><rect x=\"2\" y=\"8.5\" width=\"28\" height=\"19\" rx=\"3\"/></g><rect x=\"10\" y=\"13\" width=\"12\" height=\"10\" rx=\"1.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"/></svg> Calculateur MS42/MS43/MS45 : <b>200 €</b>",
       q_i3: "🩺 Diagnostic : <b>150 €</b>",
       q_alt: "Vous préférez écrire ?",
       q_insta: "📷 Message Instagram @ajm_tune",
@@ -147,8 +147,8 @@ window.AJM = (function () {
       nav_ms43: "MS43 tool",
 
       hero_tag: "Calibration · BMW ECU · Dyno",
-      hero_h1: "Welcome to <em>AJM Tune</em>",
-      hero_lead: "Standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, engine diagnostics and performance parts.",
+      hero_h1: "BMW remapping and engine calibration near Valence, France",
+      hero_lead: "<b>AJM Tune</b>: standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, engine diagnostics and performance parts.",
       hero_cta: "Request a quote",
       hero_cta2: "MS43 online tool",
 
@@ -220,7 +220,7 @@ window.AJM = (function () {
       q_h2: "Request a <span>quote</span>",
       q_sub: "Fill in the form and we will get back to you quickly.",
       q_i1: "⚙️ Standalone ECU: <b>€300</b> <small>(+€250 dyno rental, half a day in Valence)</small>",
-      q_i2: "🔓 MS42/MS43/MS45 ECU: <b>€200</b>",
+      q_i2: "<svg viewBox=\"0 0 32 32\" width=\"18\" height=\"18\" style=\"vertical-align:-4px\" aria-hidden=\"true\"><g fill=\"#ff8a2a\"><rect x=\"9\" y=\"3\" width=\"14\" height=\"6\" rx=\"1.5\"/><rect x=\"2\" y=\"8.5\" width=\"28\" height=\"19\" rx=\"3\"/></g><rect x=\"10\" y=\"13\" width=\"12\" height=\"10\" rx=\"1.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"/></svg> MS42/MS43/MS45 ECU: <b>€200</b>",
       q_i3: "🩺 Diagnostics: <b>€150</b>",
       q_alt: "Prefer to write?",
       q_insta: "📷 Instagram message @ajm_tune",
@@ -269,12 +269,19 @@ window.AJM = (function () {
     }
   };
 
-  // Langue de départ : celle choisie lors d'une visite précédente, sinon le français.
+  // v44 : chaque page a UNE langue (<html data-page-lang="fr"> ou "en").
+  // Elle est mémorisée pour que l'outil MS43 s'ouvre dans la même langue.
   var lang = "fr";
+  var pageLang = document.documentElement.getAttribute("data-page-lang");
   try {
-    var saved = localStorage.getItem("ajm_lang");
-    if (saved && I18N[saved]) lang = saved;
-  } catch (e) {}
+    if (pageLang && I18N[pageLang]) {
+      lang = pageLang;
+      localStorage.setItem("ajm_lang", lang);
+    } else {
+      var saved = localStorage.getItem("ajm_lang");
+      if (saved && I18N[saved]) lang = saved;
+    }
+  } catch (e) { if (pageLang && I18N[pageLang]) lang = pageLang; }
   document.documentElement.lang = lang;
 
   var listeners = [];
@@ -312,6 +319,12 @@ window.AJM = (function () {
   function onChange(fn) { listeners.push(fn); }
 
   document.addEventListener("DOMContentLoaded", applyStatic);
+
+  // FR / EN : on garde la section affichée (#...) en changeant de page
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".lang a");
+    if (a && location.hash) a.href = a.href.split("#")[0] + location.hash;
+  });
 
   return {
     t: t,
