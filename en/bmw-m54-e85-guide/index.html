@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running E85 on a BMW M54 (MS43 ECU): the Guide | AJM Tune</title>
+  <meta name="description" content="E85 on the BMW M54 (MS43) and M52TU (MS42): which enrichment to choose, cold starts, winter, fuel pump and injectors, checking STFT fuel trims." />
+  <link rel="canonical" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
+  <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
+  <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
+  <meta name="theme-color" content="#0f1420" />
+  <link rel="icon" href="../../logo.jpg" />
+  <link rel="stylesheet" href="../../styles.css?v=44" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:title" content="Running E85 on a BMW M54 (MS43) — the guide" />
+  <meta property="og:description" content="Which E85 enrichment to choose, cold starts, winter, pump and injectors: everything you need to switch your M54 to ethanol." />
+  <meta property="og:url" content="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Running E85 on a BMW M54 (MS43 ECU)",
+        "description": "Which enrichment to choose, cold starts, winter, pump and injectors, timing: the guide to switching a BMW M54 to E85.",
+        "url": "https://www.ajmmci.fr/en/bmw-m54-e85-guide/",
+        "image": "https://www.ajmmci.fr/photos/partage-e46.jpg",
+        "datePublished": "2026-12-12",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "AJM Tune", "url": "https://www.ajmmci.fr/" },
+        "publisher": { "@id": "https://www.ajmmci.fr/#business" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AJM Tune", "item": "https://www.ajmmci.fr/en/" },
+          { "@type": "ListItem", "position": 2, "name": "MS43 remapping", "item": "https://www.ajmmci.fr/en/bmw-ms43-remap/" },
+          { "@type": "ListItem", "position": 3, "name": "BMW M54 E85 guide", "item": "https://www.ajmmci.fr/en/bmw-m54-e85-guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../lang.js?v=44"></script>
+  <script src="../../index.js?v=44" defer></script>
+  <style>
+    .art-hero .in { grid-template-columns: 1fr; padding: 70px 20px 60px; }
+    .art-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .art { max-width: 820px; color: var(--mut); font-size: 1.02rem; }
+    .art h2 { color: var(--txt); font-size: 1.5rem; margin: 38px 0 10px; }
+    .art h2 span { color: var(--acc); }
+    .art h3 { color: var(--txt); margin: 22px 0 6px; }
+    .art p { margin: 0 0 14px; }
+    .art strong, .art b { color: var(--txt); }
+    .art ul, .art ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+    .art a { color: #7fb0ff; font-weight: 700; }
+    .crumbs { font-size: .85rem; color: #e8eeff; opacity: .9; margin-bottom: 8px; }
+    .crumbs a { text-decoration: underline; }
+    .tbl { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: .94rem; margin: 6px 0 16px; }
+    .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .tbl th { color: var(--txt); background: var(--bg2); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
+    .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
+    .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
+    .ctabox p { margin: 0; color: #dbe8ff; }
+    .ctabox b { color: #fff; }
+    .art .ctabox a.cta { color: #0b2f66; }
+    @media (max-width: 760px) { .art { font-size: .98rem; } .tbl { font-size: .86rem; } .tbl th, .tbl td { padding: 9px 10px; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="../../en/"><img src="../../logo.jpg" alt="AJM Tune logo" /><span>AJM Tune<small data-i18n="brand_sub">Engine calibration · Valence (26), France</small></span></a>
+    <nav class="main" aria-label="Main menu">
+      <a href="../../en/#services" data-i18n="nav_services">Services</a>
+      <a href="../../en/bmw-ms43-remap/">MS43</a>
+      <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher how-to</a>
+      <a href="../../en/#devis" data-i18n="nav_devis">Quote</a>
+      <a href="../../ms43/" class="ms" data-i18n="nav_ms43">MS43 tool</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <a href="../../guide-e85-bmw-m54/" hreflang="fr" lang="fr">FR</a>
+      <a class="on" href="../../en/bmw-m54-e85-guide/" hreflang="en" lang="en" aria-current="true">EN</a>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Mobile menu">
+    <a href="../../en/">Home</a>
+    <a href="../../en/bmw-ms43-remap/">MS43 remapping</a>
+    <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher how-to</a>
+    <a href="../../ms43/" data-i18n="nav_ms43">MS43 tool</a>
+    <a href="../../en/#devis" data-i18n="nav_devis">Quote</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero art-hero" id="top">
+  <img class="bgimg" src="../../photos/fond-habitacle.webp" alt="" />
+  <div class="ov"></div>
+  <div class="wrap in">
+    <div>
+      <div class="crumbs"><a href="../../en/">AJM Tune</a> › <a href="../../en/bmw-ms43-remap/">MS43 remapping</a> › <span>E85 guide</span></div>
+      <span class="tag">Guide · E85 ethanol · BMW M54 (MS43) · M52TU (MS42)</span>
+      <h1>Running E85 on a BMW M54 (MS43)</h1>
+      <p class="lead">Which enrichment to choose, how to handle cold starts and winter, what to check on the pump and injectors: the essentials for switching your M54 straight-six to E85.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    
+
+    
+    <article class="art">
+      <p><strong>E85</strong> ethanol is often much cheaper than 98 unleaded, and its high octane rating suits naturally aspirated engines. BMW's <strong>M54</strong> straight-six (2.2, 2.5 and 3.0) in the E46 3 Series, E39 5 Series, E53 X5 or Z3 handles it very well, provided its <strong>Siemens MS43</strong> ECU is adapted.</p>
+
+      <h2>Engines and <span>ECUs covered</span></h2>
+      <table class="tbl">
+        <thead><tr><th>Engine</th><th>ECU</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><b>M54</b> (2.2, 2.5, 3.0)</td><td>Siemens <b>MS43</b></td><td>✅ Available</td></tr>
+          <tr><td><b>M52TU</b> (2.0, 2.5, 2.8)</td><td>Siemens <b>MS42</b></td><td>🛠️ In development</td></tr>
+        </tbody>
+      </table>
+      <p>The advice in this guide (enrichment level, cold start, STFT check…) applies to both engines. The online tool currently supports the MS43; the MS42 will follow.</p>
+
+      <h2>Why the <span>ECU must be modified</span></h2>
+      <p>Ethanol contains less energy than petrol: to get the same mixture, the engine must inject about <strong>25 to 30% more fuel</strong>. The MS43 corrects a little by itself through the lambda sensors, but not enough for such a gap, especially at full load.</p>
+      <p>Above all, <strong>the MS43 is not flex-fuel</strong>: it has no ethanol sensor, and its narrow-band lambda sensors cannot adapt on their own to a very different ethanol content. The calibration has to match the fuel actually in the tank.</p>
+
+      <h2>Which <span>enrichment</span> to choose?</h2>
+      <p>The MS43 tool offers three levels:</p>
+      <table class="tbl">
+        <thead><tr><th>Level</th><th>Fuel</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><td><b>+21%</b></td><td>Light compromise</td><td>A little lean on pure E85</td></tr>
+          <tr><td><b>+25%</b></td><td>E85 / 98 blend</td><td>Intermediate, versatile</td></tr>
+          <tr><td><b>+29%</b></td><td>Pure E85</td><td>Best for full E85, too rich if a lot of petrol remains</td></tr>
+        </tbody>
+      </table>
+      <p>If you often switch between E85 and 98, <a href="../../en/bmw-ms43-remap/#multifuel">multifuel</a> stores several maps in the ECU, switched with the cruise control buttons.</p>
+
+      <h2>Cold starts and <span>winter</span></h2>
+      <p>Ethanol vaporises poorly when cold: at start-up, part of the fuel does not burn. Without adaptation: long cranking, unstable idle, even stalling on winter mornings.</p>
+      <p>The tool's <strong>cold start</strong> option adapts start-up injection and idle for ethanol. It is essential as soon as you run E85: the tool ticks it automatically when you choose an E85 level.</p>
+      <div class="tip">💡 <b>In deep winter</b>, a little 98 unleaded in the tank makes starting even easier. The actual ethanol content of pump E85 also varies with the season.</div>
+
+      <h2>Pump, injectors, <span>filter</span></h2>
+      <ul>
+        <li><b>Pump and injectors</b>: with 25–30% more flow, they must keep up. On a healthy stock engine this is usually fine; on a built engine or a tired pump, check it.</li>
+        <li><b>Fuel filter</b>: ethanol cleans the fuel system and can loosen deposits. A new filter when switching to E85 is a good precaution.</li>
+        <li><b>Check</b>: after the change, monitor mixture (STFT corrections, see below) and knock, and check again if the fuel changes.</li>
+      </ul>
+
+      <h2>Check the <span>STFT corrections</span></h2>
+      <p>Once the map is written and the tank is filled with ethanol, check the <strong>STFT</strong> (short term fuel trims): the short-term mixture corrections the ECU applies in real time using the lambda sensors. They show whether the chosen E85 level really matches your fuel.</p>
+      <ul>
+        <li><b>When?</b> After writing the map, and every time the fuel changes (switching to ethanol, different blend, winter / summer E85).</li>
+        <li><b>How?</b> With the engine fully warm, log the STFT (with MS43-compatible diagnostic or logging software) at idle, then at steady speed and part load.</li>
+        <li><b>Between −5% and +5%</b>: the E85 level is right.</li>
+        <li><b>Between ±5 and ±7%</b>: borderline, keep an eye on it over several drives.</li>
+        <li><b>Above +7%</b> all the time: the ECU has to add fuel, the mixture is too lean. Move up an E85 level.</li>
+        <li><b>Below −7%</b> all the time: the mixture is too rich. Move down an E85 level.</li>
+      </ul>
+      <div class="tip">💡 STFT only work in <b>closed loop</b> (idle, part load). At full load the ECU no longer corrects with the lambda sensors, so full-load mixture must be right from the map itself: that is why choosing the right level matters.</div>
+      <h2>Use the <span>octane rating</span></h2>
+      <p>E85 resists knock far better than 95 unleaded. The tool's <strong>98 / E85 timing</strong> option uses this margin for more torque and response. Only with 98 or E85, <strong>never with 95</strong>.</p>
+
+      <div class="warn">⚠️ <b>Regulations</b>: in France, running E85 on public roads in a vehicle not approved as flex-fuel generally requires an approved conversion kit and an updated registration document. Rules differ from country to country: check yours, and ask your insurer, before driving.</div>
+
+      <h2>In <span>short</span></h2>
+      <ol>
+        <li>Read your ECU and keep the stock file (<a href="../../en/ms4x-flasher-ms43-tutorial/">see the MS4x Flasher how-to</a>).</li>
+        <li>In the <a href="../../ms43/">MS43 tool</a>, choose the E85 level matching your fuel; cold start is ticked automatically.</li>
+        <li>Optionally add 98 / E85 timing, then write the file.</li>
+        <li>Check STFT corrections (warm engine) and knock during the first miles; adjust the E85 level if needed.</li>
+      </ol>
+
+      <div class="ctabox">
+        <p><b>Ready to switch your M54 to E85?</b><br>€20 access code per ECU, unlimited re-downloads.</p>
+        <a class="cta white" href="../../ms43/">Open the MS43 tool →</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer_rights">© 2026 AJM Service - All rights reserved</span>
+    <span class="flinks"><a href="../../en/">AJM Tune</a> · <a href="../../en/bmw-ms43-remap/">MS43</a> · <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../../en/#cgv" data-i18n="nav_cgv">T&amp;Cs</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
