@@ -69,11 +69,34 @@
     .msband .feat a:hover { background: rgba(255,255,255,.2); }
     .msband .feat a.all { grid-column: 1 / -1; background: rgba(255,117,0,.9); text-align: center; }
     .msband .feat a.all:hover { background: var(--acc); }
-    /* v43 : galerie 2 x 2 (voitures entieres) ; carrousel inchange sur mobile */
     .hero h1 { font-size: clamp(1.75rem, 3.7vw, 2.8rem); }
+    /* v43 : galerie 2 x 2 (voitures entieres) ; carrousel sur mobile */
     @media (min-width: 761px) { .gal { grid-template-columns: 1fr 1fr; } .gal img { height: clamp(230px, 28vw, 350px); } }
     .gal img.e46 { object-position: 50% 62%; }
     .gal img.e28 { object-position: 50% 92%; }
+    /* v45 : photo en grand + fiche au clic */
+    .gopen { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--r); overflow: hidden; cursor: pointer; font: inherit; }
+    .gopen img { display: block; transition: transform .3s; }
+    .gopen:hover img { transform: scale(1.03); }
+    .gopen:focus-visible, .gdlg button:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+    .gzoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.65); color: #fff; font-size: .8rem; font-weight: 700; }
+    .gopen:hover .gzoom { background: var(--acc); }
+    .gdlg { width: min(1060px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--txt); overflow: auto; }
+    .gdlg::backdrop { background: rgba(5,8,15,.85); }
+    .gdlg[open] { display: flex; flex-direction: column; }
+    .gview { position: relative; flex: 0 1 min(56dvh, 620px); min-height: 200px; background: #05080f; }
+    .gview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .gdlg .gx, .gdlg .gnav { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+    .gdlg .gx:hover, .gdlg .gnav:hover { background: var(--acc); }
+    .gdlg .gx { position: absolute; right: 12px; top: 12px; z-index: 2; }
+    .gdlg .gnav { position: absolute; z-index: 1; top: 50%; margin-top: -22px; }
+    .gprev { left: 12px; } .gnext { right: 12px; }
+    .ginfo { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px 22px; }
+    .ginfo h3 { margin: 4px 0; font-size: 1.35rem; }
+    .ginfo p { margin: 0; color: var(--mut); }
+    .ginfo dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 12px 0 0; }
+    .ginfo dt { color: var(--mut); } .ginfo dd { margin: 0; font-weight: 700; }
+    @media (max-width: 760px) { .gitem { flex: 0 0 80%; scroll-snap-align: start; } .gal .gitem img { width: 100%; } .gview { flex-basis: min(48dvh, 420px); } .ginfo { padding: 16px; } .ginfo .cta { width: 100%; text-align: center; } }
     /* v41 : Multifuel mis en avant */
     .mf.mfhero { position: relative; margin-top: 22px; padding: 28px; gap: 32px; border: 1px solid rgba(110,160,255,.45); background: radial-gradient(120% 140% at 85% 20%, rgba(47,107,255,.35) 0%, transparent 55%), linear-gradient(135deg, #2a3b63 0%, #22304f 55%, #2b2a48 100%); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
     .mfhero .mftxt h3 { margin: 10px 0 8px; font-size: clamp(1.35rem, 2.6vw, 1.8rem); line-height: 1.2; }
@@ -157,7 +180,7 @@
   <div class="wrap in">
     <div>
       <span class="tag" data-i18n="hero_tag">Calibration · ECU BMW · Banc</span>
-      <h1 data-i18n="hero_h1">Reprogrammation BMW et calibration moteur près de Valence</h1>
+      <h1><span>Reprogrammation BMW et calibration moteur</span></h1>
       <p class="lead" data-i18n="hero_lead"><b>AJM Tune</b> : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, diagnostic moteur et pièces performance.</p>
       <div class="btns">
         <a class="cta" href="#devis" data-i18n="hero_cta">Demander un devis</a>
@@ -355,13 +378,76 @@
       <div><h2 data-i18n="real_h2">Nos <span>réalisations</span></h2><p data-i18n="real_sub">Plus de projets sur Instagram.</p></div>
       <a class="cta ghost" href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">📷 @ajm_tune</a>
     </div>
+    <!-- v45 : un clic ouvre la photo en grand avec sa fiche (div.gfiche).
+         Pour completer une voiture : ajouter des lignes <dt>/<dd> dans un <dl> de sa fiche. -->
     <div class="gal">
-      <img class="e46" src="photos/bmw-e46-drift.webp" alt="BMW E46 de drift, calibration AJM Tune" loading="lazy" />
-      <img src="photos/mx5-1.webp" alt="Mazda MX-5 préparée par AJM Tune" loading="lazy" />
-      <img src="photos/bmw-2.webp" alt="BMW préparée par AJM Tune" loading="lazy" />
-      <img class="e28" src="photos/bmw-1.webp" alt="BMW E28 préparée par AJM Tune" loading="lazy" />
+      <div class="gitem"><button type="button" class="gopen"><img class="e46" src="photos/bmw-e46-drift.webp" alt="BMW E46 de drift, calibration AJM Tune" loading="lazy" /><span class="gzoom"><span>Voir</span> ⤢</span></button>
+        <div class="gfiche" hidden>
+          <span class="gtag">Drift</span>
+          <h3>BMW E46</h3>
+          <p>Berline Série 3 E46 préparée pour le drift.</p>
+          <dl>
+            <dt>Moteur</dt><dd>M54B30 (3.0 six cylindres)</dd>
+            <dt>Calculateur</dt><dd>Siemens MS43</dd>
+            <dt>Calibration AJM Tune</dt><dd>E85 · Hardcut</dd>
+            <dt>Échappement</dt><dd>Ligne complète Malian Exhausts</dd>
+          </dl>
+        </div></div>
+      <div class="gitem"><button type="button" class="gopen"><img src="photos/mx5-1.webp" alt="Mazda MX-5 préparée par AJM Tune" loading="lazy" /><span class="gzoom"><span>Voir</span> ⤢</span></button>
+        <div class="gfiche" hidden>
+          <span class="gtag">Roadster</span>
+          <h3>Mazda MX-5 NA 1.8 Turbo</h3>
+          <p>Roadster NA passé au turbo.</p>
+          <dl>
+            <dt>Moteur</dt><dd>1.8 turbo</dd>
+            <dt>Turbo</dt><dd>TD04 hybride · 1 bar</dd>
+            <dt>Calculateur</dt><dd>Motorsport Electronics</dd>
+            <dt>Carburant</dt><dd>E85</dd>
+            <dt>Puissance</dt><dd>280 ch mesurés au banc</dd>
+          </dl>
+        </div></div>
+      <div class="gitem"><button type="button" class="gopen"><img src="photos/bmw-2.webp" alt="BMW préparée par AJM Tune" loading="lazy" /><span class="gzoom"><span>Voir</span> ⤢</span></button>
+        <div class="gfiche" hidden>
+          <span class="gtag">Moteur</span>
+          <h3>BMW E28 520i : le moteur</h3>
+          <p>Le moteur de la BMW E28 520i.</p>
+          <dl>
+            <dt>Moteur</dt><dd>M20B20 stroker 2.3</dd>
+            <dt>Admission</dt><dd>Papillons individuels (ITB)</dd>
+            <dt>Calculateur</dt><dd>MaxxECU Street</dd>
+            <dt>Carburant</dt><dd>Flexfuel (capteur éthanol)</dd>
+            <dt>Allumage</dt><dd>Une bobine par bougie (COP)</dd>
+            <dt>Puissance</dt><dd>180 ch</dd>
+          </dl>
+        </div></div>
+      <div class="gitem"><button type="button" class="gopen"><img class="e28" src="photos/bmw-1.webp" alt="BMW E28 préparée par AJM Tune" loading="lazy" /><span class="gzoom"><span>Voir</span> ⤢</span></button>
+        <div class="gfiche" hidden>
+          <span class="gtag">Classique</span>
+          <h3>BMW E28 520i</h3>
+          <p>Berline Série 5 E28 préparée par AJM Tune.</p>
+          <dl>
+            <dt>Moteur</dt><dd>M20B20 stroker 2.3</dd>
+            <dt>Admission</dt><dd>Papillons individuels (ITB)</dd>
+            <dt>Calculateur</dt><dd>MaxxECU Street</dd>
+            <dt>Carburant</dt><dd>Flexfuel (capteur éthanol)</dd>
+            <dt>Allumage</dt><dd>Une bobine par bougie (COP)</dd>
+            <dt>Puissance</dt><dd>180 ch</dd>
+          </dl>
+        </div></div>
     </div>
   </div>
+  <dialog class="gdlg" id="gdlg" aria-labelledby="gdlgt">
+    <button type="button" class="gx" aria-label="Fermer">&times;</button>
+    <div class="gview">
+      <button type="button" class="gnav gprev" aria-label="Photo précédente">‹</button>
+      <img id="gimg" alt="" />
+      <button type="button" class="gnav gnext" aria-label="Photo suivante">›</button>
+    </div>
+    <div class="ginfo">
+      <div id="gtxt"></div>
+      <a class="cta" id="gdevis" href="#devis"><span>Un projet similaire ? Demander un devis</span></a>
+    </div>
+  </dialog>
 </section>
 
 <!-- ================= Devis ================= -->
@@ -725,6 +811,44 @@
   <button class="x" type="button" id="vclose" aria-label="Fermer">&times;</button>
   <video id="vfull" src="videos/demo-multifuel.mp4" poster="videos/demo-multifuel.jpg" controls muted loop playsinline preload="none"></video>
 </div>
+
+<script>
+  // v45 : fenetre photo + fiche des realisations
+  (function () {
+    var dlg = document.getElementById('gdlg'), items = [].slice.call(document.querySelectorAll('.gitem')), cur = 0;
+    if (!dlg || !dlg.showModal) return;
+    var img = document.getElementById('gimg'), txt = document.getElementById('gtxt');
+    function show(n) {
+      cur = (n + items.length) % items.length;
+      var src = items[cur].querySelector('img');
+      img.src = src.src; img.alt = src.alt;
+      txt.innerHTML = items[cur].querySelector('.gfiche').innerHTML;
+      var h = txt.querySelector('h3'); if (h) h.id = 'gdlgt';
+    }
+    items.forEach(function (it, n) {
+      it.querySelector('.gopen').addEventListener('click', function () {
+        show(n); dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('.gx').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('.gprev').addEventListener('click', function () { show(cur - 1); });
+    dlg.querySelector('.gnext').addEventListener('click', function () { show(cur + 1); });
+    document.getElementById('gdevis').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+    var x0 = null;
+    img.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    img.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 45) show(cur + (d < 0 ? 1 : -1));
+    });
+  })();
+</script>
 
 </body>
 </html>
