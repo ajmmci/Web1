@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr" data-page-lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS43 Logger : enregistrer les valeurs moteur d'une BMW M54 | AJM Tune</title>
+  <meta name="description" content="MS43 Logger, logiciel Windows gratuit pour BMW M54 (Siemens MS43) : téléchargement, branchement, choix des voies, log STFT, LTFT, avance et cliquetis." />
+  <link rel="canonical" href="https://www.ajmmci.fr/guide-ms43-logger/" />
+  <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-ms43-logger/" />
+  <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <meta name="theme-color" content="#0f1420" />
+  <link rel="icon" href="../logo.jpg" />
+  <link rel="stylesheet" href="../styles.css?v=44" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:title" content="MS43 Logger : le guide" />
+  <meta property="og:description" content="Télécharger MS43 Logger et enregistrer STFT, LTFT, avance et cliquetis de votre BMW M54, pas à pas." />
+  <meta property="og:url" content="https://www.ajmmci.fr/guide-ms43-logger/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "MS43 Logger : enregistrer les valeurs moteur d'une BMW M54",
+        "description": "Télécharger et utiliser MS43 Logger pour enregistrer STFT, LTFT, avance et cliquetis d'un calculateur Siemens MS43 (BMW M54).",
+        "url": "https://www.ajmmci.fr/guide-ms43-logger/",
+        "image": "https://www.ajmmci.fr/photos/partage-e46.jpg",
+        "datePublished": "2026-12-17",
+        "inLanguage": "fr",
+        "author": { "@type": "Organization", "name": "AJM Tune", "url": "https://www.ajmmci.fr/" },
+        "publisher": { "@id": "https://www.ajmmci.fr/#business" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AJM Tune", "item": "https://www.ajmmci.fr/" },
+          { "@type": "ListItem", "position": 2, "name": "Reprogrammation MS43", "item": "https://www.ajmmci.fr/reprogrammation-ms43/" },
+          { "@type": "ListItem", "position": 3, "name": "Guide MS43 Logger", "item": "https://www.ajmmci.fr/guide-ms43-logger/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../lang.js?v=44"></script>
+  <script src="../index.js?v=44" defer></script>
+  <style>
+    .art-hero .in { grid-template-columns: 1fr; padding: 70px 20px 60px; }
+    .art-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .art { max-width: 820px; color: var(--mut); font-size: 1.02rem; }
+    .art h2 { color: var(--txt); font-size: 1.5rem; margin: 38px 0 10px; }
+    .art h2 span { color: var(--acc); }
+    .art h3 { color: var(--txt); margin: 22px 0 6px; }
+    .art p { margin: 0 0 14px; }
+    .art strong, .art b { color: var(--txt); }
+    .art ul, .art ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+    .art a { color: #7fb0ff; font-weight: 700; }
+    .crumbs { font-size: .85rem; color: #e8eeff; opacity: .9; margin-bottom: 8px; }
+    .crumbs a { text-decoration: underline; }
+    .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
+    .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
+    .tbl { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: .94rem; margin: 6px 0 16px; }
+    .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { color: var(--txt); background: var(--bg2); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .fig { margin: 14px 0 20px; max-width: 720px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .fig figcaption { font-size: .9rem; margin-top: 10px; line-height: 1.5; }
+    .logbox { margin: 20px 0; padding: 22px; border: 1px solid rgba(255,117,0,.45); border-radius: 16px; background: var(--card); }
+    .art .logbox h2 { margin: 0 0 6px; }
+    .art .logbox a.cta { color: #fff; display: inline-block; margin-bottom: 8px; }
+    .art .logbox p:last-child { margin-bottom: 0; font-size: .9rem; }
+    .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
+    .ctabox p { margin: 0; color: #dbe8ff; }
+    .ctabox b { color: #fff; }
+    .art .ctabox a.cta { color: #0b2f66; }
+    @media (max-width: 760px) { .art { font-size: .98rem; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="../"><img src="../logo.jpg" alt="Logo AJM Tune" /><span>AJM Tune<small data-i18n="brand_sub">Calibration moteur · Valence (26)</small></span></a>
+    <nav class="main" aria-label="Menu principal">
+      <a href="../#services" data-i18n="nav_services">Prestations</a>
+      <a href="../reprogrammation-ms43/">MS43</a>
+      <a href="../guide-e85-bmw-m54/">Guide E85</a>
+      <a href="../tuto-lire-ecrire-ms43/">Tuto MS4x Flasher</a>
+      <a href="../#devis" data-i18n="nav_devis">Devis</a>
+      <a href="../ms43/" class="ms" data-i18n="nav_ms43">Outil MS43</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <a class="on" href="../guide-ms43-logger/" hreflang="fr" lang="fr" aria-current="true">FR</a>
+      <a href="../en/ms43-logger-guide/" hreflang="en" lang="en">EN</a>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
+    <a href="../">Accueil</a>
+    <a href="../reprogrammation-ms43/">Reprogrammation MS43</a>
+    <a href="../guide-e85-bmw-m54/">Guide E85</a>
+    <a href="../tuto-lire-ecrire-ms43/">Tuto MS4x Flasher</a>
+    <a href="../ms43/" data-i18n="nav_ms43">Outil MS43</a>
+    <a href="../#devis" data-i18n="nav_devis">Devis</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero art-hero" id="top">
+  <img class="bgimg" src="../photos/fond-habitacle.webp" alt="" />
+  <div class="ov"></div>
+  <div class="wrap in">
+    <div>
+      <div class="crumbs"><a href="../">AJM Tune</a> › <a href="../reprogrammation-ms43/">Reprogrammation MS43</a> › <span>Guide MS43 Logger</span></div>
+      <span class="tag">Guide · Siemens MS43 · Logiciel Windows</span>
+      <h1>MS43 Logger : enregistrer les valeurs de votre moteur</h1>
+      <p class="lead">Richesse, avance, cliquetis, températures : téléchargez notre logiciel gratuit et suivez ce que fait vraiment le calculateur de votre BMW M54.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <!-- ===== FR ===== -->
+    <article class="art">
+      <p><strong>MS43 Logger</strong> affiche et enregistre les valeurs du calculateur <strong>Siemens MS43</strong> pendant que le moteur tourne. C'est le moyen de vérifier une cartographie, de contrôler la richesse à l'E85 ou de chercher une panne avec de vrais chiffres.</p>
+
+      <div class="logbox" id="telecharger">
+        <h2>Télécharger <span>MS43 Logger</span></h2>
+        <p>Gratuit, en français et en anglais, sans installation.</p>
+        <a class="cta" href="../telechargements/ms43logger.zip" download>Télécharger (ZIP, 420 Ko)</a>
+        <p>Windows 10 ou 11. Le logiciel n'est pas signé : Windows peut afficher un avertissement au premier lancement.</p>
+      </div>
+
+      <h2 id="materiel">Ce qu'il <span>faut</span></h2>
+      <ul>
+        <li>Une BMW à moteur <b>M54</b> avec calculateur <b>Siemens MS43</b>.</li>
+        <li>Un ordinateur sous Windows 10 ou 11.</li>
+        <li>Un <b>câble K+DCAN USB</b>, le même que pour MS4x Flasher (<a href="../tuto-lire-ecrire-ms43/#materiel">voir le câble conseillé</a>).</li>
+      </ul>
+
+      <h2 id="connexion">1. Se <span>connecter</span></h2>
+      <ol>
+        <li>Décompressez le zip dans un dossier, puis lancez <b>ms43logger.exe</b>.</li>
+        <li>Fermez MS4x Flasher : un seul logiciel à la fois peut utiliser le câble.</li>
+        <li>Branchez le câble sur la prise OBD et mettez le contact.</li>
+        <li>Choisissez le <b>port</b> du câble, laissez la requête sur <b>Valeurs moteur</b>, puis cliquez sur <b>Connecter</b>.</li>
+      </ol>
+      <figure class="fig"><img src="img/connexion-fr.png" width="1014" height="212" loading="lazy" alt="MS43 Logger : choix du port et bouton Connecter" />
+        <figcaption>Le port est vide ici, car aucun câble n'était branché pendant la capture.</figcaption></figure>
+
+      <h2 id="voies">2. Choisir les <span>voies</span></h2>
+      <p>Dans l'onglet <b>Choix des voies</b>, cochez les valeurs à afficher et à enregistrer. Gardez seulement celles qui servent : le log sera bien plus facile à lire.</p>
+      <figure class="fig"><img src="img/voies-fr.png" width="1014" height="722" loading="lazy" alt="MS43 Logger : onglet Choix des voies" />
+        <figcaption>Exemple de réglage pour contrôler la richesse. <b>CT</b> = court terme (STFT), <b>LT</b> = long terme (LTFT).</figcaption></figure>
+      <table class="tbl">
+        <thead><tr><th>Vous voulez vérifier</th><th>Voies à cocher</th></tr></thead>
+        <tbody>
+          <tr><td><b>La richesse, l'E85</b></td><td>Régime, charge moteur, corrections CT et LT des deux bancs, température d'eau</td></tr>
+          <tr><td><b>L'avance et le cliquetis</b></td><td>Régime, charge moteur, avance, knock retard, températures d'air et d'eau</td></tr>
+          <tr><td><b>Une prise d'air</b></td><td>Régime, débit d'air, papillon, corrections CT et LT des deux bancs</td></tr>
+          <tr><td><b>Les sondes lambda</b></td><td>Régime, tensions lambda B1S1 et B2S1, corrections CT</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="enregistrer">3. <span>Enregistrer</span></h2>
+      <ol>
+        <li>Vérifiez dans l'onglet <b>Mesures</b> que les valeurs bougent. Vous pouvez glisser une ligne pour changer l'ordre.</li>
+        <li>Cliquez sur <b>Enregistrer</b>, puis choisissez le nom et le dossier.</li>
+        <li>Faites votre mesure : moteur chaud, au ralenti, puis à vitesse stabilisée selon ce que vous cherchez.</li>
+        <li>Cliquez sur <b>Arrêter et sauvegarder</b>.</li>
+      </ol>
+      <div class="warn">⚠️ <b>En roulant</b>, confiez l'ordinateur à un passager. Faites les essais à pleine charge sur circuit ou sur un banc, jamais sur route ouverte.</div>
+      <div class="tip">💡 Après un log avec les <b>sondes lambda</b>, coupez le contact quelques secondes. Pour lire ces voies, le logiciel envoie au calculateur une liste de mesures ; la coupure le remet dans son état habituel.</div>
+
+      <h2 id="lire">4. Lire le <span>log</span></h2>
+      <p>Chaque enregistrement crée deux fichiers : un <b>.mlg</b>, à ouvrir avec MegaLogViewer pour voir les courbes, et un <b>.csv</b>, à ouvrir avec Excel.</p>
+      <ul>
+        <li><b>Corrections CT et LT</b> : c'est leur total qui compte. La méthode et les seuils sont dans <a href="../guide-e85-bmw-m54/#stft-ltft">STFT et LTFT : vérifier la richesse</a>.</li>
+        <li><b>Knock retard</b> : 0 = aucun retrait d'avance. S'il s'active souvent en charge, vérifiez le carburant et l'avance avant de continuer.</li>
+        <li><b>Tensions lambda</b> : moteur chaud au ralenti, elles doivent osciller entre environ 0,1 et 0,8 V.</li>
+        <li><b>Température d'eau</b> : attendez que le moteur soit bien chaud avant de juger la richesse.</li>
+      </ul>
+
+      <h2 id="problemes">En cas de <span>problème</span></h2>
+      <table class="tbl">
+        <thead><tr><th>Message</th><th>Que faire</th></tr></thead>
+        <tbody>
+          <tr><td><b>Aucun port COM</b></td><td>Branchez le câble et vérifiez que son pilote est installé dans Windows</td></tr>
+          <tr><td><b>Port occupé</b></td><td>Fermez MS4x Flasher ou tout autre logiciel qui utilise le câble</td></tr>
+          <tr><td><b>Écho seul : le DME ne répond pas</b></td><td>Mettez le contact et vérifiez l'interrupteur du câble, s'il en a un</td></tr>
+          <tr><td><b>DME non reconnu</b></td><td>Les LTFT, le knock retard et les sondes lambda ne sont pas disponibles sur cette version de calculateur ; les autres voies fonctionnent</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ctabox">
+        <p><b>Votre log montre un mauvais réglage ?</b><br>Ajustez votre fichier dans l'outil MS43 : 20 € par calculateur.</p>
+        <a class="cta white" href="../ms43/">Ouvrir l'outil MS43 →</a>
+      </div>
+    </article>
+    <!-- ===== EN ===== -->
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer_rights">© 2026 AJM Service - Tous droits réservés</span>
+    <span class="flinks"><a href="../">AJM Tune</a> · <a href="../reprogrammation-ms43/">MS43</a> · <a href="../guide-e85-bmw-m54/">E85</a> · <a href="../tuto-lire-ecrire-ms43/">MS4x Flasher</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../#cgv" data-i18n="nav_cgv">CGV</a></span>
+  </div>
+</footer>
+
+
+</body>
+</html>
