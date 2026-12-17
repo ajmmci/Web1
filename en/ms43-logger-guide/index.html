@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-page-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS43 Logger: Log Engine Data on a BMW M54 | AJM Tune</title>
+  <meta name="description" content="MS43 Logger, free Windows software for the BMW M54 (Siemens MS43): download, connection, channels, logging STFT, LTFT, timing and knock." />
+  <link rel="canonical" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-ms43-logger/" />
+  <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <meta name="theme-color" content="#0f1420" />
+  <link rel="icon" href="../../logo.jpg" />
+  <link rel="stylesheet" href="../../styles.css?v=44" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="AJM Tune" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:locale:alternate" content="fr_FR" />
+  <meta property="og:title" content="MS43 Logger: the guide" />
+  <meta property="og:description" content="Download MS43 Logger and record STFT, LTFT, timing and knock on your BMW M54, step by step." />
+  <meta property="og:url" content="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "MS43 Logger: recording the engine values of a BMW M54",
+        "description": "Download and use MS43 Logger to record STFT, LTFT, timing and knock on a Siemens MS43 ECU (BMW M54).",
+        "url": "https://www.ajmmci.fr/en/ms43-logger-guide/",
+        "image": "https://www.ajmmci.fr/photos/partage-e46.jpg",
+        "datePublished": "2026-12-17",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "AJM Tune", "url": "https://www.ajmmci.fr/" },
+        "publisher": { "@id": "https://www.ajmmci.fr/#business" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AJM Tune", "item": "https://www.ajmmci.fr/en/" },
+          { "@type": "ListItem", "position": 2, "name": "MS43 remapping", "item": "https://www.ajmmci.fr/en/bmw-ms43-remap/" },
+          { "@type": "ListItem", "position": 3, "name": "MS43 Logger guide", "item": "https://www.ajmmci.fr/en/ms43-logger-guide/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="../../lang.js?v=44"></script>
+  <script src="../../index.js?v=44" defer></script>
+  <style>
+    .art-hero .in { grid-template-columns: 1fr; padding: 70px 20px 60px; }
+    .art-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .art { max-width: 820px; color: var(--mut); font-size: 1.02rem; }
+    .art h2 { color: var(--txt); font-size: 1.5rem; margin: 38px 0 10px; }
+    .art h2 span { color: var(--acc); }
+    .art h3 { color: var(--txt); margin: 22px 0 6px; }
+    .art p { margin: 0 0 14px; }
+    .art strong, .art b { color: var(--txt); }
+    .art ul, .art ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; }
+    .art a { color: #7fb0ff; font-weight: 700; }
+    .crumbs { font-size: .85rem; color: #e8eeff; opacity: .9; margin-bottom: 8px; }
+    .crumbs a { text-decoration: underline; }
+    .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
+    .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
+    .tbl { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: .94rem; margin: 6px 0 16px; }
+    .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { color: var(--txt); background: var(--bg2); }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .fig { margin: 14px 0 20px; max-width: 720px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .fig figcaption { font-size: .9rem; margin-top: 10px; line-height: 1.5; }
+    .logbox { margin: 20px 0; padding: 22px; border: 1px solid rgba(255,117,0,.45); border-radius: 16px; background: var(--card); }
+    .art .logbox h2 { margin: 0 0 6px; }
+    .art .logbox a.cta { color: #fff; display: inline-block; margin-bottom: 8px; }
+    .art .logbox p:last-child { margin-bottom: 0; font-size: .9rem; }
+    .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
+    .ctabox p { margin: 0; color: #dbe8ff; }
+    .ctabox b { color: #fff; }
+    .art .ctabox a.cta { color: #0b2f66; }
+    @media (max-width: 760px) { .art { font-size: .98rem; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="../../en/"><img src="../../logo.jpg" alt="AJM Tune logo" /><span>AJM Tune<small data-i18n="brand_sub">Engine calibration · Valence (26), France</small></span></a>
+    <nav class="main" aria-label="Main menu">
+      <a href="../../en/#services" data-i18n="nav_services">Services</a>
+      <a href="../../en/bmw-ms43-remap/">MS43</a>
+      <a href="../../en/bmw-m54-e85-guide/">E85 guide</a>
+      <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher how-to</a>
+      <a href="../../en/#devis" data-i18n="nav_devis">Quote</a>
+      <a href="../../ms43/" class="ms" data-i18n="nav_ms43">MS43 tool</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <a href="../../guide-ms43-logger/" hreflang="fr" lang="fr">FR</a>
+      <a class="on" href="../../en/ms43-logger-guide/" hreflang="en" lang="en" aria-current="true">EN</a>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  </div>
+  <nav class="mnav" id="mnav" hidden aria-label="Mobile menu">
+    <a href="../../en/">Home</a>
+    <a href="../../en/bmw-ms43-remap/">MS43 remapping</a>
+    <a href="../../en/bmw-m54-e85-guide/">E85 guide</a>
+    <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher how-to</a>
+    <a href="../../ms43/" data-i18n="nav_ms43">MS43 tool</a>
+    <a href="../../en/#devis" data-i18n="nav_devis">Quote</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero art-hero" id="top">
+  <img class="bgimg" src="../../photos/fond-habitacle.webp" alt="" />
+  <div class="ov"></div>
+  <div class="wrap in">
+    <div>
+      <div class="crumbs"><a href="../../en/">AJM Tune</a> › <a href="../../en/bmw-ms43-remap/">MS43 remapping</a> › <span>MS43 Logger guide</span></div>
+      <span class="tag">Guide · Siemens MS43 · Windows software</span>
+      <h1>MS43 Logger: recording your engine's values</h1>
+      <p class="lead">Mixture, timing, knock, temperatures: download our free software and see what your BMW M54's ECU is really doing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    
+    
+    <article class="art">
+      <p><strong>MS43 Logger</strong> displays and records the values of the <strong>Siemens MS43</strong> ECU while the engine is running. It lets you check a map, verify the mixture on E85 or track down a fault using real figures.</p>
+
+      <div class="logbox" id="download">
+        <h2>Download <span>MS43 Logger</span></h2>
+        <p>Free, in English and French, no installation.</p>
+        <a class="cta" href="../../telechargements/ms43logger.zip" download>Download (ZIP, 420 KB)</a>
+        <p>Windows 10 or 11. The program is not signed: Windows may show a warning the first time you run it.</p>
+      </div>
+
+      <h2 id="hardware">What you <span>need</span></h2>
+      <ul>
+        <li>A BMW with an <b>M54</b> engine and a <b>Siemens MS43</b> ECU.</li>
+        <li>A computer running Windows 10 or 11.</li>
+        <li>A <b>K+DCAN USB cable</b>, the same one used with MS4x Flasher (<a href="../../en/ms4x-flasher-ms43-tutorial/">see the how-to</a>).</li>
+      </ul>
+
+      <h2 id="connect">1. <span>Connect</span></h2>
+      <ol>
+        <li>Unzip the file into a folder, then run <b>ms43logger.exe</b>.</li>
+        <li>Close MS4x Flasher: only one program at a time can use the cable.</li>
+        <li>Plug the cable into the OBD socket and switch the ignition on.</li>
+        <li>Choose the cable's <b>port</b>, leave the request on <b>Engine values</b>, then click <b>Connect</b>.</li>
+      </ol>
+      <figure class="fig"><img src="../../guide-ms43-logger/img/connexion-en.png" width="1014" height="212" loading="lazy" alt="MS43 Logger: port selection and Connect button" />
+        <figcaption>The port is empty here because no cable was plugged in for the screenshot.</figcaption></figure>
+
+      <h2 id="channels">2. Choose the <span>channels</span></h2>
+      <p>In the <b>Channels</b> tab, tick the values to display and record. Keep only the ones you need: the log will be much easier to read.</p>
+      <figure class="fig"><img src="../../guide-ms43-logger/img/voies-en.png" width="1014" height="722" loading="lazy" alt="MS43 Logger: Channels tab" />
+        <figcaption>Example set-up for checking the mixture: <b>short-term</b> trims (STFT) and <b>long-term</b> trims (LTFT).</figcaption></figure>
+      <table class="tbl">
+        <thead><tr><th>You want to check</th><th>Channels to tick</th></tr></thead>
+        <tbody>
+          <tr><td><b>Mixture, E85</b></td><td>Engine speed, engine load, short-term and long-term trims of both banks, coolant temperature</td></tr>
+          <tr><td><b>Timing and knock</b></td><td>Engine speed, engine load, ignition advance, knock retard, intake air and coolant temperatures</td></tr>
+          <tr><td><b>An air leak</b></td><td>Engine speed, air mass, throttle, short-term and long-term trims of both banks</td></tr>
+          <tr><td><b>The O2 sensors</b></td><td>Engine speed, O2 sensors B1S1 and B2S1, short-term trims</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="record">3. <span>Record</span></h2>
+      <ol>
+        <li>In the <b>Measurements</b> tab, check that the values are moving. You can drag a row to change the order.</li>
+        <li>Click <b>Record</b>, then choose the file name and folder.</li>
+        <li>Take your measurement: engine warm, at idle, then at steady speed, depending on what you are looking for.</li>
+        <li>Click <b>Stop and save</b>.</li>
+      </ol>
+      <div class="warn">⚠️ <b>While driving</b>, let a passenger handle the computer. Do full-load runs on a track or a dyno, never on public roads.</div>
+      <div class="tip">💡 After a log using the <b>O2 sensor</b> channels, switch the ignition off for a few seconds. To read these channels, the software sends the ECU a list of measurements; this returns it to its usual state.</div>
+
+      <h2 id="read">4. Read the <span>log</span></h2>
+      <p>Each recording creates two files: an <b>.mlg</b>, to open in MegaLogViewer and see the curves, and a <b>.csv</b>, to open in Excel. The CSV uses the French format (semicolons and decimal commas).</p>
+      <ul>
+        <li><b>Short-term and long-term trims</b>: what matters is their total. The method and limits are in <a href="../../en/bmw-m54-e85-guide/#stft-ltft-en">STFT and LTFT: checking the mixture</a>.</li>
+        <li><b>Knock retard</b>: 0 = no timing removed. If it is often active under load, check the fuel and the timing before going further.</li>
+        <li><b>O2 sensor voltages</b>: with a warm engine at idle, they should swing between about 0.1 and 0.8 V.</li>
+        <li><b>Coolant temperature</b>: wait until the engine is fully warm before judging the mixture.</li>
+      </ul>
+
+      <h2 id="problems">If something goes <span>wrong</span></h2>
+      <table class="tbl">
+        <thead><tr><th>Message</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><b>No COM port</b></td><td>Plug in the cable and check that its driver is installed in Windows</td></tr>
+          <tr><td><b>Port busy</b></td><td>Close MS4x Flasher or any other program using the cable</td></tr>
+          <tr><td><b>Echo only: the DME is not responding</b></td><td>Switch the ignition on and check the switch on the cable, if it has one</td></tr>
+          <tr><td><b>Unknown DME</b></td><td>LTFT, knock retard and O2 sensor channels are not available on this ECU version; the other channels work</td></tr>
+        </tbody>
+      </table>
+
+      <div class="ctabox">
+        <p><b>Does your log show a wrong setting?</b><br>Adjust your file in the MS43 tool: €20 per ECU.</p>
+        <a class="cta white" href="../../ms43/">Open the MS43 tool →</a>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="footer_rights">© 2026 AJM Service - All rights reserved</span>
+    <span class="flinks"><a href="../../en/">AJM Tune</a> · <a href="../../en/bmw-ms43-remap/">MS43</a> · <a href="../../en/bmw-m54-e85-guide/">E85</a> · <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../../en/#cgv" data-i18n="nav_cgv">T&amp;Cs</a></span>
+  </div>
+</footer>
+
+
+</body>
+</html>
