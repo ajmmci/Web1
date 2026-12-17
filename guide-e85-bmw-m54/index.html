@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rouler à l'E85 avec une BMW M54 (calculateur MS43) — le guide | AJM Tune</title>
-  <meta name="description" content="E85 sur BMW M54 (MS43) et M52TU (MS42) : quel enrichissement choisir, démarrage à froid, hiver, pompe et injecteurs, contrôle des STFT." />
+  <meta name="description" content="E85 sur BMW M54 (MS43) et M52TU (MS42) : quel enrichissement choisir, démarrage à froid, hiver, pompe et injecteurs, contrôle des STFT et LTFT." />
   <link rel="canonical" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
   <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
   <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
@@ -60,9 +60,11 @@
           { "@type": "Question", "name": "Quels moteurs et calculateurs sont concernés ?",
             "acceptedAnswer": { "@type": "Answer", "text": "Le M54 avec calculateur Siemens MS43 est pris en charge par l'outil en ligne. Le M52TU avec calculateur Siemens MS42 est en cours de développement ; les conseils du guide valent pour les deux moteurs." } },
           { "@type": "Question", "name": "Comment vérifier que le niveau E85 est bon ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Après l'écriture de la cartographie et à chaque changement de carburant, contrôlez les corrections STFT (short term fuel trims) moteur chaud, au ralenti et en charge partielle. Entre −5 % et +5 % : le niveau est adapté. Entre ±5 et ±7 % : zone limite à surveiller. Au-delà de +7 % en permanence : mélange trop pauvre, passez au niveau supérieur. Au-delà de −7 % : mélange trop riche, passez au niveau inférieur." } },
+            "acceptedAnswer": { "@type": "Answer", "text": "Après l'écriture de la cartographie et à chaque changement de carburant, remettez à zéro l'adaptation lambda, puis contrôlez la correction totale (STFT moyen + LTFT) moteur chaud, au ralenti et en charge partielle. Entre −5 % et +5 % : le niveau est adapté. Entre ±5 et ±7 % : zone limite à surveiller. Au-delà de +7 % en permanence : mélange trop pauvre, passez au niveau supérieur. Au-delà de −7 % : mélange trop riche, passez au niveau inférieur." } },
           { "@type": "Question", "name": "Faut-il changer la pompe ou les injecteurs pour l'E85 ?",
-            "acceptedAnswer": { "@type": "Answer", "text": "L'E85 demande environ 25 à 30 % de carburant en plus. Pompe et injecteurs doivent pouvoir suivre : sur un moteur de série en bon état c'est souvent le cas, mais il faut le vérifier, surtout sur un moteur préparé." } }
+            "acceptedAnswer": { "@type": "Answer", "text": "L'E85 demande environ 25 à 30 % de carburant en plus. La pompe d'origine est souvent le point faible, surtout avec l'âge : prévoyez de la contrôler ou de la remplacer. Les injecteurs suivent généralement sur un moteur de série en bon état ; vérifiez-les sur un moteur préparé." } },
+          { "@type": "Question", "name": "Quelle est la différence entre STFT et LTFT ?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Le STFT (short term fuel trim) corrige la richesse en continu. Le LTFT (long term fuel trim) mémorise les écarts qui durent. Il faut regarder le total des deux : un STFT proche de 0 peut cacher un LTFT élevé, donc une cartographie trop pauvre ou trop riche." } }
         ]
       }
     ]
@@ -88,6 +90,20 @@
     .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
     .tbl th { color: var(--txt); background: var(--bg2); }
     .tbl tr:last-child td { border-bottom: 0; }
+    .art li > ul { margin: 6px 0 2px; }
+    .fig { margin: 16px 0 20px; max-width: 620px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .fig figcaption { font-size: .9rem; margin-top: 10px; line-height: 1.5; }
+    .trim { display: block; width: 100%; height: auto; }
+    .trim text { fill: var(--mut); font-size: 14px; }
+    .trim .gr { stroke: #35405a; stroke-width: 1; }
+    .trim .ok { fill: rgba(255,255,255,.045); }
+    .trim polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+    .trim .st, .key .st { stroke: #338ced; background: #338ced; }
+    .trim .lt, .key .lt { stroke: #e76624; background: #e76624; }
+    .trim .lt { stroke-width: 3; }
+    .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; font-size: .9rem; color: var(--txt); }
+    .key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
     .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
     .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
     .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
@@ -152,7 +168,7 @@
           <tr><td><b>M52TU</b> (2.0, 2.5, 2.8)</td><td>Siemens <b>MS42</b></td><td>🛠️ En développement</td></tr>
         </tbody>
       </table>
-      <p>Les conseils de ce guide (niveau d'enrichissement, démarrage à froid, contrôle des STFT…) valent pour les deux moteurs. L'outil en ligne prend aujourd'hui en charge le MS43 ; le MS42 arrivera ensuite.</p>
+      <p>Les conseils de ce guide (niveau d'enrichissement, démarrage à froid, contrôle des STFT / LTFT…) valent pour les deux moteurs. L'outil en ligne prend aujourd'hui en charge le MS43 ; le MS42 arrivera ensuite.</p>
 
       <h2>Pourquoi il faut <span>modifier le calculateur</span></h2>
       <p>L'éthanol contient moins d'énergie que l'essence : pour obtenir le même mélange, le moteur doit injecter environ <strong>25 à 30 % de carburant en plus</strong>. Le MS43 corrige un peu tout seul grâce aux sondes lambda, mais pas assez pour un tel écart, surtout à pleine charge.</p>
@@ -180,21 +196,72 @@
         <li><b>Pompe à essence</b> : c'est souvent le point faible. Avec l'âge, la pompe d'origine est fréquemment fatiguée et peine à fournir les 25 à 30 % de débit en plus. Le mélange s'appauvrit alors à pleine charge, avec un risque de cliquetis et de casse moteur.</li>
         <li><b>Injecteurs</b> : ils doivent suivre eux aussi. Sur un moteur de série en bon état c'est généralement le cas ; sur un moteur préparé, vérifiez-le.</li>
         <li><b>Filtre à essence</b> : l'éthanol nettoie le circuit et peut décoller des dépôts. Un filtre neuf au passage à l'E85 est une bonne précaution.</li>
-        <li><b>Contrôle</b> : après la modification, surveillez la richesse (corrections STFT, voir ci-dessous) et le cliquetis, et refaites un contrôle si le carburant change.</li>
+        <li><b>Contrôle</b> : après la modification, surveillez la richesse (corrections <a href="#stft-ltft">STFT et LTFT</a>) et le cliquetis, et refaites un contrôle si le carburant change.</li>
       </ul>
       <div class="tip" id="pompe">⛽ <b>Le kit que nous conseillons</b> : la pompe <a href="https://www.driftshop.fr/pompe-a-essence-deatschwerks-dw200-255-lh-e85-bmw-e36-e46-dont-m3.html" target="_blank" rel="noopener">Deatschwerks DW200 255 L/h</a>, compatible E85, qui remplace celle d'origine.</div>
 
-      <h2>Vérifier les <span>corrections STFT</span></h2>
-      <p>Une fois la cartographie écrite et le réservoir rempli d'éthanol, il faut contrôler les <strong>STFT</strong> (<em>short term fuel trims</em>) : ce sont les corrections de richesse à court terme que le calculateur applique en temps réel grâce aux sondes lambda. Elles montrent si le niveau E85 choisi correspond vraiment à votre carburant.</p>
+      <h2 id="stft-ltft">STFT et LTFT : <span>vérifier la richesse</span></h2>
+      <p>Une fois la cartographie écrite et le réservoir rempli d'éthanol, il faut contrôler les corrections de richesse (<em>fuel trims</em>). Grâce aux sondes lambda, le calculateur compare en permanence le mélange réel à celui qu'il vise, puis ajoute ou retire du carburant. Il le fait à deux vitesses :</p>
+      <table class="tbl">
+        <thead><tr><th></th><th>STFT</th><th>LTFT</th></tr></thead>
+        <tbody>
+          <tr><td><b>Nom</b></td><td><em>Short term fuel trim</em> : correction court terme</td><td><em>Long term fuel trim</em> : correction long terme</td></tr>
+          <tr><td><b>Rôle</b></td><td>Corrige tout de suite, en continu</td><td>Mémorise les écarts qui durent</td></tr>
+          <tr><td><b>Comportement</b></td><td>Bouge sans arrêt autour de 0</td><td>Évolue lentement, reste en mémoire</td></tr>
+        </tbody>
+      </table>
+      <p><b>Le signe</b> : une valeur <b>positive</b> veut dire que le calculateur <b>ajoute</b> du carburant (mélange trop pauvre au départ) ; une valeur <b>négative</b>, qu'il en <b>retire</b> (mélange trop riche).</p>
+
+      <figure class="fig">
+        <div class="key"><span><i class="st"></i>STFT banc 1</span><span><i class="lt"></i>LTFT banc 1</span></div>
+        <svg class="trim" viewBox="0 62 460 194" role="img" aria-label="STFT et LTFT du banc 1 pendant 24 secondes au ralenti : le STFT varie entre -3,8 % et +2,5 %, le LTFT reste à +1,5 %"><rect x="48" y="75" width="400" height="150" class="ok"/><line x1="48" x2="448" y1="75" y2="75" class="gr"/><text x="42" y="80" text-anchor="end">+5 %</text><line x1="48" x2="448" y1="150" y2="150" class="gr"/><text x="42" y="155" text-anchor="end">0 %</text><line x1="48" x2="448" y1="225" y2="225" class="gr"/><text x="42" y="230" text-anchor="end">−5 %</text><text x="48" y="248" text-anchor="middle">0 s</text><text x="208" y="248" text-anchor="middle">10 s</text><text x="368" y="248" text-anchor="middle">20 s</text><polyline points="48.2,175.5 52.6,168 55.9,162 58.9,159 63.6,159 66.6,159 70,159 74.3,156 77.6,151.5 80.7,148.5 85.3,148.5 88.4,148.5 91.7,148.5 96,169.5 99.4,175.5 102.4,181.5 107,189 110.1,195 113.4,199.5 117.3,207 120.3,192 123.7,190.5 127.5,190.5 130.6,190.5 133.9,190.5 137.7,189 141.1,183 143.9,177 148.5,169.5 151.6,165 155,162 159.4,162 162.7,162 165.8,162 170.4,159 173.2,159 176.6,159 180.4,159 183.5,159 186.9,157.5 190.8,150 194.1,145.5 197.2,139.5 201.9,133.5 204.9,133.5 208.3,133.5 212.6,133.5 215.9,133.5 219,157.5 223.6,165 226.7,171 230,177 234.4,184.5 237.7,190.5 240.7,195 245.3,171 248.4,165 251.5,160.5 256.1,153 259.2,147 262.6,141 266.4,135 269.5,129 272.8,124.5 277.2,117 280.5,112.5 283.6,112.5 288.2,112.5 291.3,112.5 294.6,112.5 298.4,136.5 301.5,142.5 304.8,147 308.7,154.5 311.7,159 315.1,165 318.9,172.5 322,177 325.3,183 329.2,168 332.2,163.5 335.6,157.5 339.4,151.5 342.7,145.5 345.8,139.5 349.6,133.5 352.9,127.5 356,126 360.6,126 363.7,126 367,126 371.4,148.5 374.7,154.5 377.8,159 382.4,168 385.4,172.5 388.8,178.5 393.1,186 396.4,192 399.5,174 404.1,165 407.2,160.5 410.5,154.5 414.8,147 417.9,147 421.2,147 425.6,147 428.9,147 431.9,168 436.5,150 439.8,150" class="st"/><polyline points="48.2,127.8 52.6,127.8 55.9,127.8 58.9,127.8 63.6,127.8 66.6,127.8 70,127.8 74.3,127.8 77.6,127.8 80.7,127.8 85.3,127.8 88.4,127.8 91.7,127.8 96,127.8 99.4,127.8 102.4,127.8 107,127.8 110.1,127.8 113.4,127.8 117.3,127.8 120.3,127.8 123.7,127.8 127.5,127.8 130.6,127.8 133.9,127.8 137.7,127.8 141.1,127.8 143.9,127.8 148.5,127.8 151.6,127.8 155,127.8 159.4,127.8 162.7,127.8 165.8,127.8 170.4,127.8 173.2,127.8 176.6,127.8 180.4,127.8 183.5,127.8 186.9,127.8 190.8,127.8 194.1,127.8 197.2,127.8 201.9,127.8 204.9,127.8 208.3,127.8 212.6,127.8 215.9,127.8 219,127.8 223.6,127.8 226.7,127.8 230,127.8 234.4,127.8 237.7,127.8 240.7,127.8 245.3,127.8 248.4,127.8 251.5,127.8 256.1,127.8 259.2,127.8 262.6,127.8 266.4,127.8 269.5,127.8 272.8,127.8 277.2,127.8 280.5,127.8 283.6,127.8 288.2,127.8 291.3,127.8 294.6,127.8 298.4,127.8 301.5,127.8 304.8,127.8 308.7,127.8 311.7,127.8 315.1,127.8 318.9,127.8 322,127.8 325.3,127.8 329.2,127.8 332.2,127.8 335.6,127.8 339.4,127.8 342.7,127.8 345.8,127.8 349.6,127.8 352.9,127.8 356,127.8 360.6,127.8 363.7,127.8 367,127.8 371.4,127.8 374.7,127.8 377.8,127.8 382.4,127.8 385.4,127.8 388.8,127.8 393.1,127.8 396.4,127.8 399.5,127.8 404.1,127.8 407.2,127.8 410.5,127.8 414.8,127.8 417.9,127.8 421.2,127.8 425.6,127.8 428.9,127.8 431.9,127.8 436.5,127.8 439.8,127.8" class="lt"/></svg>
+        <figcaption><b>Enregistrement réel sur un MS43, au ralenti.</b> Le STFT oscille entre −3,8 et +2,5 %, le LTFT reste fixe à +1,5 %. Total moyen : environ +1 %, la richesse est bonne. La bande claire marque la zone de −5 à +5 %.</figcaption>
+      </figure>
+
+      <h3>Pourquoi regarder les deux ensemble</h3>
+      <p>Quand un écart dure, le LTFT l'apprend peu à peu et le STFT revient vers 0. <strong>Un STFT proche de 0 ne prouve donc pas que le niveau E85 est bon</strong> : la correction peut être passée dans le LTFT. Ce qui compte, c'est le total :</p>
+      <p><b>Correction totale ≈ STFT moyen + LTFT</b></p>
+      <p>Exemple : STFT à +1 % et LTFT à +8 % donnent environ +9 %. Le STFT semble parfait, mais le mélange de base est trop pauvre.</p>
+
+      <h3>Les valeurs à lire sur le MS43</h3>
+      <p>Le six cylindres a deux bancs (cylindres 1 à 3 et 4 à 6), chacun avec sa sonde et ses corrections. Le LTFT y est séparé en deux :</p>
       <ul>
-        <li><b>Quand ?</b> Après l'écriture de la cartographie, et à chaque changement de carburant (passage à l'éthanol, mélange différent, E85 hiver / été).</li>
-        <li><b>Comment ?</b> Moteur bien chaud, enregistrez les STFT (avec un logiciel de diagnostic ou d'enregistrement compatible MS43) au ralenti, puis à vitesse stabilisée et en charge partielle.</li>
-        <li><b>Entre −5 % et +5 %</b> : le niveau E85 est bien adapté.</li>
-        <li><b>Entre ±5 et ±7 %</b> : zone limite, surveillez sur plusieurs trajets.</li>
-        <li><b>Au-delà de +7 %</b> en permanence : le calculateur doit ajouter du carburant, le mélange est trop pauvre. Passez au niveau E85 supérieur.</li>
-        <li><b>Au-delà de −7 %</b> en permanence : le mélange est trop riche. Passez au niveau E85 inférieur.</li>
+        <li><b>LTFT multiplicatif</b> (en %) : agit en proportion de l'injection. C'est lui qui montre le mieux si le niveau E85 convient.</li>
+        <li><b>LTFT additif</b> (en ms) : ajoute ou retire une durée d'injection fixe. Il pèse surtout au ralenti, où les injections sont courtes.</li>
       </ul>
-      <div class="tip">💡 Les STFT ne fonctionnent qu'en <b>boucle fermée</b> (ralenti, charge partielle). À pleine charge, le calculateur ne corrige plus avec les sondes : la richesse pleine charge doit donc être juste dès la cartographie, d'où l'importance de choisir le bon niveau.</div>
+      <div class="tip">📈 Pour lire ces valeurs, utilisez <b>MS43 Logger</b>, notre logiciel gratuit : <a href="../guide-ms43-logger/">télécharger et voir le guide</a>.</div>
+
+      <h3>Comment faire le contrôle</h3>
+      <ol>
+        <li>Après l'écriture ou un changement de carburant, <a href="../tuto-lire-ecrire-ms43/#adaptations">remettez à zéro l'adaptation Lambda</a> : l'ancien LTFT ne fausse plus la lecture.</li>
+        <li>Moteur bien chaud, enregistrez les STFT et les LTFT au ralenti, puis à vitesse stabilisée et en charge partielle.</li>
+        <li>Refaites la mesure après quelques trajets, quand le LTFT a eu le temps d'apprendre.</li>
+      </ol>
+      <table class="tbl">
+        <thead><tr><th>Correction totale</th><th>Ce que ça veut dire</th></tr></thead>
+        <tbody>
+          <tr><td><b>Entre −5 et +5 %</b></td><td>Le niveau E85 est bien adapté</td></tr>
+          <tr><td><b>Entre ±5 et ±7 %</b></td><td>Zone limite, surveillez sur plusieurs trajets</td></tr>
+          <tr><td><b>Au-delà de +7 %</b> en permanence</td><td>Trop pauvre : passez au niveau E85 supérieur</td></tr>
+          <tr><td><b>Au-delà de −7 %</b> en permanence</td><td>Trop riche : passez au niveau E85 inférieur</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Quand ce n'est pas le niveau E85</h3>
+      <p>Réparez d'abord ces défauts, puis refaites le contrôle : changer de niveau E85 ne ferait que les masquer.</p>
+      <ul>
+        <li><b>Un seul banc est décalé</b> : cherchez plutôt un injecteur, une sonde ou une fuite de ce côté. Un mauvais niveau E85 décale les deux bancs.</li>
+        <li><b>Trop pauvre surtout au ralenti</b> : cherchez une prise d'air après le débitmètre (MAF). Cet air entre dans le moteur sans être mesuré. Les points à contrôler sur un M54 :
+          <ul>
+            <li>la <b>durite d'admission</b> entre le débitmètre et le papillon, souvent fendue dans les plis ;</li>
+            <li>la <b>vanne DISA</b> : joint qui fuit ou volet abîmé ;</li>
+            <li>les <b>joints du collecteur d'admission</b> ;</li>
+            <li>les <b>durites de reniflard</b> (séparateur d'huile) et de dépression.</li>
+          </ul>
+        </li>
+        <li><b>De plus en plus pauvre quand la charge monte</b> : contrôlez la pompe, le filtre et le débitmètre.</li>
+      </ul>
+      <div class="tip">💡 Ces corrections se lisent en <b>boucle fermée</b> (ralenti, charge partielle). À pleine charge, les sondes ne corrigent plus en direct : la richesse doit être juste dès la cartographie, d'où l'importance de choisir le bon niveau.</div>
       <h2>Profiter de l'<span>indice d'octane</span></h2>
       <p>L'E85 résiste beaucoup mieux au cliquetis que le SP95. L'option <strong>avance 98 / E85</strong> de l'outil exploite cette marge pour gagner en couple et en répondant. À n'utiliser qu'avec du SP98 ou de l'E85, <strong>jamais avec du SP95</strong>.</p>
 
@@ -205,7 +272,7 @@
         <li>Lisez votre calculateur et gardez le fichier d'origine (<a href="../tuto-lire-ecrire-ms43/">voir le tuto MS4x Flasher</a>).</li>
         <li>Dans l'<a href="../ms43/">outil MS43</a>, choisissez le niveau E85 adapté à votre carburant ; le démarrage à froid est coché automatiquement.</li>
         <li>Ajoutez éventuellement l'avance 98 / E85, puis écrivez le fichier.</li>
-        <li>Contrôlez les corrections STFT (moteur chaud) et le cliquetis lors des premiers kilomètres ; ajustez le niveau E85 si besoin.</li>
+        <li>Contrôlez les corrections STFT et LTFT (moteur chaud) et le cliquetis lors des premiers kilomètres ; ajustez le niveau E85 si besoin.</li>
       </ol>
 
       <div class="ctabox">
@@ -222,7 +289,7 @@
 <footer>
   <div class="wrap">
     <span data-i18n="footer_rights">© 2026 AJM Service - Tous droits réservés</span>
-    <span class="flinks"><a href="../">AJM Tune</a> · <a href="../reprogrammation-ms43/">MS43</a> · <a href="../tuto-lire-ecrire-ms43/">MS4x Flasher</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../#cgv" data-i18n="nav_cgv">CGV</a></span>
+    <span class="flinks"><a href="../">AJM Tune</a> · <a href="../reprogrammation-ms43/">MS43</a> · <a href="../tuto-lire-ecrire-ms43/">MS4x Flasher</a> · <a href="../guide-ms43-logger/">MS43 Logger</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../#cgv" data-i18n="nav_cgv">CGV</a></span>
   </div>
 </footer>
 
