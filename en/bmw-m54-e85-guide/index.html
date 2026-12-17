@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Running E85 on a BMW M54 (MS43 ECU): the Guide | AJM Tune</title>
-  <meta name="description" content="E85 on the BMW M54 (MS43) and M52TU (MS42): which enrichment to choose, cold starts, winter, fuel pump and injectors, checking STFT fuel trims." />
+  <meta name="description" content="E85 on the BMW M54 (MS43) and M52TU (MS42): which enrichment to choose, cold starts, winter, fuel pump and injectors, checking STFT and LTFT fuel trims." />
   <link rel="canonical" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
   <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
   <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
@@ -71,6 +71,20 @@
     .tbl th, .tbl td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }
     .tbl th { color: var(--txt); background: var(--bg2); }
     .tbl tr:last-child td { border-bottom: 0; }
+    .art li > ul { margin: 6px 0 2px; }
+    .fig { margin: 16px 0 20px; max-width: 620px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .fig img { display: block; width: 100%; height: auto; border-radius: 8px; }
+    .fig figcaption { font-size: .9rem; margin-top: 10px; line-height: 1.5; }
+    .trim { display: block; width: 100%; height: auto; }
+    .trim text { fill: var(--mut); font-size: 14px; }
+    .trim .gr { stroke: #35405a; stroke-width: 1; }
+    .trim .ok { fill: rgba(255,255,255,.045); }
+    .trim polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+    .trim .st, .key .st { stroke: #338ced; background: #338ced; }
+    .trim .lt, .key .lt { stroke: #e76624; background: #e76624; }
+    .trim .lt { stroke-width: 3; }
+    .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 8px; font-size: .9rem; color: var(--txt); }
+    .key i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 7px; vertical-align: middle; }
     .tip { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(80,140,255,.45); background: rgba(47,107,255,.10); }
     .warn { margin: 18px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(255,117,0,.4); background: rgba(255,117,0,.08); font-size: .95rem; }
     .ctabox { margin: 34px 0 10px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px; border-radius: 20px; background: linear-gradient(135deg, #0b2f66, #007BFF); color: #fff; }
@@ -137,7 +151,7 @@
           <tr><td><b>M52TU</b> (2.0, 2.5, 2.8)</td><td>Siemens <b>MS42</b></td><td>🛠️ In development</td></tr>
         </tbody>
       </table>
-      <p>The advice in this guide (enrichment level, cold start, STFT check…) applies to both engines. The online tool currently supports the MS43; the MS42 will follow.</p>
+      <p>The advice in this guide (enrichment level, cold start, STFT / LTFT check…) applies to both engines. The online tool currently supports the MS43; the MS42 will follow.</p>
 
       <h2>Why the <span>ECU must be modified</span></h2>
       <p>Ethanol contains less energy than petrol: to get the same mixture, the engine must inject about <strong>25 to 30% more fuel</strong>. The MS43 corrects a little by itself through the lambda sensors, but not enough for such a gap, especially at full load.</p>
@@ -165,21 +179,72 @@
         <li><b>Fuel pump</b>: often the weak point. With age, the original pump is frequently tired and struggles to deliver the extra 25–30% flow. The mixture then goes lean at full load, with a risk of knock and engine damage.</li>
         <li><b>Injectors</b>: they must keep up too. On a healthy stock engine this is usually fine; on a built engine, check it.</li>
         <li><b>Fuel filter</b>: ethanol cleans the fuel system and can loosen deposits. A new filter when switching to E85 is a good precaution.</li>
-        <li><b>Check</b>: after the change, monitor mixture (STFT corrections, see below) and knock, and check again if the fuel changes.</li>
+        <li><b>Check</b>: after the change, monitor mixture (<a href="#stft-ltft-en">STFT and LTFT</a> trims) and knock, and check again if the fuel changes.</li>
       </ul>
       <div class="tip" id="pump">⛽ <b>The kit we recommend</b>: the <a href="https://www.driftshop.fr/pompe-a-essence-deatschwerks-dw200-255-lh-e85-bmw-e36-e46-dont-m3.html" target="_blank" rel="noopener">Deatschwerks DW200 255 L/h pump</a>, E85 compatible, a replacement for the original pump.</div>
 
-      <h2>Check the <span>STFT corrections</span></h2>
-      <p>Once the map is written and the tank is filled with ethanol, check the <strong>STFT</strong> (short term fuel trims): the short-term mixture corrections the ECU applies in real time using the lambda sensors. They show whether the chosen E85 level really matches your fuel.</p>
+      <h2 id="stft-ltft-en">STFT and LTFT: <span>checking the mixture</span></h2>
+      <p>Once the map is written and the tank is filled with ethanol, check the fuel trims. Using the lambda sensors, the ECU constantly compares the real mixture with its target, then adds or removes fuel. It does this at two speeds:</p>
+      <table class="tbl">
+        <thead><tr><th></th><th>STFT</th><th>LTFT</th></tr></thead>
+        <tbody>
+          <tr><td><b>Name</b></td><td>Short term fuel trim</td><td>Long term fuel trim</td></tr>
+          <tr><td><b>Role</b></td><td>Corrects immediately and continuously</td><td>Remembers deviations that last</td></tr>
+          <tr><td><b>Behaviour</b></td><td>Constantly moves around 0</td><td>Changes slowly, stays in memory</td></tr>
+        </tbody>
+      </table>
+      <p><b>The sign</b>: a <b>positive</b> value means the ECU is <b>adding</b> fuel (the base mixture is too lean); a <b>negative</b> value means it is <b>removing</b> fuel (too rich).</p>
+
+      <figure class="fig">
+        <div class="key"><span><i class="st"></i>STFT bank 1</span><span><i class="lt"></i>LTFT bank 1</span></div>
+        <svg class="trim" viewBox="0 62 460 194" role="img" aria-label="STFT and LTFT of bank 1 over 24 seconds at idle: the STFT moves between -3.8% and +2.5%, the LTFT stays at +1.5%"><rect x="48" y="75" width="400" height="150" class="ok"/><line x1="48" x2="448" y1="75" y2="75" class="gr"/><text x="42" y="80" text-anchor="end">+5%</text><line x1="48" x2="448" y1="150" y2="150" class="gr"/><text x="42" y="155" text-anchor="end">0%</text><line x1="48" x2="448" y1="225" y2="225" class="gr"/><text x="42" y="230" text-anchor="end">−5%</text><text x="48" y="248" text-anchor="middle">0 s</text><text x="208" y="248" text-anchor="middle">10 s</text><text x="368" y="248" text-anchor="middle">20 s</text><polyline points="48.2,175.5 52.6,168 55.9,162 58.9,159 63.6,159 66.6,159 70,159 74.3,156 77.6,151.5 80.7,148.5 85.3,148.5 88.4,148.5 91.7,148.5 96,169.5 99.4,175.5 102.4,181.5 107,189 110.1,195 113.4,199.5 117.3,207 120.3,192 123.7,190.5 127.5,190.5 130.6,190.5 133.9,190.5 137.7,189 141.1,183 143.9,177 148.5,169.5 151.6,165 155,162 159.4,162 162.7,162 165.8,162 170.4,159 173.2,159 176.6,159 180.4,159 183.5,159 186.9,157.5 190.8,150 194.1,145.5 197.2,139.5 201.9,133.5 204.9,133.5 208.3,133.5 212.6,133.5 215.9,133.5 219,157.5 223.6,165 226.7,171 230,177 234.4,184.5 237.7,190.5 240.7,195 245.3,171 248.4,165 251.5,160.5 256.1,153 259.2,147 262.6,141 266.4,135 269.5,129 272.8,124.5 277.2,117 280.5,112.5 283.6,112.5 288.2,112.5 291.3,112.5 294.6,112.5 298.4,136.5 301.5,142.5 304.8,147 308.7,154.5 311.7,159 315.1,165 318.9,172.5 322,177 325.3,183 329.2,168 332.2,163.5 335.6,157.5 339.4,151.5 342.7,145.5 345.8,139.5 349.6,133.5 352.9,127.5 356,126 360.6,126 363.7,126 367,126 371.4,148.5 374.7,154.5 377.8,159 382.4,168 385.4,172.5 388.8,178.5 393.1,186 396.4,192 399.5,174 404.1,165 407.2,160.5 410.5,154.5 414.8,147 417.9,147 421.2,147 425.6,147 428.9,147 431.9,168 436.5,150 439.8,150" class="st"/><polyline points="48.2,127.8 52.6,127.8 55.9,127.8 58.9,127.8 63.6,127.8 66.6,127.8 70,127.8 74.3,127.8 77.6,127.8 80.7,127.8 85.3,127.8 88.4,127.8 91.7,127.8 96,127.8 99.4,127.8 102.4,127.8 107,127.8 110.1,127.8 113.4,127.8 117.3,127.8 120.3,127.8 123.7,127.8 127.5,127.8 130.6,127.8 133.9,127.8 137.7,127.8 141.1,127.8 143.9,127.8 148.5,127.8 151.6,127.8 155,127.8 159.4,127.8 162.7,127.8 165.8,127.8 170.4,127.8 173.2,127.8 176.6,127.8 180.4,127.8 183.5,127.8 186.9,127.8 190.8,127.8 194.1,127.8 197.2,127.8 201.9,127.8 204.9,127.8 208.3,127.8 212.6,127.8 215.9,127.8 219,127.8 223.6,127.8 226.7,127.8 230,127.8 234.4,127.8 237.7,127.8 240.7,127.8 245.3,127.8 248.4,127.8 251.5,127.8 256.1,127.8 259.2,127.8 262.6,127.8 266.4,127.8 269.5,127.8 272.8,127.8 277.2,127.8 280.5,127.8 283.6,127.8 288.2,127.8 291.3,127.8 294.6,127.8 298.4,127.8 301.5,127.8 304.8,127.8 308.7,127.8 311.7,127.8 315.1,127.8 318.9,127.8 322,127.8 325.3,127.8 329.2,127.8 332.2,127.8 335.6,127.8 339.4,127.8 342.7,127.8 345.8,127.8 349.6,127.8 352.9,127.8 356,127.8 360.6,127.8 363.7,127.8 367,127.8 371.4,127.8 374.7,127.8 377.8,127.8 382.4,127.8 385.4,127.8 388.8,127.8 393.1,127.8 396.4,127.8 399.5,127.8 404.1,127.8 407.2,127.8 410.5,127.8 414.8,127.8 417.9,127.8 421.2,127.8 425.6,127.8 428.9,127.8 431.9,127.8 436.5,127.8 439.8,127.8" class="lt"/></svg>
+        <figcaption><b>Real log from an MS43 at idle.</b> The STFT swings between −3.8 and +2.5%, the LTFT stays at +1.5%. Average total: about +1%, the mixture is right. The lighter band marks the −5 to +5% zone.</figcaption>
+      </figure>
+
+      <h3>Why you must look at both</h3>
+      <p>When a deviation lasts, the LTFT gradually learns it and the STFT returns towards 0. <strong>So an STFT close to 0 does not prove that the E85 level is right</strong>: the correction may have moved into the LTFT. What matters is the total:</p>
+      <p><b>Total correction ≈ average STFT + LTFT</b></p>
+      <p>Example: an STFT of +1% and an LTFT of +8% give about +9%. The STFT looks perfect, but the base mixture is too lean.</p>
+
+      <h3>The values to read on the MS43</h3>
+      <p>The straight-six has two banks (cylinders 1 to 3 and 4 to 6), each with its own sensor and trims. The LTFT is split in two:</p>
       <ul>
-        <li><b>When?</b> After writing the map, and every time the fuel changes (switching to ethanol, different blend, winter / summer E85).</li>
-        <li><b>How?</b> With the engine fully warm, log the STFT (with MS43-compatible diagnostic or logging software) at idle, then at steady speed and part load.</li>
-        <li><b>Between −5% and +5%</b>: the E85 level is right.</li>
-        <li><b>Between ±5 and ±7%</b>: borderline, keep an eye on it over several drives.</li>
-        <li><b>Above +7%</b> all the time: the ECU has to add fuel, the mixture is too lean. Move up an E85 level.</li>
-        <li><b>Below −7%</b> all the time: the mixture is too rich. Move down an E85 level.</li>
+        <li><b>Multiplicative LTFT</b> (in %): acts in proportion to the injection. It is the best indicator of whether the E85 level is right.</li>
+        <li><b>Additive LTFT</b> (in ms): adds or removes a fixed injection time. It matters most at idle, where injections are short.</li>
       </ul>
-      <div class="tip">💡 STFT only work in <b>closed loop</b> (idle, part load). At full load the ECU no longer corrects with the lambda sensors, so full-load mixture must be right from the map itself: that is why choosing the right level matters.</div>
+      <div class="tip">📈 To read these values, use <b>MS43 Logger</b>, our free software: <a href="../../en/ms43-logger-guide/">download and guide</a>.</div>
+
+      <h3>How to run the check</h3>
+      <ol>
+        <li>After writing the map or changing fuel, <a href="../../en/ms4x-flasher-ms43-tutorial/#adaptations-en">reset the Lambda adaptation</a>, so the old LTFT no longer distorts the reading.</li>
+        <li>With the engine fully warm, log the STFT and LTFT at idle, then at steady speed and part load.</li>
+        <li>Measure again after a few drives, once the LTFT has had time to learn.</li>
+      </ol>
+      <table class="tbl">
+        <thead><tr><th>Total correction</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td><b>Between −5 and +5%</b></td><td>The E85 level is right</td></tr>
+          <tr><td><b>Between ±5 and ±7%</b></td><td>Borderline, keep an eye on it over several drives</td></tr>
+          <tr><td><b>Above +7%</b> all the time</td><td>Too lean: move up an E85 level</td></tr>
+          <tr><td><b>Below −7%</b> all the time</td><td>Too rich: move down an E85 level</td></tr>
+        </tbody>
+      </table>
+
+      <h3>When the E85 level is not the cause</h3>
+      <p>Fix these faults first, then run the check again: changing the E85 level would only hide them.</p>
+      <ul>
+        <li><b>Only one bank is off</b>: look for an injector, a sensor or a leak on that side. A wrong E85 level shifts both banks.</li>
+        <li><b>Too lean mostly at idle</b>: look for an air leak after the air flow meter (MAF). That air enters the engine without being measured. What to check on an M54:
+          <ul>
+            <li>the <b>intake boot</b> between the air flow meter and the throttle body, often split in the folds;</li>
+            <li>the <b>DISA valve</b>: leaking seal or damaged flap;</li>
+            <li>the <b>intake manifold gaskets</b>;</li>
+            <li>the <b>crankcase breather hoses</b> (oil separator) and vacuum hoses.</li>
+          </ul>
+        </li>
+        <li><b>Leaner and leaner as load rises</b>: check the pump, the filter and the air flow meter.</li>
+      </ul>
+      <div class="tip">💡 These trims are read in <b>closed loop</b> (idle, part load). At full load the sensors no longer correct in real time: the mixture must be right from the map itself, which is why choosing the right level matters.</div>
       <h2>Use the <span>octane rating</span></h2>
       <p>E85 resists knock far better than 95 unleaded. The tool's <strong>98 / E85 timing</strong> option uses this margin for more torque and response. Only with 98 or E85, <strong>never with 95</strong>.</p>
 
@@ -190,7 +255,7 @@
         <li>Read your ECU and keep the stock file (<a href="../../en/ms4x-flasher-ms43-tutorial/">see the MS4x Flasher how-to</a>).</li>
         <li>In the <a href="../../ms43/">MS43 tool</a>, choose the E85 level matching your fuel; cold start is ticked automatically.</li>
         <li>Optionally add 98 / E85 timing, then write the file.</li>
-        <li>Check STFT corrections (warm engine) and knock during the first miles; adjust the E85 level if needed.</li>
+        <li>Check the STFT and LTFT trims (warm engine) and knock during the first miles; adjust the E85 level if needed.</li>
       </ol>
 
       <div class="ctabox">
@@ -205,7 +270,7 @@
 <footer>
   <div class="wrap">
     <span data-i18n="footer_rights">© 2026 AJM Service - All rights reserved</span>
-    <span class="flinks"><a href="../../en/">AJM Tune</a> · <a href="../../en/bmw-ms43-remap/">MS43</a> · <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../../en/#cgv" data-i18n="nav_cgv">T&amp;Cs</a></span>
+    <span class="flinks"><a href="../../en/">AJM Tune</a> · <a href="../../en/bmw-ms43-remap/">MS43</a> · <a href="../../en/ms4x-flasher-ms43-tutorial/">MS4x Flasher</a> · <a href="../../en/ms43-logger-guide/">MS43 Logger</a> · <a href="https://www.instagram.com/ajm_tune" target="_blank" rel="noopener">Instagram</a> · <a href="../../en/#cgv" data-i18n="nav_cgv">T&amp;Cs</a></span>
   </div>
 </footer>
 
