@@ -2,58 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.ajmmci.fr/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/reprogrammation-ms43/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/reprogrammation-ms43/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-ms43-remap/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-ms43-remap/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/guide-e85-bmw-m54/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/tuto-lire-ecrire-ms43/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/tuto-lire-ecrire-ms43/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms4x-flasher-ms43-tutorial/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms4x-flasher-ms43-tutorial/" />
   </url>
   <url>
+    <loc>https://www.ajmmci.fr/guide-ms43-logger/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-ms43-logger/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  </url>
+  <url>
     <loc>https://www.ajmmci.fr/en/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/en/bmw-ms43-remap/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/reprogrammation-ms43/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-ms43-remap/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-ms43-remap/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/en/bmw-m54-e85-guide/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-e85-bmw-m54/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-e85-guide/" />
   </url>
   <url>
     <loc>https://www.ajmmci.fr/en/ms4x-flasher-ms43-tutorial/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/tuto-lire-ecrire-ms43/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms4x-flasher-ms43-tutorial/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms4x-flasher-ms43-tutorial/" />
+  </url>
+  <url>
+    <loc>https://www.ajmmci.fr/en/ms43-logger-guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-ms43-logger/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
   </url>
 </urlset>
