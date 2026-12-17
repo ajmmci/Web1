@@ -121,7 +121,7 @@
     .mfhero .mfvid { flex-basis: 210px; box-shadow: 0 14px 44px rgba(47,107,255,.45), 0 0 0 1px rgba(140,180,255,.35); }
     /* v41 : section Guides */
     section.guides { background: linear-gradient(180deg, rgba(255,117,0,.07), transparent 70%); border-top: 1px solid rgba(255,117,0,.25); }
-    .gd { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .gd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
     .gcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
     .gcard:hover { transform: translateY(-3px); border-color: var(--acc); box-shadow: 0 14px 36px rgba(0,0,0,.35); }
     .gthumb { position: relative; height: 190px; overflow: hidden; background: #e9edf3; }
@@ -327,6 +327,15 @@
       <p>Everything you need to know before remapping your MS43, step by step.</p>
     </div></div>
     <div class="gd">
+      <a class="gcard" href="../en/bmw-m54-common-problems/">
+        <div class="gthumb e85" style="background:linear-gradient(135deg,#0b2f66,#2f6bff)"><span class="gbig">M54</span><span class="gemo">🔧</span></div>
+        <div class="gbody">
+          <span class="gtag">Troubleshooting</span>
+          <h3>BMW M54 problems: from symptom to cause</h3>
+          <p>Rough idle, air leaks, DISA, breather, VANOS, cooling system and MS43 fault codes.</p>
+          <span class="gcta">Read the guide →</span>
+        </div>
+      </a>
       <a class="gcard" href="../en/bmw-m54-e85-guide/">
         <div class="gthumb e85"><span class="gbig">E85</span><span class="gemo">🌽</span></div>
         <div class="gbody">
