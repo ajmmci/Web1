@@ -121,7 +121,7 @@
     .mfhero .mfvid { flex-basis: 210px; box-shadow: 0 14px 44px rgba(47,107,255,.45), 0 0 0 1px rgba(140,180,255,.35); }
     /* v41 : section Guides */
     section.guides { background: linear-gradient(180deg, rgba(255,117,0,.07), transparent 70%); border-top: 1px solid rgba(255,117,0,.25); }
-    .gd { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .gd { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .gcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; color: inherit; transition: transform .2s, border-color .2s, box-shadow .2s; }
     .gcard:hover { transform: translateY(-3px); border-color: var(--acc); box-shadow: 0 14px 36px rgba(0,0,0,.35); }
     .gthumb { position: relative; height: 190px; overflow: hidden; background: #e9edf3; }
@@ -345,6 +345,15 @@
           <span class="gcta">Read the how-to →</span>
         </div>
       </a>
+      <a class="gcard" href="../en/ms43-logger-guide/">
+        <div class="gthumb"><img src="../guide-ms43-logger/img/voies-en.png" alt="MS43 Logger" loading="lazy" /></div>
+        <div class="gbody">
+          <span class="gtag">Free software</span>
+          <h3>Log your engine values with MS43 Logger</h3>
+          <p>Download, connection, channels, reading the log: STFT, LTFT, timing and knock.</p>
+          <span class="gcta">Read the guide →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -355,7 +364,7 @@
     <div class="grid g4">
       <div class="card"><div class="ic">📱</div><h3 data-i18n="t_and_t">MS42 / MS43 Android flasher</h3><p data-i18n="t_and_p">Read and flash your MS42/MS43 ECU from your Android phone.</p><span class="meta">Android · APK</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ In development</span></div></div>
       <div class="card"><div class="ic">🖥️</div><h3 data-i18n="t_pc_t">PC flasher</h3><p data-i18n="t_pc_p">EMS2000, MS45, MS42 and MS43: read and write from your computer.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ In development</span></div></div>
-      <div class="card"><div class="ic">📈</div><h3 data-i18n="t_log_t">MS43 logger</h3><p data-i18n="t_log_p">Record your engine parameters while driving.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="soon">⏳ Coming soon</span></div></div>
+      <div class="card"><div class="ic">📈</div><h3 data-i18n="t_log_t">MS43 logger</h3><p data-i18n="t_log_p">Record your engine parameters while driving.</p><span class="meta">Windows · ZIP</span><div class="dl"><a href="../telechargements/ms43logger.zip" download><span>Download</span></a> <a href="../en/ms43-logger-guide/">Guide</a></div></div>
       <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">MS43 online tool</h3><p data-i18n="t_web_p">Prepare your file directly in the browser.</p><span class="meta" data-i18n="t_web_meta">Browser · PC</span><div class="dl"><a href="../ms43/" target="_blank" rel="noopener" data-i18n="open">Open</a></div></div>
     </div>
 
