@@ -36,6 +36,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
   </url>
   <url>
+    <loc>https://www.ajmmci.fr/pannes-bmw-m54/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/pannes-bmw-m54/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-common-problems/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-common-problems/" />
+  </url>
+  <url>
     <loc>https://www.ajmmci.fr/en/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
@@ -69,5 +76,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/guide-ms43-logger/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/ms43-logger-guide/" />
+  </url>
+  <url>
+    <loc>https://www.ajmmci.fr/en/bmw-m54-common-problems/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/pannes-bmw-m54/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/bmw-m54-common-problems/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ajmmci.fr/en/bmw-m54-common-problems/" />
   </url>
 </urlset>
