@@ -250,7 +250,7 @@ window.AJM = (function () {
       cat_rpm: 'Régime & limiteur', cat_fuel: 'Carburant & moteur', cat_misc: 'Confort & divers', cat_depol: 'Dépollution (usage non routier uniquement)', cat_other: 'Divers',
       cat_pop: 'Pop & Bang (hors route)',
       cat_mf: 'Multifuel : 3 cartes au régulateur (AJM)',
-      mf_enable: 'Activer le Multifuel', mf_enable_d: 'Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
+      mf_enable: 'Activer le Multifuel', mf_enable_d: 'Aussi appelé multimap. Choix de la carte avec les boutons du régulateur, carte affichée au compte-tours (contact mis, moteur arrêté).',
       mf_intro: 'Roule avec jusqu\'à <b>3 cartographies</b> dans le calculateur et passe de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du régulateur de vitesse — par exemple une <b>E85 hiver</b>, une <b>E85 été</b> et une <b>sans plomb 98</b>.',
       mf_warn: '⚠ Patch du <b>programme</b> : il faut une lecture <b>complète</b> et écrire <b>programme + calibration</b>. Sommes de contrôle recalculées par le serveur.',
       mf_cards_d: 'Chaque carte part du fichier avec les modifications cochées plus haut. Avance 98 et E85 se règlent ici, carte par carte.',
@@ -286,7 +286,9 @@ window.AJM = (function () {
       hist_confirm: 'Vider tout l\'historique de ce navigateur ?',
       note_title: 'À savoir avant de flasher',
       note_send: 'Ta lecture d\'origine est envoyée à AJM au moment de la demande, pour préparer ta cartographie.',
-      note_1: 'Les sommes de contrôle ne sont pas recalculées ici&nbsp;: utilise un flasher qui les corrige à l\'écriture.',
+      note_1: 'Sommes de contrôle&nbsp;: avec une lecture complète, le serveur les recalcule. Avec une lecture partielle, utilise un flasher qui les corrige à l\'écriture.',
+      ck_ok: 'Sommes de contrôle recalculées par le serveur.',
+      ck_no: '⚠ Sommes de contrôle non recalculées pour ce fichier&nbsp;: utilise un flasher qui les corrige à l\'écriture.',
       note_2: 'Les valeurs des modifications proviennent de fichiers de référence&nbsp;; elles doivent être validées sur banc ou sur un calculateur de test avant tout usage.',
       note_3: 'Les fonctions de dépollution sont réservées aux véhicules exclusivement destinés à un usage non routier (compétition, circuit), sur attestation. L\'antidémarrage (EWS) n\'est pas proposé.',
       offroad_text: 'J\'atteste que le véhicule équipé de ce calculateur est <b>exclusivement destiné à un usage non routier</b> (compétition, circuit) et ne circule pas sur la voie publique. Sur un véhicule routier, ces modifications sont interdites (art. L318-3 du Code de la route). Je les applique sous ma seule responsabilité.',
@@ -375,7 +377,7 @@ window.AJM = (function () {
       report_line: function (eng, n) { return 'Moteur <b>' + eng + '</b> — <b>' + n + '</b> cartographies modifiées. Le fichier a été téléchargé.'; },
       rounded: function (n) { return n + ' valeur(s) ajustée(s) au pas le plus proche de la cartographie.'; },
       more: function (n) { return '… et ' + n + ' autres.'; },
-      gate_ajm: 'Accès AJM', gate_cancel: 'Annuler',
+      gate_wait: 'Trop d\'essais. Attends une minute avant de recommencer.', gate_cancel: 'Annuler',
       k_vin: 'VIN', vin_none_badge: 'non lu dans le fichier',
       code_title: 'Code d\'accès',
       code_buy: 'Pas encore de code&nbsp;? Obtenir un code (20&nbsp;€)',
@@ -440,7 +442,7 @@ window.AJM = (function () {
       cat_rpm: 'Rev limit & cut', cat_fuel: 'Fuel & engine', cat_misc: 'Comfort & misc', cat_depol: 'Emissions (non-road use only)', cat_other: 'Other',
       cat_pop: 'Pop & Bang (off-road)',
       cat_mf: 'Multifuel: 3 maps on the cruise control (AJM)',
-      mf_enable: 'Enable Multifuel', mf_enable_d: 'Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
+      mf_enable: 'Enable Multifuel', mf_enable_d: 'Also called multimap. Map selected with the cruise control buttons, shown on the rev counter (ignition on, engine off).',
       mf_intro: 'Run up to <b>3 maps</b> in the ECU and switch between them <b>without plugging any tool</b>, using the cruise-control buttons — for example an <b>E85 winter</b> map, an <b>E85 summer</b> map and a <b>98 unleaded</b> map.',
       mf_warn: '⚠ <b>Program</b> patch: a <b>full</b> read is needed and <b>program + calibration</b> must be written. Checksums recomputed by the server.',
       mf_cards_d: 'Each map starts from the file with the modifications ticked above. Advance 98 and E85 are set here, map by map.',
@@ -476,7 +478,9 @@ window.AJM = (function () {
       hist_confirm: 'Clear all history on this browser?',
       note_title: 'Before flashing',
       note_send: 'Your original read is sent to AJM when you submit the request, to prepare your tune.',
-      note_1: 'Checksums are not recalculated here&nbsp;: use a flasher that corrects them on write.',
+      note_1: 'Checksums: with a full read, the server recalculates them. With a partial read, use a flasher that corrects them on write.',
+      ck_ok: 'Checksums recalculated by the server.',
+      ck_no: '⚠ Checksums not recalculated for this file: use a flasher that corrects them on write.',
       note_2: 'Modification values come from reference files&nbsp;; they must be validated on a bench or a test ECU before any use.',
       note_3: 'Emissions functions are reserved for vehicles used exclusively off public roads (motorsport, track), subject to a declaration. The immobiliser (EWS) is not offered.',
       offroad_text: 'I declare that the vehicle fitted with this ECU is <b>used exclusively off public roads</b> (motorsport, track) and is not driven on public roads. On a road vehicle these modifications are prohibited (French Highway Code, art. L318-3). I apply them under my sole responsibility.',
@@ -565,7 +569,7 @@ window.AJM = (function () {
       report_line: function (eng, n) { return 'Engine <b>' + eng + '</b> — <b>' + n + '</b> maps modified. The file has been downloaded.'; },
       rounded: function (n) { return n + ' value(s) adjusted to the map\'s nearest step.'; },
       more: function (n) { return '… and ' + n + ' more.'; },
-      gate_ajm: 'AJM access', gate_cancel: 'Cancel',
+      gate_wait: 'Too many attempts. Wait one minute before trying again.', gate_cancel: 'Cancel',
       k_vin: 'VIN', vin_none_badge: 'not found in the file',
       code_title: 'Access code',
       code_buy: 'No code yet? Get a code (€20)',
@@ -634,20 +638,19 @@ window.AJM = (function () {
 <div class="topbar"><div class="in">
   <a class="brand" href="../" data-en-href="../en/"><img src="../logo.jpg" alt="AJM Tune"></a>
   <a class="back" href="../" data-en-href="../en/"><span data-only="fr">← Retour au site</span><span data-only="en">← Back to site</span></a>
-  <button type="button" id="ajmLogin" class="ghost hidden" style="padding:6px 12px;font-size:.8rem" data-i18n="gate_ajm">Accès AJM</button>
   <div class="lang">
     <button type="button" data-lang="fr" onclick="AJM.setLang('fr')">FR</button>
     <button type="button" data-lang="en" onclick="AJM.setLang('en')">EN</button>
   </div>
 </div></div>
-<div id="authGate">
+<div id="authGate" class="hidden">
   <form class="box" id="authForm">
     <h1 data-i18n="gate_h1">Accès MS43</h1>
     <p data-i18n="gate_p">Entre ton mot de passe pour continuer.</p>
-    <input id="authPass" type="password" autocomplete="current-password" data-i18n-ph="gate_ph" placeholder="Mot de passe" autofocus>
+    <input id="authPass" type="password" autocomplete="current-password" data-i18n-ph="gate_ph" placeholder="Mot de passe">
     <button class="primary" type="submit" data-i18n="gate_btn">Entrer</button>
     <div class="err" id="authErr"></div>
-    <button type="button" id="authCancel" class="ghost hidden" style="margin-top:4px" data-i18n="gate_cancel">Annuler</button>
+    <button type="button" id="authCancel" class="ghost" style="margin-top:4px" data-i18n="gate_cancel">Annuler</button>
     <a class="gback" href="../" data-en-href="../en/"><span data-only="fr">← Retour au site ajmmci.fr</span><span data-only="en">← Back to ajmmci.fr</span></a>
   </form>
 </div>
@@ -656,20 +659,26 @@ window.AJM = (function () {
   var gate = document.getElementById('authGate');
   function unlock() { gate.classList.add('hidden'); }
   function setMode(m) { window.__ms43mode = m; if (window.__applyMode) window.__applyMode(m); }
-  // Mode "code" (paiement) : l'outil est ouvert sans mot de passe ; seul AJM se connecte (lien "Accès AJM").
-  window.__ms43access = 'password';
+  function openGate() { gate.classList.remove('hidden'); document.getElementById('authPass').focus(); }
+  // Mode "code" (paiement) : l'outil est ouvert, aucun mot de passe demande au client.
+  // Mode "password" (annonce par le serveur) : l'ecran de connexion s'affiche pour tout le monde.
+  window.__ms43access = 'code';
   fetch(window.MS43_API + '/').then(function (r) { return r.json(); }).then(function (d) {
-    if (d && d.access === 'code' && !window.__ms43token) {
-      window.__ms43access = 'code';
-      window.__ms43shop = d.shop || null; // paiement Stripe actif ?
-      document.getElementById('ajmLogin').classList.remove('hidden');
-      document.getElementById('authCancel').classList.remove('hidden');
-      unlock();
-      setMode('client');
+    if (window.__ms43token) return;
+    if (d && d.access === 'password') {
+      window.__ms43access = 'password';
+      document.getElementById('authCancel').classList.add('hidden');
+      openGate();
+      return;
     }
+    window.__ms43shop = (d && d.shop) || null; // paiement Stripe actif ?
+    setMode('client');
   }).catch(function () {});
-  document.getElementById('ajmLogin').addEventListener('click', function () { gate.classList.remove('hidden'); document.getElementById('authPass').focus(); });
-  document.getElementById('authCancel').addEventListener('click', unlock);
+  function checkHash() { if (location.hash === '#ajm' && !window.__ms43token) openGate(); }
+  function clearHash() { if (location.hash === '#ajm') history.replaceState(null, '', location.pathname + location.search); }
+  window.addEventListener('hashchange', checkHash);
+  checkHash();
+  document.getElementById('authCancel').addEventListener('click', function () { clearHash(); unlock(); });
   document.getElementById('authForm').addEventListener('submit', async function (e) {
     e.preventDefault();
     var err = document.getElementById('authErr');
@@ -680,10 +689,13 @@ window.AJM = (function () {
         body: JSON.stringify({ password: document.getElementById('authPass').value }),
       });
       if (r.status === 403) { err.textContent = window.AJM.t('gate_bad'); return; }
+      if (r.status === 429) { err.textContent = window.AJM.t('gate_wait'); return; }
       var data = await r.json();
       if (!r.ok) { err.textContent = data.error || window.AJM.t('gate_net'); return; }
       window.__ms43token = data.token;
       setMode(data.mode);
+      document.getElementById('authPass').value = '';
+      clearHash();
       unlock();
     } catch (ex) { err.textContent = window.AJM.t('gate_net'); }
   });
@@ -838,7 +850,7 @@ window.AJM = (function () {
     <strong data-i18n="note_title">À savoir avant de flasher</strong>
     <ul>
       <li id="noteSend" data-i18n="note_send">Ta lecture d'origine est envoyée à AJM au moment de la demande, pour préparer ta cartographie.</li>
-      <li data-i18n="note_1">Les sommes de contrôle ne sont pas recalculées ici&nbsp;: utilise un flasher qui les corrige à l'écriture.</li>
+      <li data-i18n="note_1">Sommes de contrôle&nbsp;: avec une lecture complète, le serveur les recalcule. Avec une lecture partielle, utilise un flasher qui les corrige à l'écriture.</li>
       <li data-i18n="note_2">Les valeurs des modifications proviennent de fichiers de référence&nbsp;; elles doivent être validées sur banc ou sur un calculateur de test avant tout usage.</li>
       <li data-i18n="note_3">Les fonctions de dépollution sont réservées aux véhicules exclusivement destinés à un usage non routier (compétition, circuit), sur attestation. L'antidémarrage (EWS) n'est pas proposé.</li>
       <li data-i18n="note_4">L'original n'est jamais modifié&nbsp;: le fichier téléchargé est une copie.</li>
@@ -946,9 +958,9 @@ const recDesc = (r) => (window.AJM.lang === 'en' && RDESC_EN[r.description]) || 
 // Aide contextuelle "i" par option (contenu dans la page, pas dans les recettes).
 const HELP = {
   mf_enable: {
-    fr: { info: 'Le <b>Multifuel</b> embarque jusqu\'à <b>3 cartographies</b> dans le calculateur. Tu passes de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du <b>régulateur de vitesse</b> (contact mis, moteur arrêté) ; la carte active s\'affiche au compte-tours. Chaque carte part du fichier avec les modifications cochées plus haut ; l\'avance et l\'E85 se règlent carte par carte. Exemple : une <b>E85 hiver</b> et une <b>E85 été</b> — le taux d\'éthanol du E85 varie selon la saison — plus une carte <b>sans plomb 98</b>.',
+    fr: { info: 'Le <b>Multifuel</b> (aussi appelé <b>multimap</b>) embarque jusqu\'à <b>3 cartographies</b> dans le calculateur. Tu passes de l\'une à l\'autre <b>sans brancher d\'outil</b>, avec les boutons du <b>régulateur de vitesse</b> (contact mis, moteur arrêté) ; la carte active s\'affiche au compte-tours. Chaque carte part du fichier avec les modifications cochées plus haut ; l\'avance et l\'E85 se règlent carte par carte. Exemple : une <b>E85 hiver</b> et une <b>E85 été</b> — le taux d\'éthanol du E85 varie selon la saison — plus une carte <b>sans plomb 98</b>.',
           warn: 'Patch du <b>programme</b> : lecture <b>complète</b> obligatoire, et il faut réécrire <b>programme + calibration</b>. Au démarrage après une coupure batterie, c\'est la « carte par défaut » qui est chargée.' },
-    en: { info: 'The <b>Multifuel</b> stores up to <b>3 maps</b> in the ECU. You switch between them <b>without plugging any tool</b>, using the <b>cruise-control</b> buttons (ignition on, engine off); the active map shows on the rev counter. Each map starts from the file with the modifications ticked above; ignition and E85 are set per map. Example: an <b>E85 winter</b> map and an <b>E85 summer</b> map — the ethanol content of E85 changes with the season — plus a <b>98 unleaded</b> map.',
+    en: { info: 'The <b>Multifuel</b> (also called <b>multimap</b>) stores up to <b>3 maps</b> in the ECU. You switch between them <b>without plugging any tool</b>, using the <b>cruise-control</b> buttons (ignition on, engine off); the active map shows on the rev counter. Each map starts from the file with the modifications ticked above; ignition and E85 are set per map. Example: an <b>E85 winter</b> map and an <b>E85 summer</b> map — the ethanol content of E85 changes with the season — plus a <b>98 unleaded</b> map.',
           warn: '<b>Program</b> patch: a <b>full</b> read is required, and <b>program + calibration</b> must be re-written. After a battery disconnect the "default map" is loaded at start-up.' },
   },
   'group:e85': {
@@ -1839,6 +1851,10 @@ $('recapConfirm').onclick = () => { const ctx = pendingApply; closeRecap(); if (
 function showReport(result, engine) {
   $('reportCard').classList.remove('hidden');
   $('reportTitle').textContent = T(mode === 'admin' ? 'report_detail' : 'report');
+  const ck = result.checksums; // absent si le serveur est plus ancien que la page
+  const ckLine = !ck || (result.multifuel && mode === 'admin') ? '' : ck.ok
+    ? `<div class="banner ok">${T('ck_ok')}${mode === 'admin' && ck.fixed && ck.fixed.length ? ` (${esc(ck.fixed.join(', '))})` : ''}</div>`
+    : `<div class="banner warn">${T('ck_no')}</div>`;
   if (mode === 'admin') {
     const fmt = (v) => (Number.isInteger(v) ? v : Number(v.toFixed(3)));
     const changes = result.changes || [];
@@ -1849,11 +1865,11 @@ function showReport(result, engine) {
     const more = result.total > 50 ? `<div class="note" style="margin-top:6px">${T('more', result.total - 50)}</div>` : '';
     const mfLine = result.multifuel
       ? `<div class="banner ok">${T('mf_report', result.multifuel.changes, esc(result.multifuel.checksums.join(', ') || '—'))}</div>` : '';
-    $('reportBody').innerHTML = `<p>${T('report_line', engine, result.total)}</p>${mfLine}${rounded}${rows}${more}`;
+    $('reportBody').innerHTML = `<p>${T('report_line', engine, result.total)}</p>${mfLine}${ckLine}${rounded}${rows}${more}`;
   } else {
     const b = result.code && result.code.bound;
     if (result.code) { try { localStorage.setItem('ms43_code', result.code.code); } catch {} }
-    $('reportBody').innerHTML = `<p>${T('done_msg')}</p>`
+    $('reportBody').innerHTML = `<p>${T('done_msg')}</p>${ckLine}`
       + (b ? `<div class="banner ok">${T('code_linked', esc(b.vin), esc(b.sw), esc(b.engine))}</div>` : '');
   }
 }
