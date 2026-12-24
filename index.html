@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reprogrammation BMW et calibration moteur · Valence (26) | AJM Tune</title>
-  <meta name="description" content="AJM Tune : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance. Valence (26)." />
+  <meta name="description" content="AJM Tune : réglage de gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS42/MS43 en ligne, diagnostic moteur et pièces performance. Valence (26)." />
   <link rel="canonical" href="https://www.ajmmci.fr/" />
   <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
   <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/" />
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:locale:alternate" content="en_GB" />
   <meta property="og:title" content="AJM Tune — Reprogrammation BMW et calibration moteur près de Valence" />
-  <meta property="og:description" content="Gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance." />
+  <meta property="og:description" content="Gestions ouvertes, ECU Siemens MS42/MS43/MS45, outil MS42/MS43 en ligne, diagnostic moteur et pièces performance." />
   <meta property="og:url" content="https://www.ajmmci.fr/" />
   <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -34,7 +34,7 @@
     "url": "https://www.ajmmci.fr/",
     "logo": "https://www.ajmmci.fr/logo.jpg",
     "image": ["https://www.ajmmci.fr/photos/partage-e46.jpg", "https://www.ajmmci.fr/photos/bmw-1.webp", "https://www.ajmmci.fr/photos/bmw-2.webp"],
-    "description": "Calibration moteur : gestions ouvertes, calculateurs Siemens MS42/MS43/MS45, outil MS43 en ligne, diagnostic moteur et pièces performance.",
+    "description": "Calibration moteur : gestions ouvertes, calculateurs Siemens MS42/MS43/MS45, outil MS42/MS43 en ligne, diagnostic moteur et pièces performance.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Savasse",
@@ -59,7 +59,7 @@
     nav.main a.rp:hover { background: rgba(255,117,0,.15); }
     nav.main a.rp, nav.main a.ms { white-space: nowrap; }
     @media (max-width: 1000px) { nav.main a[href="#cgv"] { display: none; } }
-    @media (min-width: 761px) and (max-width: 900px) { .brand small { display: none; } .brand span { white-space: nowrap; } }
+    @media (min-width: 761px) and (max-width: 900px) { .brand small { display: none; } .brand span { white-space: nowrap; } nav.main a { font-size: .8rem; padding-left: 6px; padding-right: 6px; } }
     .mscard .mslink { display: block; margin-top: 12px; font-size: .9rem; font-weight: 700; color: #ffb27a; text-decoration: underline; text-underline-offset: 3px; }
     .msband .bandbtns { display: flex; flex-wrap: wrap; gap: 10px; }
     .msband .cta.bandghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.85); }
@@ -142,7 +142,7 @@
       .gthumb { height: 150px; }
     }
   </style>
-  <script src="lang.js?v=44"></script>
+  <script src="lang.js?v=62"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
   <script src="index.js?v=44" defer></script>
 </head>
@@ -159,7 +159,7 @@
       <a href="#devis" data-i18n="nav_devis">Devis</a>
       <a href="#cgv" data-i18n="nav_cgv">CGV</a>
       <a href="reprogrammation-ms43/" class="rp"><span>Reprog MS43</span></a>
-      <a href="#ms43" class="ms" data-i18n="nav_ms43">Outil MS43</a>
+      <a href="#ms43" class="ms" data-i18n="nav_ms43">Outil MS42/MS43</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
       <a class="on" href="./" hreflang="fr" lang="fr" aria-current="true">FR</a>
@@ -170,7 +170,7 @@
   <nav class="mnav" id="mnav" hidden aria-label="Menu mobile">
     <a href="#services" data-i18n="nav_services">Prestations</a>
     <a href="reprogrammation-ms43/"><span>Reprogrammation MS43 : les modifications</span></a>
-    <a href="#ms43" data-i18n="nav_ms43">Outil MS43</a>
+    <a href="#ms43" data-i18n="nav_ms43">Outil MS42/MS43</a>
     <a href="#guides"><span>Nos guides</span></a>
     <a href="#tools" data-i18n="nav_tools">Tools</a>
     <a href="#realisations" data-i18n="nav_real">Réalisations</a>
@@ -196,14 +196,15 @@
     </div>
     <aside class="mscard">
       <span class="tag tag-blue" data-i18n="ms_tag">Tuning Tool</span>
-      <h3 data-i18n="ms_h">Outil MS43 en ligne</h3>
+      <h3 data-i18n="ms_h">Outil MS42/MS43 en ligne</h3>
       <ol>
         <li data-i18n="ms_s1">Importez la lecture de votre calculateur</li>
         <li data-i18n="ms_s2">Choisissez vos modifications</li>
         <li data-i18n="ms_s3">Téléchargez le fichier prêt à flasher</li>
       </ol>
-      <a class="cta blue" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+      <a class="cta blue" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS42/MS43 →</a>
       <a class="mslink" href="reprogrammation-ms43/#modifications"><span>Voir toutes les modifications disponibles →</span></a>
+      <div class="pc">🔒 MS42 en bêta privée : accès sur demande</div>
       <div class="pc" data-i18n="ms_pc">💻 Conçu pour être utilisé sur ordinateur</div>
     </aside>
   </div>
@@ -246,7 +247,7 @@
       </div>
 
       <div class="card hl">
-        <div class="ic">💻</div><h3 data-i18n="ms43_t">Tuning Tool MS43</h3>
+        <div class="ic">💻</div><h3 data-i18n="ms43_t">Tuning Tool MS42/MS43</h3>
         <p data-i18n="ms43_p">Préparez vous-même votre fichier en ligne : hardcut, E85, avance, VANOS, limiteur.</p>
         <span class="price" data-i18n="ms43_price">en ligne</span>
         <a class="cardlink" href="reprogrammation-ms43/#modifications"><span>Voir les modifications disponibles →</span></a>
@@ -280,13 +281,14 @@
     <div class="msband">
       <div>
         <span class="tag tag-light" data-i18n="ms_tag">Tuning Tool</span>
-        <h2 data-i18n="ms_h">Outil MS43 en ligne</h2>
-        <p data-i18n="band_p">Importez la lecture d'origine de votre MS43, cochez les modifications voulues et récupérez votre fichier. AJM reçoit votre demande automatiquement.</p>
+        <h2 data-i18n="ms_h">Outil MS42/MS43 en ligne</h2>
+        <p data-i18n="band_p">Importez la lecture d'origine de votre MS42 ou MS43, cochez les modifications voulues et récupérez votre fichier. AJM reçoit votre demande automatiquement.</p>
         <div class="bandbtns">
-          <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS43 →</a>
+          <a class="cta white" href="ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Ouvrir l'outil MS42/MS43 →</a>
           <a class="cta bandghost" href="reprogrammation-ms43/#modifications"><span>Voir les modifications disponibles</span></a>
         </div>
         <a class="bandsub" href="reprogrammation-ms43/"><span>Véhicules compatibles, tarif et FAQ →</span></a>
+        <div class="pcnote">🔒 MS42 en bêta privée : déposez votre fichier et demandez l'accès sur la page de l'outil.</div>
         <div class="pcnote" data-i18n="band_pc">💻 À utiliser de préférence sur ordinateur (import du fichier .bin)</div>
         <p class="bandnote" data-i18n="band_note">L'ImmoOff reste une prestation à part.</p>
       </div>
@@ -380,7 +382,7 @@
       <div class="card"><div class="ic">📱</div><h3 data-i18n="t_and_t">Flasher MS42 / MS43 Android</h3><p data-i18n="t_and_p">Lisez et flashez votre calculateur MS42/MS43 depuis votre téléphone Android.</p><span class="meta">Android · APK</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ En développement</span></div></div>
       <div class="card"><div class="ic">🖥️</div><h3 data-i18n="t_pc_t">Flasher PC</h3><p data-i18n="t_pc_p">EMS2000, MS45, MS42 et MS43 : lecture et écriture depuis votre ordinateur.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ En développement</span></div></div>
       <div class="card"><div class="ic">📈</div><h3 data-i18n="t_log_t">Logger MS43</h3><p data-i18n="t_log_p">Enregistrez vos paramètres moteur en roulant.</p><span class="meta">Windows · ZIP</span><div class="dl"><a href="telechargements/ms43logger.zip" download><span>Télécharger</span></a> <a href="guide-ms43-logger/">Guide</a></div></div>
-      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">Outil MS43 en ligne</h3><p data-i18n="t_web_p">Préparation de fichier directement dans le navigateur.</p><span class="meta" data-i18n="t_web_meta">Navigateur · PC</span><div class="dl"><a href="ms43/" target="_blank" rel="noopener" data-i18n="open">Ouvrir</a></div></div>
+      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">Outil MS42/MS43 en ligne</h3><p data-i18n="t_web_p">Préparation de fichier directement dans le navigateur.</p><span class="meta" data-i18n="t_web_meta">Navigateur · PC</span><div class="dl"><a href="ms43/" target="_blank" rel="noopener" data-i18n="open">Ouvrir</a></div></div>
     </div>
 
     <div class="commu">
