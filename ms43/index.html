@@ -298,17 +298,17 @@ window.AJM = (function () {
       bad_size_badge: 'taille invalide',
       bad_size: function (s) { return 'Ce fichier fait ' + s + ' octets. Une lecture complète (MS43 ou MS42) fait 524&nbsp;288 octets (512&nbsp;Ko).'; },
       ms42_badge: 'MS42 — bêta',
-      ms42_beta: '<b>MS42 en bêta.</b> Les modifications sont contrôlées par logiciel, mais pas encore validées sur voiture. Garde ta lecture d\'origine de côté pour pouvoir revenir en arrière.',
-      ms42_engine: 'MS42&nbsp;: 323i / 523i = B25, 328i / 528i = B28. Le 2.0 (320i / 520i) n\'est pas pris en charge.',
+      ms42_beta: '<b>MS42 en bêta.</b> Validé sur 323i B25, SW 0110C6. Les moteurs B20 et B28 et le SW 0110AD n\'ont pas encore été essayés sur voiture&nbsp;: garde ta lecture d\'origine de côté pour pouvoir revenir en arrière.',
+      ms42_engine: 'MS42&nbsp;: 320i / 520i = B20 (SW 0110C6 seulement), 323i / 523i = B25, 328i / 528i = B28.',
       ms42_closed: function (s) { return 'Calculateur MS42 reconnu (SW ' + s + '). Le MS42 n\'est pas encore disponible sur l\'outil en ligne&nbsp;: contacte AJM.'; },
       ms42_unsupported: function (s) { return 'Calculateur MS42 reconnu, mais la version ' + s + ' n\'est pas prise en charge (versions gérées&nbsp;: 0110C6 et 0110AD).'; },
-      ms42_mf: 'Bêta MS42&nbsp;: pas encore validé sur voiture. Lecture <b>et</b> écriture complètes obligatoires (programme + calibration).',
+      ms42_mf: 'Bêta MS42&nbsp;: Multifuel validé sur 323i B25, SW 0110C6. Lecture <b>et</b> écriture complètes obligatoires (programme + calibration).',
       ms42_mf_price: function (p, pct, full) { return '<b>' + p + '&nbsp;€ pendant la bêta</b>, soit ' + pct + '&nbsp;% de moins que le Multifuel MS43 (' + full + '&nbsp;€).'; },
       ms42_cal_badge: 'calibration d\'origine',
       ms42_cal_only: function (l) { return 'Calibration identique à la lecture d\'usine <b>' + l + '</b>. Le programme n\'a pas pu être vérifié.'; },
       ms42_buy: 'Tarif bêta&nbsp;: ce code ne servira que pour un calculateur MS42.',
       ms42_code_only: 'Ce code a été acheté au tarif MS42&nbsp;: il ne sert pas pour un MS43.',
-      recap_warn_ms42: '⚠ MS42 en bêta&nbsp;: modifications pas encore validées sur voiture.',
+      recap_warn_ms42: '⚠ MS42 en bêta&nbsp;: validé sur 323i B25, SW 0110C6. B20, B28 et SW 0110AD pas encore essayés sur voiture. Garde ta lecture d\'origine.',
       unknown_badge: 'inconnue',
       unknown: function (raw) { return 'Version logiciel non reconnue (octets lus&nbsp;: <code>' + raw + '</code>). Aucune modification n\'est appliquée.'; },
       inconsistent_badge: 'incohérent',
@@ -502,17 +502,17 @@ window.AJM = (function () {
       bad_size_badge: 'invalid size',
       bad_size: function (s) { return 'This file is ' + s + ' bytes. A full read (MS43 or MS42) is 524,288 bytes (512&nbsp;KB).'; },
       ms42_badge: 'MS42 — beta',
-      ms42_beta: '<b>MS42 is in beta.</b> The modifications are checked by software but not yet validated on a car. Keep your original read safe so you can go back.',
-      ms42_engine: 'MS42: 323i / 523i = B25, 328i / 528i = B28. The 2.0 (320i / 520i) is not supported.',
+      ms42_beta: '<b>MS42 is in beta.</b> Validated on a 323i B25, SW 0110C6. The B20 and B28 engines and SW 0110AD have not been tried on a car yet: keep your original read safe so you can go back.',
+      ms42_engine: 'MS42: 320i / 520i = B20 (SW 0110C6 only), 323i / 523i = B25, 328i / 528i = B28.',
       ms42_closed: function (s) { return 'MS42 ECU recognised (SW ' + s + '). MS42 is not available on the online tool yet: please contact AJM.'; },
       ms42_unsupported: function (s) { return 'MS42 ECU recognised, but version ' + s + ' is not supported (supported: 0110C6 and 0110AD).'; },
-      ms42_mf: 'MS42 beta: not yet validated on a car. A full read <b>and</b> a full write are required (program + calibration).',
+      ms42_mf: 'MS42 beta: Multifuel validated on a 323i B25, SW 0110C6. A full read <b>and</b> a full write are required (program + calibration).',
       ms42_mf_price: function (p, pct, full) { return '<b>€' + p + ' during the beta</b>, ' + pct + '% less than the MS43 Multifuel (€' + full + ').'; },
       ms42_cal_badge: 'stock calibration',
       ms42_cal_only: function (l) { return 'Calibration identical to the factory read <b>' + l + '</b>. The program could not be checked.'; },
       ms42_buy: 'Beta price: this code will only work for an MS42 ECU.',
       ms42_code_only: 'This code was bought at the MS42 price: it cannot be used for an MS43.',
-      recap_warn_ms42: '⚠ MS42 in beta: modifications not yet validated on a car.',
+      recap_warn_ms42: '⚠ MS42 in beta: validated on a 323i B25, SW 0110C6. B20, B28 and SW 0110AD not tried on a car yet. Keep your original read.',
       unknown_badge: 'unknown',
       unknown: function (raw) { return 'Software version not recognised (bytes read&nbsp;: <code>' + raw + '</code>). No modification applied.'; },
       inconsistent_badge: 'inconsistent',
@@ -1728,6 +1728,11 @@ async function buildRecipes() {
   $('recipesCard').classList.remove('hidden');
   if (!engine) { $('recipesInfo').textContent = T('info_choose_engine'); box.innerHTML = ''; $('apply').disabled = true; return; }
   const mfList = mfLists(engine, def);
+  // Changement de moteur : oublier les réglages de carte qui n'existent pas pour ce moteur (ex. avance 98 sur le 2.0).
+  if (mfList) mfState.cards.forEach((c, i) => {
+    const ok = new Set((i === 2 ? mfList.card3 : mfList.perCard).map((r) => r.key));
+    Object.keys(c).forEach((k) => { if (!ok.has(c[k])) delete c[k]; });
+  });
   const perCard = new Set(mfList && mfState.on ? mfList.perCard.map((r) => r.key) : []);
   shown = allRecipes.filter((r) => r.type !== 'pop' && !HIDE_IDS.has(r.id) && r.software.includes(def) && r.engines.includes(engine) && !perCard.has(r.key));
   const was = new Set(shown.map((r, i) => (wasKeys.has(r.key) ? String(i) : null)).filter(Boolean));
