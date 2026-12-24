@@ -759,7 +759,7 @@ window.AJM = (function () {
 <main>
   <header class="hero">
     <span class="kicker"><span data-only="fr">Espace client · AJM Tune</span><span data-only="en">Client area · AJM Tune</span></span>
-    <h1>Service MS43<span id="h1Ms42" class="hidden"> &amp; MS42 <span class="tag" style="font-size:13px;vertical-align:middle;background:rgba(0,0,0,.55);color:#fff;letter-spacing:0"><span data-only="fr">MS42 en bêta</span><span data-only="en">MS42 in beta</span></span></span></h1>
+    <h1>Service MS43 &amp; MS42<span id="h1Ms42"> <span class="tag" style="font-size:13px;vertical-align:middle;background:rgba(0,0,0,.55);color:#fff;letter-spacing:0"><span data-only="fr">MS42 en bêta<span class="h1priv"> privée</span></span><span data-only="en">MS42 in <span class="h1priv">private </span>beta</span></span></span></h1>
     <p id="headerP">Détection automatique de la version logiciel et application des modifications.</p>
   </header>
 
@@ -998,7 +998,7 @@ function renderMode() {
   if (mode === 'client' && !$('clientEmail').value) { try { $('clientEmail').value = localStorage.getItem('ms43_client_email') || ''; } catch {} }
   $('origNote').classList.toggle('hidden', mode !== 'client');
   $('codeBox').classList.toggle('hidden', !codeAccess());
-  $('h1Ms42').classList.toggle('hidden', !(mode === 'admin' || window.__ms42open));
+  document.querySelectorAll('.h1priv').forEach((e) => e.classList.toggle('hidden', mode === 'client' && !!window.__ms42open && !window.__ms42beta)); // ouvert a tous : plus "privee"
   renderVin();
   renderBuy();
   if (window.__codesPanel) window.__codesPanel(mode);
