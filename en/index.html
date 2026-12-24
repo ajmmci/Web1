@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BMW Remapping &amp; Engine Calibration near Valence, France | AJM Tune</title>
-  <meta name="description" content="AJM Tune: standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, online BMW MS43 remapping tool, engine diagnostics and performance parts. Valence, France." />
+  <meta name="description" content="AJM Tune: standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, online BMW MS42/MS43 remapping tool, engine diagnostics and performance parts. Valence, France." />
   <link rel="canonical" href="https://www.ajmmci.fr/en/" />
   <link rel="alternate" hreflang="fr" href="https://www.ajmmci.fr/" />
   <link rel="alternate" hreflang="en" href="https://www.ajmmci.fr/en/" />
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="fr_FR" />
   <meta property="og:title" content="AJM Tune — BMW remapping and engine calibration near Valence, France" />
-  <meta property="og:description" content="Standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, online MS43 tool, engine diagnostics and performance parts." />
+  <meta property="og:description" content="Standalone ECU tuning, Siemens MS42/MS43/MS45 ECUs, online MS42/MS43 tool, engine diagnostics and performance parts." />
   <meta property="og:url" content="https://www.ajmmci.fr/en/" />
   <meta property="og:image" content="https://www.ajmmci.fr/photos/partage-e46.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -34,7 +34,7 @@
     "url": "https://www.ajmmci.fr/",
     "logo": "https://www.ajmmci.fr/logo.jpg",
     "image": ["https://www.ajmmci.fr/photos/partage-e46.jpg", "https://www.ajmmci.fr/photos/bmw-1.webp", "https://www.ajmmci.fr/photos/bmw-2.webp"],
-    "description": "Engine calibration: standalone ECUs, Siemens MS42/MS43/MS45 ECUs, online MS43 tool, engine diagnostics and performance parts.",
+    "description": "Engine calibration: standalone ECUs, Siemens MS42/MS43/MS45 ECUs, online MS42/MS43 tool, engine diagnostics and performance parts.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Savasse",
@@ -59,7 +59,7 @@
     nav.main a.rp:hover { background: rgba(255,117,0,.15); }
     nav.main a.rp, nav.main a.ms { white-space: nowrap; }
     @media (max-width: 1000px) { nav.main a[href="#cgv"] { display: none; } }
-    @media (min-width: 761px) and (max-width: 900px) { .brand small { display: none; } .brand span { white-space: nowrap; } }
+    @media (min-width: 761px) and (max-width: 900px) { .brand small { display: none; } .brand span { white-space: nowrap; } nav.main a { font-size: .8rem; padding-left: 6px; padding-right: 6px; } }
     .mscard .mslink { display: block; margin-top: 12px; font-size: .9rem; font-weight: 700; color: #ffb27a; text-decoration: underline; text-underline-offset: 3px; }
     .msband .bandbtns { display: flex; flex-wrap: wrap; gap: 10px; }
     .msband .cta.bandghost { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.85); }
@@ -142,7 +142,7 @@
       .gthumb { height: 150px; }
     }
   </style>
-  <script src="../lang.js?v=44"></script>
+  <script src="../lang.js?v=62"></script>
   <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
   <script src="../index.js?v=44" defer></script>
 </head>
@@ -158,7 +158,7 @@
       <a href="#devis" data-i18n="nav_devis">Quote</a>
       <a href="#cgv" data-i18n="nav_cgv">T&amp;Cs</a>
       <a href="../en/bmw-ms43-remap/" class="rp"><span>MS43 remap</span></a>
-      <a href="#ms43" class="ms" data-i18n="nav_ms43">MS43 tool</a>
+      <a href="#ms43" class="ms" data-i18n="nav_ms43">MS42/MS43 tool</a>
     </nav>
     <div class="lang" role="group" aria-label="Langue / Language">
       <a href="../" hreflang="fr" lang="fr">FR</a>
@@ -169,7 +169,7 @@
   <nav class="mnav" id="mnav" hidden aria-label="Mobile menu">
     <a href="#services" data-i18n="nav_services">Services</a>
     <a href="../en/bmw-ms43-remap/"><span>MS43 remapping: all modifications</span></a>
-    <a href="#ms43" data-i18n="nav_ms43">MS43 tool</a>
+    <a href="#ms43" data-i18n="nav_ms43">MS42/MS43 tool</a>
     <a href="#guides"><span>Our guides</span></a>
     <a href="#tools" data-i18n="nav_tools">Tools</a>
     <a href="#realisations" data-i18n="nav_real">Projects</a>
@@ -194,14 +194,15 @@
     </div>
     <aside class="mscard">
       <span class="tag tag-blue" data-i18n="ms_tag">Tuning Tool</span>
-      <h3 data-i18n="ms_h">MS43 online tool</h3>
+      <h3 data-i18n="ms_h">MS42/MS43 online tool</h3>
       <ol>
         <li data-i18n="ms_s1">Upload the read of your ECU</li>
         <li data-i18n="ms_s2">Choose your modifications</li>
         <li data-i18n="ms_s3">Download the file, ready to flash</li>
       </ol>
-      <a class="cta blue" href="../ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Open the MS43 tool →</a>
+      <a class="cta blue" href="../ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Open the MS42/MS43 tool →</a>
       <a class="mslink" href="../en/bmw-ms43-remap/#modifications"><span>See all available modifications →</span></a>
+      <div class="pc">🔒 MS42 in private beta: access on request</div>
       <div class="pc" data-i18n="ms_pc">💻 Designed to be used on a computer</div>
     </aside>
   </div>
@@ -243,7 +244,7 @@
       </div>
 
       <div class="card hl">
-        <div class="ic">💻</div><h3 data-i18n="ms43_t">MS43 Tuning Tool</h3>
+        <div class="ic">💻</div><h3 data-i18n="ms43_t">MS42/MS43 Tuning Tool</h3>
         <p data-i18n="ms43_p">Prepare your own file online: hardcut, E85, timing, VANOS, limiter.</p>
         <span class="price" data-i18n="ms43_price">online</span>
         <a class="cardlink" href="../en/bmw-ms43-remap/#modifications"><span>See the available modifications →</span></a>
@@ -276,13 +277,14 @@
     <div class="msband">
       <div>
         <span class="tag tag-light" data-i18n="ms_tag">Tuning Tool</span>
-        <h2 data-i18n="ms_h">MS43 online tool</h2>
-        <p data-i18n="band_p">Upload the original read of your MS43, tick the modifications you want and get your file. AJM receives your request automatically.</p>
+        <h2 data-i18n="ms_h">MS42/MS43 online tool</h2>
+        <p data-i18n="band_p">Upload the original read of your MS42 or MS43, tick the modifications you want and get your file. AJM receives your request automatically.</p>
         <div class="bandbtns">
-          <a class="cta white" href="../ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Open the MS43 tool →</a>
+          <a class="cta white" href="../ms43/" target="_blank" rel="noopener" data-i18n="ms_open">Open the MS42/MS43 tool →</a>
           <a class="cta bandghost" href="../en/bmw-ms43-remap/#modifications"><span>See the available modifications</span></a>
         </div>
         <a class="bandsub" href="../en/bmw-ms43-remap/"><span>Compatible vehicles, price and FAQ →</span></a>
+        <div class="pcnote">🔒 MS42 in private beta: upload your file and request access on the tool page.</div>
         <div class="pcnote" data-i18n="band_pc">💻 Best used on a computer (.bin file upload)</div>
         <p class="bandnote" data-i18n="band_note">ImmoOff remains a separate service.</p>
       </div>
@@ -374,7 +376,7 @@
       <div class="card"><div class="ic">📱</div><h3 data-i18n="t_and_t">MS42 / MS43 Android flasher</h3><p data-i18n="t_and_p">Read and flash your MS42/MS43 ECU from your Android phone.</p><span class="meta">Android · APK</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ In development</span></div></div>
       <div class="card"><div class="ic">🖥️</div><h3 data-i18n="t_pc_t">PC flasher</h3><p data-i18n="t_pc_p">EMS2000, MS45, MS42 and MS43: read and write from your computer.</p><span class="meta">Windows</span><div class="dl"><span class="soon" data-i18n="in_dev_short">🛠️ In development</span></div></div>
       <div class="card"><div class="ic">📈</div><h3 data-i18n="t_log_t">MS43 logger</h3><p data-i18n="t_log_p">Record your engine parameters while driving.</p><span class="meta">Windows · ZIP</span><div class="dl"><a href="../telechargements/ms43logger.zip" download><span>Download</span></a> <a href="../en/ms43-logger-guide/">Guide</a></div></div>
-      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">MS43 online tool</h3><p data-i18n="t_web_p">Prepare your file directly in the browser.</p><span class="meta" data-i18n="t_web_meta">Browser · PC</span><div class="dl"><a href="../ms43/" target="_blank" rel="noopener" data-i18n="open">Open</a></div></div>
+      <div class="card"><div class="ic">💻</div><h3 data-i18n="ms_h">MS42/MS43 online tool</h3><p data-i18n="t_web_p">Prepare your file directly in the browser.</p><span class="meta" data-i18n="t_web_meta">Browser · PC</span><div class="dl"><a href="../ms43/" target="_blank" rel="noopener" data-i18n="open">Open</a></div></div>
     </div>
 
     <div class="commu">
