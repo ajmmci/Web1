@@ -206,6 +206,8 @@
   .mod.locked .seg-opt { cursor: not-allowed; }
   .lock-note { flex-basis: 100%; margin: 6px 0 2px; font-size: 12px; color: var(--warn); }
   .lock-note b { color: var(--warn); }
+  #betaList .mod.locked .mod-desc { display: block; }
+  #betaCard textarea { width: 100%; max-width: 560px; min-height: 80px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; resize: vertical; }
   /* Fenetre recap avant telechargement */
   .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(0,0,0,.55); }
   .modal-backdrop.hidden { display: none; }
@@ -300,7 +302,20 @@ window.AJM = (function () {
       ms42_badge: 'MS42 — bêta',
       ms42_beta: '<b>MS42 en bêta.</b> Validé sur 323i B25, SW 0110C6. Les moteurs B20 et B28 et le SW 0110AD n\'ont pas encore été essayés sur voiture&nbsp;: garde ta lecture d\'origine de côté pour pouvoir revenir en arrière.',
       ms42_engine: 'MS42&nbsp;: 320i / 520i = B20 (SW 0110C6 seulement), 323i / 523i = B25, 328i / 528i = B28.',
-      ms42_closed: function (s) { return 'Calculateur MS42 reconnu (SW ' + s + '). Le MS42 n\'est pas encore disponible sur l\'outil en ligne&nbsp;: contacte AJM.'; },
+      ms42_closed: function (s) { return 'Calculateur MS42 reconnu (SW ' + s + '). Le MS42 est en <b>bêta privée</b>&nbsp;: demande ton mot de passe à AJM, plus bas.'; },
+      beta_title: 'Bêta privée MS42',
+      beta_intro: 'Voici les modifications prévues pour ton calculateur. Avec le mot de passe, elles se débloquent&nbsp;: tu fais tes choix, puis tu achètes ton code sur cette page.',
+      beta_have: 'Tu as le mot de passe&nbsp;?',
+      beta_have_d: 'Déjà client MS42&nbsp;? Ton code d\'accès marche aussi ici.',
+      beta_pwd: 'Mot de passe de la bêta',
+      beta_open: 'Débloquer',
+      beta_ask: 'Pas encore de mot de passe&nbsp;? Demande-le à AJM',
+      beta_ask_d: 'Ta lecture est jointe à la demande. AJM te répond par e-mail.',
+      beta_msg_label: 'Message (voiture, moteur, ce que tu veux faire)',
+      beta_send: 'Demander l\'accès',
+      beta_sending: 'Envoi…',
+      beta_sent: 'Demande envoyée. AJM te répondra par e-mail.',
+      beta_locked: 'Bêta privée',
       ms42_unsupported: function (s) { return 'Calculateur MS42 reconnu, mais la version ' + s + ' n\'est pas prise en charge (versions gérées&nbsp;: 0110C6 et 0110AD).'; },
       ms42_mf: 'Bêta MS42&nbsp;: Multifuel validé sur 323i B25, SW 0110C6. Lecture <b>et</b> écriture complètes obligatoires (programme + calibration).',
       ms42_mf_price: function (p, pct, full) { return '<b>' + p + '&nbsp;€ pendant la bêta</b>, soit ' + pct + '&nbsp;% de moins que le Multifuel MS43 (' + full + '&nbsp;€).'; },
@@ -504,7 +519,20 @@ window.AJM = (function () {
       ms42_badge: 'MS42 — beta',
       ms42_beta: '<b>MS42 is in beta.</b> Validated on a 323i B25, SW 0110C6. The B20 and B28 engines and SW 0110AD have not been tried on a car yet: keep your original read safe so you can go back.',
       ms42_engine: 'MS42: 320i / 520i = B20 (SW 0110C6 only), 323i / 523i = B25, 328i / 528i = B28.',
-      ms42_closed: function (s) { return 'MS42 ECU recognised (SW ' + s + '). MS42 is not available on the online tool yet: please contact AJM.'; },
+      ms42_closed: function (s) { return 'MS42 ECU recognised (SW ' + s + '). MS42 is in <b>private beta</b>: ask AJM for a password below.'; },
+      beta_title: 'MS42 private beta',
+      beta_intro: 'These are the modifications planned for your ECU. The password unlocks them: make your choices, then buy your code on this page.',
+      beta_have: 'Got the password?',
+      beta_have_d: 'Already an MS42 customer? Your access code works here too.',
+      beta_pwd: 'Beta password',
+      beta_open: 'Unlock',
+      beta_ask: 'No password yet? Ask AJM',
+      beta_ask_d: 'Your read is attached to the request. AJM will reply by email.',
+      beta_msg_label: 'Message (car, engine, what you want to do)',
+      beta_send: 'Request access',
+      beta_sending: 'Sending…',
+      beta_sent: 'Request sent. AJM will reply by email.',
+      beta_locked: 'Private beta',
       ms42_unsupported: function (s) { return 'MS42 ECU recognised, but version ' + s + ' is not supported (supported: 0110C6 and 0110AD).'; },
       ms42_mf: 'MS42 beta: Multifuel validated on a 323i B25, SW 0110C6. A full read <b>and</b> a full write are required (program + calibration).',
       ms42_mf_price: function (p, pct, full) { return '<b>€' + p + ' during the beta</b>, ' + pct + '% less than the MS43 Multifuel (€' + full + ').'; },
@@ -687,7 +715,8 @@ window.AJM = (function () {
   // Mode "code" (paiement) : l'outil est ouvert, aucun mot de passe demande au client.
   // Mode "password" (annonce par le serveur) : l'ecran de connexion s'affiche pour tout le monde.
   window.__ms43access = 'code';
-  fetch(window.MS43_API + '/').then(function (r) { return r.json(); }).then(function (d) {
+  try { window.__ms42beta = localStorage.getItem('ms42_beta') || ''; } catch (e) {} // acces a la beta privee MS42
+  fetch(window.MS43_API + '/', window.__ms42beta ? { headers: { Authorization: 'Bearer ' + window.__ms42beta } } : {}).then(function (r) { return r.json(); }).then(function (d) {
     if (window.__ms43token) return;
     if (d && d.access === 'password') {
       window.__ms43access = 'password';
@@ -760,6 +789,13 @@ window.AJM = (function () {
       <button class="ghost" type="button" id="codesReload">Actualiser</button>
     </div>
     <div id="codesList"></div>
+    <form class="codes-form" id="betaPwdForm" style="margin-top:18px">
+      <label class="f grow">Mot de passe de la bêta MS42 (vide = personne n'entre)
+        <input id="betaPwdSet" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="6 caractères minimum">
+      </label>
+      <button class="primary" type="submit">Enregistrer</button>
+    </form>
+    <div class="note" id="betaPwdMsg" style="margin-top:6px">À envoyer aux clients que tu acceptes. Le changer coupe les accès, sauf pour ceux qui ont déjà un code MS42 utilisé.</div>
   </section>
 
   <section class="card">
@@ -789,6 +825,37 @@ window.AJM = (function () {
     </div>
     <div id="origBanner" style="margin-top:12px"></div>
     <div id="detectBanner"></div>
+  </section>
+
+  <section id="betaCard" class="card hidden">
+    <h2><span class="step">3</span> <span data-i18n="beta_title">Bêta privée MS42</span></h2>
+    <div class="note" style="margin-bottom:12px" data-i18n="beta_intro"></div>
+    <div id="betaList"></div>
+    <form id="betaOpenForm" class="codebox">
+      <strong data-i18n="beta_have">Tu as le mot de passe ?</strong>
+      <div class="note" data-i18n="beta_have_d"></div>
+      <div class="codebox-row">
+        <input id="betaPwd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" style="text-transform:none" data-i18n-ph="beta_pwd" aria-label="Mot de passe">
+        <button type="submit" id="betaOpen" class="primary" data-i18n="beta_open">Débloquer</button>
+      </div>
+      <div id="betaOpenMsg" class="codebox-status"></div>
+    </form>
+    <form id="betaAskForm" class="codebox" novalidate>
+      <strong data-i18n="beta_ask">Demande-le à AJM</strong>
+      <div class="note" data-i18n="beta_ask_d"></div>
+      <div class="field">
+        <label for="betaEmail" data-i18n="email_label">E-mail</label>
+        <input id="betaEmail" type="email" autocomplete="email" maxlength="120" data-i18n-ph="email_ph">
+      </div>
+      <div class="field">
+        <label for="betaMessage" data-i18n="beta_msg_label">Message</label>
+        <textarea id="betaMessage" maxlength="1500"></textarea>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button type="submit" id="betaSend" class="primary" data-i18n="beta_send">Demander l'accès</button>
+        <span id="betaAskMsg"></span>
+      </div>
+    </form>
   </section>
 
   <section id="recipesCard" class="card hidden">
@@ -887,7 +954,7 @@ window.AJM = (function () {
 <script type="module">
 async function api(path, body) {
   // Mode code : pas de session pour le client (aucun en-tete Authorization).
-  const opts = { headers: window.__ms43token ? { Authorization: 'Bearer ' + window.__ms43token } : {} };
+  const opts = { headers: authHeaders() };
   if (body) { opts.method = 'POST'; opts.body = body; }
   let r;
   try { r = await fetch(window.MS43_API + path, opts); } catch { throw new Error(T('gate_net')); }
@@ -895,6 +962,11 @@ async function api(path, body) {
   if (r.status === 401) throw new Error(T('session_expired'));
   if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
   return data;
+}
+// AJM : sa session. Client de la beta privee MS42 : son acces beta. Sinon : aucun en-tete.
+function authHeaders() {
+  const t = window.__ms43token || window.__ms42beta;
+  return t ? { Authorization: 'Bearer ' + t } : {};
 }
 const uploadForm = (fields) => {
   const fd = new FormData();
@@ -913,6 +985,7 @@ window.__applyMode = (m) => {
   if (changed) { catalogue = null; mfInfo = null; } // le catalogue depend du mode (client / AJM)
   renderMode();
   if (changed && bytes && sw && sw.status === 'known') showDetection();
+  if (changed && m === 'admin' && sw && sw.closed) runAnalyze(); // AJM se connecte apres avoir depose un MS42
 };
 const codeAccess = () => mode === 'client' && window.__ms43access === 'code';
 function renderMode() {
@@ -1160,6 +1233,7 @@ async function load(file) {
   $('origBanner').innerHTML = '';
   $('detectBanner').innerHTML = '';
   hideRecipes();
+  $('betaCard').classList.add('hidden');
   originPromise = runAnalyze();
   await originPromise;
 }
@@ -1181,8 +1255,68 @@ async function runAnalyze() {
   origin = res.origin;
   originText = res.summary;
   fileVin = res.vin || null;
+  betaList = res.preview || null;
   showDetection();
 }
+
+// ---------- Beta privee MS42 : liste grisee, mot de passe, demande a AJM ----------
+let betaList = null;
+function renderBeta() {
+  const on = !!(sw && sw.closed && betaList);
+  $('betaCard').classList.toggle('hidden', !on);
+  if (!on) return;
+  if (!$('betaEmail').value) $('betaEmail').value = $('clientEmail').value;
+  const eng = engineDet.status === 'known' ? engineDet.engine : '';
+  const seen = new Set(), cats = {};
+  betaList.recipes.forEach((r) => {
+    if ((eng && !r.engines.includes(eng)) || HIDE_IDS.has(r.id) || seen.has(r.id)) return;
+    seen.add(r.id);
+    const c = cats[catOf(r)] = cats[catOf(r)] || new Map(), k = r.group ? 'g:' + r.group : r.id;
+    c.set(k, [...(c.get(k) || []), r]);
+  });
+  const row = (name, desc, opts) => `<div class="mod locked"><div class="mod-head"><span class="mod-name">${name}</span>${desc ? `<span class="mod-desc">${desc}</span>` : ''}</div>
+    <div class="seg seg-locked${opts.length > 2 ? ' seg-group' : ' seg-onoff'}">${opts.map((o, i) => `<button type="button" class="seg-opt${i ? '' : ' on'}" disabled>${esc(o)}</button>`).join('')}</div></div>`;
+  const cat = (title, body) => `<section class="cat"><div class="cat-head"><span>${title}</span>${badge('🔒 ' + T('beta_locked'), 'warn')}</div><div class="cat-body">${body}</div></section>`;
+  const parts = CAT_ORDER.filter((c) => cats[c]).map((c) => cat(esc(T('cat_' + c)), [...cats[c].values()].map((m) => {
+    if (!m[0].group) return row(esc(recName(m[0])), esc(recDesc(m[0])), [T('seg_off'), T('seg_on')]);
+    m.sort((a, b) => numIn(a.name) - numIn(b.name));
+    return row(esc(T('group_' + m[0].group)), '', [T('seg_off'), ...m.map(optLabel)]);
+  }).join('')));
+  if (betaList.pop.some((e) => !eng || e === eng)) parts.push(cat(T('cat_pop'), row('Pop & Bang', '', [T('seg_off'), T('seg_on')])));
+  if (betaList.multifuel) parts.push(cat(T('cat_mf'), row(T('mf_enable'), T('mf_enable_d'), [T('seg_off'), T('seg_on')])));
+  $('betaList').innerHTML = parts.join('');
+}
+$('betaOpenForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('betaOpenMsg'), password = $('betaPwd').value.trim();
+  if (!password) { $('betaPwd').focus(); return; }
+  $('betaOpen').disabled = true; msg.innerHTML = badge(T('code_checking'), 'warn');
+  try {
+    window.__ms42beta = (await api('/api/beta/login', JSON.stringify({ password }))).token;
+    try { localStorage.setItem('ms42_beta', window.__ms42beta); } catch {}
+    const d = await api('/');
+    window.__ms43shop = d.shop || null; window.__ms42open = !!d.ms42;
+    catalogue = null; mfInfo = null;
+    msg.innerHTML = ''; $('betaPwd').value = '';
+    if (!$('clientEmail').value) $('clientEmail').value = $('betaEmail').value;
+    await runAnalyze();
+    renderMode();
+  } catch (ex) { msg.innerHTML = badge(esc(ex.message), 'err'); }
+  $('betaOpen').disabled = false;
+});
+$('betaAskForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = $('betaAskMsg'), email = $('betaEmail').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.innerHTML = badge(T('email_need'), 'warn'); $('betaEmail').focus(); return; }
+  $('betaSend').disabled = true; msg.innerHTML = badge(T('beta_sending'), 'warn');
+  try {
+    await api('/api/beta/request', uploadForm({ email, message: $('betaMessage').value.trim() }));
+    try { localStorage.setItem('ms43_client_email', email); } catch {}
+    msg.innerHTML = badge(T('beta_sent'), 'ok'); $('betaMessage').value = '';
+  } catch (ex) { msg.innerHTML = badge(esc(ex.message), 'err'); }
+  $('betaSend').disabled = false;
+});
+window.AJM.onChange(() => { if (sw && sw.closed) showDetection(); });
 
 // ---------- Code d'acces (mode code) ----------
 let fileVin = null;
@@ -1325,7 +1459,7 @@ async function startCheckout(btn, upgrade) {
   msg.innerHTML = badge(T('buy_redirect'), 'warn');
   try {
     const r = await fetch(window.MS43_API + '/api/checkout', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...authHeaders() },
       body: JSON.stringify({
         waiver: true, lang: window.AJM.lang, email: $('clientEmail').value.trim(),
         type: wantsMf() && mfShop().multifuel ? 'multifuel' : 'standard',
@@ -1470,6 +1604,7 @@ function showDetection() {
   banner.innerHTML = '';
   renderOrigin();
   renderVin();
+  renderBeta();
   if (sw.status === 'bad_size') {
     $('vSw').innerHTML = badge(T('bad_size_badge'), 'err');
     $('vEngine').textContent = '—';
@@ -2049,6 +2184,16 @@ renderMode();
     $('codesList').innerHTML = list.length ? list.map(row).join('')
       : '<div class="note" style="padding:10px 0">' + (codes.length ? 'Aucun code ne correspond à la recherche.' : 'Aucun code pour le moment.') + '</div>';
   }
+  async function loadBeta() {
+    try { $('betaPwdSet').value = (await adminApi('/api/admin/beta')).password || ''; } catch (e) { $('betaPwdMsg').textContent = e.message; }
+  }
+  $('betaPwdForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    try {
+      var p = (await adminApi('/api/admin/beta', { password: $('betaPwdSet').value })).password;
+      $('betaPwdMsg').textContent = p ? 'Enregistré. Le mot de passe est actif dans la minute.' : 'Enregistré : plus personne ne peut entrer dans la bêta.';
+    } catch (ex) { $('betaPwdMsg').textContent = ex.message; }
+  });
   async function load() {
     try { codes = (await adminApi('/api/admin/codes')).codes || []; loaded = true; render(); }
     catch (e) { banner(esc(e.message), 'err'); }
@@ -2103,7 +2248,7 @@ renderMode();
   window.__codesPanel = function (mode) {
     var admin = mode === 'admin';
     $('codesCard').classList.toggle('hidden', !admin);
-    if (admin && !loaded) load();
+    if (admin && !loaded) { load(); loadBeta(); }
   };
   window.__codesPanel(window.__ms43mode || 'client');
 })();
